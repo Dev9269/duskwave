@@ -25,7 +25,10 @@ A dark, cinematic music app for Android — built and rebranded by **Jainam H Ma
 ## Preview
 
 <div align="center">
-  <img src="docs/ads/duskwave-ad.png" alt="Duskwave app preview" width="100%" />
+  <img src="docs/promo/promo-1.webp" alt="Duskwave promo 1" width="100%" />
+  <br/><br/>
+  <img src="docs/promo/promo-2.webp" alt="Duskwave promo 2" width="49%" />
+  <img src="docs/promo/promo-3.webp" alt="Duskwave promo 3" width="49%" />
 </div>
 
 ## About
