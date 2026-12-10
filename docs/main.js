@@ -2,11 +2,10 @@
   const nav = document.getElementById('nav');
   const menuBtn = document.getElementById('menuBtn');
   const navMenu = document.getElementById('navMenu');
-  const progress = () => {
-    if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
-  };
-  window.addEventListener('scroll', progress, { passive: true });
-  progress();
+
+  const onScroll = () => { if (nav) nav.classList.toggle('scrolled', window.scrollY > 20); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   if (menuBtn && navMenu) {
     menuBtn.addEventListener('click', () => {
@@ -19,7 +18,7 @@
     }));
   }
 
-  // reveal
+  // reveal on scroll
   const items = document.querySelectorAll('.reveal');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) {
@@ -27,21 +26,27 @@
   } else {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
       });
-    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(el => io.observe(el));
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    items.forEach((el, i) => {
+      el.style.transitionDelay = ((i % 4) * 0.06) + 's';
+      io.observe(el);
+    });
   }
 
-  // subtle orb parallax
-  const orbs = document.querySelectorAll('.bg-orb');
+  // subtle hero parallax
+  const glows = document.querySelectorAll('.hero-glow, .big-ring');
   if (!reduce && window.matchMedia('(pointer:fine)').matches) {
     window.addEventListener('pointermove', (e) => {
       const x = (e.clientX / window.innerWidth - 0.5);
       const y = (e.clientY / window.innerHeight - 0.5);
-      orbs.forEach((orb, i) => {
-        const m = (i + 1) * 10;
-        orb.style.transform = `translate3d(${x * m}px, ${y * m}px, 0)`;
+      glows.forEach((g, i) => {
+        const m = (i + 1) * 8;
+        g.style.transform = `translate(${x * m}px, ${y * m}px)`;
       });
     }, { passive: true });
   }
