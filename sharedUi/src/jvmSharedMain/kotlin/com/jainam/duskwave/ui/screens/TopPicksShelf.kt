@@ -1,5 +1,6 @@
 package com.jainam.duskwave.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -356,10 +357,9 @@ private fun TopPickCard(
             }
         }
         if (branded) {
-            Icon(
+            Image(
                 painter = painterResource(Res.drawable.ic_logo),
                 contentDescription = null,
-                tint = Color.White,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(top = 12.dp, end = 12.dp)
@@ -1619,10 +1619,9 @@ private fun MoodTile(mood: TopPickMood, onClick: (TopPickMood, String) -> Unit, 
             // it — for as long as the shelf was in view; the motion is Top
             // Picks' own, one card at a time.
             MoodArt(mood, mood.style(), Modifier.fillMaxSize(), square = true, still = true)
-            Icon(
+            Image(
                 painter = painterResource(Res.drawable.ic_logo),
                 contentDescription = null,
-                tint = Color.White,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(top = 8.dp, end = 8.dp)

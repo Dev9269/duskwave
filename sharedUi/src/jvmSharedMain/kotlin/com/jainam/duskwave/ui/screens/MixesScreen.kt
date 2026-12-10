@@ -1,5 +1,6 @@
 package com.jainam.duskwave.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -258,10 +259,9 @@ private fun StationTile(
                     .fillMaxWidth(),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(
+                Image(
                     painter = painterResource(Res.drawable.ic_logo),
                     contentDescription = null,
-                    tint = Color.White,
                     modifier = Modifier
                         .fillMaxWidth(TILE_LOGO_FRACTION)
                         .aspectRatio(LOGO_ASPECT),
