@@ -22,6 +22,12 @@ A dark, cinematic music app for Android — built and rebranded by **Jainam H Ma
 
 ---
 
+## Preview
+
+<div align="center">
+  <img src="docs/ads/duskwave-ad.png" alt="Duskwave app preview" width="100%" />
+</div>
+
 ## About
 
 **Duskwave** is an Android music streaming app with a bold, dark, cinematic interface. It is designed for people who want their music player to feel as good as the music itself — smooth, immersive, and made for late-night listening.

@@ -374,3 +374,17 @@ body.no-webgl .reveal{opacity:1;transform:none}
   .feature-title{font-size:52px}
   .after-inner .display{font-size:clamp(72px,18vw,140px)}
 }
+/* Preview / ad */
+.scene-preview{align-items:center;min-height:auto;padding-top:80px;padding-bottom:40px}
+.ad-frame{
+  margin-top:30px;
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid rgba(246,241,232,.10);
+  box-shadow:0 30px 100px rgba(0,0,0,.45);
+  background:#0b0a0f;
+}
+.ad-frame img{width:100%;height:auto;display:block}
+@media (max-width:640px){
+  .ad-frame{border-radius:14px}
+}
