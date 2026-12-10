@@ -4,6 +4,7 @@ buildscript {
         google()
     }
     dependencies {
+        classpath("com.google.gms:google-services:4.4.2")
         /*
          * Overrides the D8/R8 that AGP 8.10.1 bundles (8.10.9). Gradle's conflict
          * resolution picks the higher version, so this is the whole mechanism.
