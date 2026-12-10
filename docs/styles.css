@@ -241,7 +241,8 @@ main{position:relative;z-index:5}
 .footer-links a:hover{color:var(--ink)}
 
 /* Reveal initial state (hero only; JS will animate) */
-.hero-reveal{opacity:0;transform:translateY(26px)}
+.hero-reveal{opacity:1;transform:none}
+body.anim-ready .hero-reveal{opacity:0;transform:translateY(26px)}
 
 /* Reduced motion / no-webgl fallback */
 body.reduce-motion .hero-reveal,
@@ -352,9 +353,10 @@ body.no-webgl #scene{
 }
 
 /* generic reveals */
-.reveal{opacity:0;transform:translateY(28px)}
+.reveal{opacity:1;transform:none}
+body.anim-ready .reveal{opacity:0;transform:translateY(28px)}
 body.reduce-motion .reveal,
-body.no-webgl .reveal{opacity:1;transform:none}
+body.no-webgl .reveal{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1;transform:none}
 }

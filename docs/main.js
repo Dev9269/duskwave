@@ -664,6 +664,9 @@ function revealHero() {
     els.forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
     return;
   }
+  document.body.classList.add('anim-ready');
+  // ensure reveals start hidden for animation
+  els.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(26px)'; });
   gsap.to(els, { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out', stagger: 0.12, delay: 0.1 });
 }
 
