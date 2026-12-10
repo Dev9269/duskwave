@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Duskwave — a cinematic music experience for Android. Built by Jainam H Maru (Dev9269)." />
+  <meta name="theme-color" content="#0a0908" />
+  <meta property="og:title" content="Duskwave — Feel Every Note" />
+  <meta property="og:description" content="A dark, cinematic music app for Android. Download Duskwave." />
+  <meta property="og:image" content="Banner.png" />
+  <title>Duskwave — Feel Every Note</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0908;
+      --bg-2: #12100e;
+      --ink: #f5efe6;
+      --muted: #b8aea1;
+      --line: rgba(245, 239, 230, 0.12);
+      --accent: #f0a35a;
+      --accent-2: #ff6a3d;
+      --violet: #7c6cff;
+      --glow: rgba(240, 163, 90, 0.28);
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 40; opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 28px;
+      background: linear-gradient(to bottom, rgba(10,9,8,.78), rgba(10,9,8,0));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 600; letter-spacing: .18em; font-size: 13px; text-transform: uppercase;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .nav-links { display: flex; gap: 28px; align-items: center; font-size: 13px; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 26px; border-radius: 999px; border: 1px solid transparent;
+      font-size: 14px; font-weight: 600; letter-spacing: .02em;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #f27b4b);
+      color: #1a1008;
+      box-shadow: 0 10px 40px rgba(240,163,90,.25);
+    }
+    .btn-primary:hover { box-shadow: 0 16px 50px rgba(240,163,90,.35); }
+    .btn-ghost {
+      border-color: var(--line); color: var(--ink); background: rgba(255,255,255,.03);
+    }
+    .btn-ghost:hover { border-color: rgba(245,239,230,.35); background: rgba(255,255,255,.06); }
+    .btn-small { padding: 10px 18px; font-size: 12px; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: flex-end;
+      padding: 140px 28px 72px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 72% 42%, rgba(240,163,90,.22), transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(124,108,255,.16), transparent 60%),
+        radial-gradient(ellipse 50% 30% at 55% 80%, rgba(255,106,61,.12), transparent 60%),
+        linear-gradient(180deg, #0a0908 0%, #14110f 40%, #0a0908 100%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--bg) 0%, rgba(10,9,8,.2) 25%, rgba(10,9,8,.15) 60%, rgba(10,9,8,.55) 100%);
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(1px);
+      background: radial-gradient(circle at 30% 30%, rgba(255,200,140,.9), rgba(240,120,60,.35) 45%, transparent 70%);
+      opacity: .7; animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb-a { width: 420px; height: 420px; top: 12%; right: 10%; }
+    .orb-b { width: 180px; height: 180px; top: 58%; right: 34%; opacity: .35; animation-duration: 18s; background: radial-gradient(circle at 30% 30%, rgba(160,150,255,.9), rgba(100,80,255,.2) 45%, transparent 70%); }
+    @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-24px, 18px, 0) scale(1.04); } }
+    .hero-grid {
+      position: relative; z-index: 2;
+      width: 100%; max-width: var(--max); margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .eyebrow::before { content: ''; width: 42px; height: 1px; background: var(--accent); }
+    h1 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(72px, 11vw, 180px);
+      line-height: .88;
+      letter-spacing: .01em;
+      margin: 0;
+      font-weight: 400;
+    }
+    h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(245,239,230,.55);
+      text-stroke: 1px rgba(245,239,230,.55);
+    }
+    .hero-copy p {
+      max-width: 560px;
+      font-size: 18px;
+      color: #d6cdc0;
+      margin: 28px 0 0;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; align-items: center; }
+    .hero-meta {
+      margin-top: 42px; display: flex; gap: 28px; flex-wrap: wrap;
+      color: var(--muted); font-size: 13px;
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    .hero-side {
+      justify-self: end;
+      width: min(100%, 420px);
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+    .hero-side .label { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    .now-playing { display: flex; gap: 18px; align-items: center; }
+    .now-playing img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+    .track-title { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+    .track-sub { color: var(--muted); margin: 0; font-size: 14px; }
+    .wave { display: flex; gap: 4px; align-items: flex-end; height: 54px; margin-top: 28px; }
+    .wave span {
+      flex: 1; min-width: 4px; border-radius: 999px;
+      background: linear-gradient(to top, var(--accent-2), var(--accent));
+      animation: eq 1.2s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    .wave span:nth-child(2){animation-delay:.1s}.wave span:nth-child(3){animation-delay:.2s}
+    .wave span:nth-child(4){animation-delay:.05s}.wave span:nth-child(5){animation-delay:.25s}
+    .wave span:nth-child(6){animation-delay:.15s}.wave span:nth-child(7){animation-delay:.3s}
+    .wave span:nth-child(8){animation-delay:.08s}.wave span:nth-child(9){animation-delay:.22s}
+    .wave span:nth-child(10){animation-delay:.12s}.wave span:nth-child(11){animation-delay:.28s}
+    .wave span:nth-child(12){animation-delay:.18s}
+    @keyframes eq { 0%,100%{height:14%} 50%{height:100%} }
+    .side-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display:flex; justify-content:space-between; gap:16px; }
+    .side-note strong { color: var(--ink); font-weight: 500; }
+    /* MARQUEE */
+    .marquee-wrap {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: #0d0c0a; padding: 18px 0; overflow: hidden;
+    }
+    .marquee {
+      display: flex; gap: 28px; white-space: nowrap; align-items: center;
+      animation: marquee 28s linear infinite;
+      font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: .06em; color: #d8d0c3;
+    }
+    .marquee span.sep { color: var(--accent); font-size: 18px; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* SECTIONS */
+    section { padding: 100px 28px; }
+    .container { max-width: var(--max); margin: 0 auto; }
+    .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; margin-bottom: 54px; }
+    .kicker { font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 6vw, 88px);
+      line-height: .92; margin: 0; font-weight: 400; letter-spacing: .01em;
+    }
+    .section-head p { color: var(--muted); font-size: 17px; line-height: 1.8; margin: 0; max-width: 520px; justify-self: end; }
+
+    /* FEATURES */
+    .features { background: var(--bg); }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px;
+    }
+    .feature {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
+      transition: transform .3s ease, border-color .3s ease, background .3s ease;
+      min-height: 260px;
+      display: flex; flex-direction: column;
+    }
+    .feature:hover { transform: translateY(-4px); border-color: rgba(240,163,90,.28); background: linear-gradient(180deg, rgba(240,163,90,.06), rgba(255,255,255,.01)); }
+    .feature-num { font-size: 12px; color: var(--accent); letter-spacing: .18em; font-weight: 600; margin-bottom: auto; padding-bottom: 40px; }
+    .feature h3 { font-size: 26px; margin: 0 0 12px; font-weight: 500; letter-spacing: -.01em; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.75; font-size: 15px; }
+
+    /* VISUAL */
+    .visual { padding-top: 40px; padding-bottom: 40px; }
+    .visual-frame {
+      position: relative; border-radius: 32px; overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 620px;
+      display: flex; align-items: flex-end;
+      background: #111;
+    }
+    .visual-frame img.bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: saturate(.2) brightness(.45) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .visual-frame::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(10,9,8,.88) 0%, rgba(10,9,8,.55) 35%, rgba(10,9,8,.15) 100%),
+                  linear-gradient(to top, rgba(10,9,8,.85) 0%, transparent 45%);
+    }
+    .visual-content {
+      position: relative; z-index: 2; padding: 56px; max-width: 680px;
+    }
+    .visual-content h2 { margin-bottom: 20px; }
+    .visual-content p { color: #d8d0c3; font-size: 18px; line-height: 1.8; margin: 0 0 30px; max-width: 520px; }
+    .stats { display: flex; gap: 36px; flex-wrap: wrap; margin-top: 34px; }
+    .stat .n { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--ink); line-height: 1; }
+    .stat .l { font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; margin-top: 8px; }
+
+    /* DOWNLOAD */
+    .download { padding-top: 100px; padding-bottom: 100px; }
+    .download-card {
+      position: relative; overflow: hidden;
+      border-radius: 36px; padding: 64px;
+      border: 1px solid rgba(240,163,90,.2);
+      background:
+        radial-gradient(ellipse 50% 80% at 85% 30%, rgba(240,163,90,.2), transparent 60%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(124,108,255,.14), transparent 60%),
+        linear-gradient(180deg, #181512, #100f0d);
+      display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+    }
+    .download-card h2 { margin-bottom: 16px; }
+    .download-card p { color: var(--muted); font-size: 17px; line-height: 1.8; margin: 0; max-width: 620px; }
+    .download-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+    .download-meta { margin-top: 26px; display: flex; gap: 10px 22px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+    .download-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .fineprint { margin-top: 18px; color: #8f877d; font-size: 12px; line-height: 1.7; max-width: 620px; }
+    .fineprint a { color: #cfc5b7; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* FOOTER */
+    footer {
+      padding: 34px 28px 50px;
+      border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 14px;
+    }
+    .footer-inner {
+      max-width: var(--max); margin: 0 auto;
+      display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; flex-wrap: wrap;
+    }
+    .footer-brand { display: flex; gap: 14px; align-items: center; }
+    .footer-brand img { width: 42px; height: 42px; border-radius: 12px; }
+    .footer-brand .name { color: var(--ink); font-weight: 600; }
+    .footer-brand .by { font-size: 13px; margin-top: 4px; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .1s; } .delay-2 { transition-delay: .2s; } .delay-3 { transition-delay: .3s; }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-side { justify-self: start; max-width: 520px; }
+      .section-head { grid-template-columns: 1fr; }
+      .section-head p { justify-self: start; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .download-card { grid-template-columns: 1fr; padding: 40px 28px; }
+      .visual-content { padding: 36px 28px; }
+      .visual-frame { min-height: 520px; }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 16px 20px; }
+      .nav-links a.hide-m { display: none; }
+      .hero { padding: 120px 20px 56px; min-height: auto; }
+      section { padding: 72px 20px; }
+      h1 { font-size: 92px; }
+      .hero-copy p { font-size: 16px; }
+      .hero-meta { gap: 14px; }
+      .marquee { font-size: 22px; }
+      .download-meta { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a class="brand" href="#top" aria-label="Duskwave home">
+      <img src="Logo.png" alt="Duskwave logo" />
+      <span>Duskwave</span>
+    </a>
+    <div class="nav-links">
+      <a class="hide-m" href="#features">Features</a>
+      <a class="hide-m" href="#about">The Vibe</a>
+      <a class="btn btn-primary btn-small" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.2.apk">Download</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal visible">The Sound After Dark</div>
+          <h1 class="reveal visible delay-1">FEEL<br><span class="outline">EVERY</span><br>NOTE.</h1>
+          <p class="reveal visible delay-2">Duskwave is a cinematic music app built for late nights, deep focus, and the songs that deserve more than a tiny player. Dark, smooth, and made to move with you.</p>
+          <div class="hero-actions reveal visible delay-3">
+            <a class="btn btn-primary" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.2.apk" id="download-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download APK
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Dev9269/duskwave" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+          <div class="hero-meta reveal visible delay-3">
+            <span><span class="dot"></span>Android</span>
+            <span><span class="dot"></span>v1.10.2</span>
+            <span><span class="dot"></span>Built by Jainam H Maru</span>
+          </div>
+        </div>
+
+        <aside class="hero-side reveal visible delay-2" aria-label="Now playing preview">
+          <div class="label">Now Playing</div>
+          <div class="now-playing">
+            <img src="Logo.png" alt="Duskwave app icon" />
+            <div>
+              <p class="track-title">Duskwave</p>
+              <p class="track-sub">Your music, after dark.</p>
+            </div>
+          </div>
+          <div class="wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="side-note">
+            <span><strong>Android</strong> APK</span>
+            <span>Made in <strong>India</strong></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee">
+        <span>FEEL THE WAVE</span><span class="sep">✦</span>
+        <span>MUSIC AFTER DARK</span><span class="sep">✦</span>
+        <span>BUILT FOR LISTENERS</span><span class="sep">✦</span>
+        <span>DUSKWAVE</span><span class="sep">✦</span>
+        <span>FEEL THE WAVE</span><span class="sep">✦</span>
+        <span>MUSIC AFTER DARK</span><span class="sep">✦</span>
+        <span>BUILT FOR LISTENERS</span><span class="sep">✦</span>
+        <span>DUSKWAVE</span><span class="sep">✦</span>
+        <span>FEEL THE WAVE</span><span class="sep">✦</span>
+        <span>MUSIC AFTER DARK</span><span class="sep">✦</span>
+        <span>BUILT FOR LISTENERS</span><span class="sep">✦</span>
+        <span>DUSKWAVE</span><span class="sep">✦</span>
+      </div>
+    </div>
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker reveal">Built for the moment</span>
+            <h2 class="reveal delay-1">MORE THAN<br>A PLAYER.</h2>
+          </div>
+          <p class="reveal delay-2">Every screen is designed to feel calm, bold, and alive &mdash; so the music stays front and center while everything around it just flows.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-num">01 / SOUND</div>
+            <h3>Cinematic listening</h3>
+            <p>A dark, immersive interface that makes every track feel bigger &mdash; from the first beat to the last fade.</p>
+          </article>
+          <article class="feature reveal delay-1">
+            <div class="feature-num">02 / FLOW</div>
+            <h3>Smooth by design</h3>
+            <p>Fast navigation, clean controls, and a player that stays out of your way so you can stay in the music.</p>
+          </article>
+          <article class="feature reveal delay-2">
+            <div class="feature-num">03 / YOURS</div>
+            <h3>Made to keep close</h3>
+            <p>Your library, your vibe, your late-night soundtrack &mdash; ready whenever you press play.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual" id="about">
+      <div class="container">
+        <div class="visual-frame reveal">
+          <img class="bg" src="Banner.png" alt="Duskwave banner art" />
+          <div class="visual-content">
+            <span class="kicker">The Duskwave vibe</span>
+            <h2>MUSIC HITS<br>DIFFERENT<br>AFTER DARK.</h2>
+            <p>Duskwave was crafted by Jainam H Maru (Dev9269) with one simple idea: a music app should feel as good as the song you're playing.</p>
+            <div class="stats">
+              <div class="stat"><div class="n">01</div><div class="l">App, pure focus</div></div>
+              <div class="stat"><div class="n">∞</div><div class="l">Late-night plays</div></div>
+              <div class="stat"><div class="n">100%</div><div class="l">Made with passion</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="container">
+        <div class="download-card reveal">
+          <div>
+            <span class="kicker">Get the app</span>
+            <h2>BRING THE<br>WAVE HOME.</h2>
+            <p>Download the latest Duskwave Android APK and install it on your phone. No store drama &mdash; just the music.</p>
+            <div class="download-meta">
+              <span><span class="dot"></span>Version 1.10.2</span>
+              <span><span class="dot"></span>Android APK</span>
+              <span><span class="dot"></span>Free to install</span>
+            </div>
+            <p class="fineprint">On Android, you may need to allow installs from your browser for this one-time install. <a href="https://github.com/Dev9269/duskwave/releases/latest" target="_blank" rel="noopener">See all releases</a>.</p>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn-primary" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.2.apk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download Duskwave
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Dev9269/duskwave/releases" target="_blank" rel="noopener">Release notes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="Logo.png" alt="Duskwave logo" />
+        <div>
+          <div class="name">Duskwave</div>
+          <div class="by">Developed &amp; created by Jainam H Maru (Dev9269)</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Dev9269" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://dev9269.github.io/portfolio/" target="_blank" rel="noopener">Portfolio</a>
+        <a href="https://x.com/Dev9269Git" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/Dev9269/duskwave/releases/latest" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (!el.classList.contains('visible')) obs.observe(el);
+    });
+
+    // Subtle parallax on hero orbs
+    const orbs = document.querySelectorAll('.orb');
+    window.addEventListener('pointermove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5);
+      const y = (e.clientY / window.innerHeight - 0.5);
+      orbs.forEach((o, i) => {
+        const m = (i + 1) * 10;
+        o.style.transform = `translate(${x * m}px, ${y * m}px)`;
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
