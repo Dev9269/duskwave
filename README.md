@@ -1,32 +1,150 @@
-<div align="center">
+﻿<div align="center">
+
+<img src="Banner.png" alt="Duskwave banner" width="100%" />
 
 <br/>
-<br/>
-
-<img src="Logo.png" alt="Duskwave app icon" width="200" />
 
 # Duskwave
 
-### Aesthetic YouTube Music Client
+**Feel every note.**
 
-Built by **Jainam H Maru**
+A dark, cinematic music app for Android — built and rebranded by **Jainam H Maru (Dev9269)**.
 
-[Portfolio](https://dev9269.github.io/portfolio/) � [GitHub](https://github.com/Dev9269) � [X (Twitter)](https://x.com/Dev9269Git)
+[![Download APK](https://img.shields.io/badge/Download-APK-ffb86b?style=for-the-badge&logo=android&logoColor=1a1008)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.2.apk)
+[![Website](https://img.shields.io/badge/Website-Live-8b7bff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dev9269.github.io/duskwave/)
+[![Release](https://img.shields.io/badge/Release-v1.10.2-ff5d6c?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dev9269/duskwave/releases/latest)
+
+<br/>
+
+[Portfolio](https://dev9269.github.io/portfolio/) · [GitHub](https://github.com/Dev9269) · [X (Twitter)](https://x.com/Dev9269Git)
 
 </div>
 
-> [!IMPORTANT]
-> Duskwave is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
-
 ---
 
-Duskwave is a rebranded build based on the open-source Duskwave project (GPLv3). It plays music from YouTube Music through its own player (no ads), and supports local music, playlists, lyrics, and more.
+## About
+
+**Duskwave** is an Android music streaming app with a bold, dark, cinematic interface. It is designed for people who want their music player to feel as good as the music itself — smooth, immersive, and made for late-night listening.
+
+This repository contains the Duskwave Android project (phone app), along with TV, Wear OS, shared, and backend modules.
+
+> [!IMPORTANT]
+> Duskwave is an independent project and is **not affiliated with, endorsed by, or connected to YouTube, Google, Spotify, or any other music service**. Use it at your own discretion and follow the terms of the services you access.
+
+## Download
+
+- **Website:** https://dev9269.github.io/duskwave/
+- **Latest APK:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.2.apk
+- **All releases:** https://github.com/Dev9269/duskwave/releases
+
+### Install (Android)
+
+1. Download the APK from the website or releases page.
+2. Open the downloaded file on your Android phone.
+3. If Android asks, allow **Install unknown apps** for your browser/file manager (one-time).
+4. Install and open **Duskwave**.
+
+## Highlights
+
+- **Cinematic UI** — dark, modern player experience built for immersion.
+- **Music playback** — stream and play music with queue/player controls.
+- **YouTube Music sign-in** — account sign-in flow with Google account chooser.
+- **Bluetooth & device playback** — works with Bluetooth audio devices.
+- **Call-aware playback** — playback pauses during phone/voice calls and resumes after.
+- **Playlists & library** — manage and browse your music.
+- **Lyrics / player features** — rich now-playing experience.
+- **Android TV module** — TV app module included in the project (`tv/`).
+- **Wear OS module** — watch companion module included (`wearos/`).
+- **Listen Together backend** — backend module for shared listening features (`backend/`).
+
+## Project Structure
+
+```text
+.
+├── app/          # Main Android phone app
+├── tv/           # Android TV app
+├── wearos/       # Wear OS companion app
+├── shared/       # Shared Kotlin logic
+├── sharedUi/     # Shared UI components
+├── backend/      # Listen Together backend
+├── web/          # Web-related assets
+├── website/      # Cinematic landing/download website
+├── docs/         # GitHub Pages site + project docs
+├── native/       # Native components
+├── tools/        # Project tools/scripts
+└── gradle/       # Gradle wrapper/config
+```
+
+## Tech Stack
+
+- **Language:** Kotlin
+- **Build:** Gradle (Kotlin DSL)
+- **Platform:** Android (phone), Android TV, Wear OS
+- **Min SDK:** 26
+- **Target SDK:** 36
+- **JDK:** 17
+
+## Build Locally
+
+### Prerequisites
+
+- Android Studio (latest stable recommended) or Android SDK command-line tools
+- **JDK 17**
+- Android SDK + platform tools
+
+### Clone
+
+```bash
+git clone https://github.com/Dev9269/duskwave.git
+cd duskwave
+```
+
+### Build Debug APK (Windows)
+
+```powershell
+$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot"
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:Path="$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
+
+.\gradlew.bat :app:assembleProdDebug
+```
+
+APK output:
+
+```text
+app/build/outputs/apk/prod/debug/app-prod-universal-debug.apk
+```
+
+### Install to a connected device
+
+```powershell
+adb install -r app\build\outputs\apk\prod\debug\app-prod-universal-debug.apk
+```
+
+## Website
+
+The cinematic landing/download page lives in [`docs/`](./docs) (GitHub Pages) and is published at:
+
+https://dev9269.github.io/duskwave/
+
+## Security & Privacy Notes
+
+- This is an actively developed project. Review permissions before installing.
+- For production/release distribution, use a proper release keystore and non-debug build configuration.
+- Do not commit secrets/keystores (`local.properties`, keystore files, tokens).
 
 ## Credits
 
-- **Jainam H Maru** � [Portfolio](https://dev9269.github.io/portfolio/) � [GitHub](https://github.com/Dev9269) � [X](https://x.com/Dev9269Git)
-- Original upstream project: [Duskwave](https://github.com/kushagrasinghx/Duskwave) by Kushagra Singh (GPLv3).
+- **Jainam H Maru (Dev9269)** — Developer & creator  
+  [Portfolio](https://dev9269.github.io/portfolio/) · [GitHub](https://github.com/Dev9269) · [X](https://x.com/Dev9269Git)
+
+- Based on the original open-source upstream project and community contributions (GPLv3).
+
+## Disclaimer
+
+Duskwave is provided for educational/personal use. You are responsible for how you use the app and for complying with applicable laws and third-party service terms.
 
 ## License
 
-This project remains licensed under the **GNU General Public License v3.0 (GPLv3)**. See [LICENSE](LICENSE).
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.  
+See [LICENSE](./LICENSE) for details.
