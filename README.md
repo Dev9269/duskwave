@@ -10,9 +10,9 @@
 
 A dark, cinematic music app for Android — built and rebranded by **Jainam H Maru (Dev9269)**.
 
-[![Download APK](https://img.shields.io/badge/Download-APK-ffb86b?style=for-the-badge&logo=android&logoColor=1a1008)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.2.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK-ffb86b?style=for-the-badge&logo=android&logoColor=1a1008)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk)
 [![Website](https://img.shields.io/badge/Website-Live-8b7bff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dev9269.github.io/duskwave/)
-[![Release](https://img.shields.io/badge/Release-v1.10.2-ff5d6c?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dev9269/duskwave/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v1.10.3-ff5d6c?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dev9269/duskwave/releases/latest)
 
 <br/>
 
@@ -43,7 +43,7 @@ This repository contains the Duskwave Android project (phone app), along with TV
 ## Download
 
 - **Website:** https://dev9269.github.io/duskwave/
-- **Latest APK:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.2.apk
+- **Latest APK:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk
 - **All releases:** https://github.com/Dev9269/duskwave/releases
 
 ### Install (Android)
