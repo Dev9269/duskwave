@@ -307,6 +307,7 @@ main,footer{position:relative;z-index:2}
 .download-left,.download-right{position:relative;z-index:2}
 .download-left .lead{margin:10px 0 30px;max-width:620px}
 .install-steps{margin-top:30px;display:flex;gap:18px 30px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);max-width:760px}
+.install-note{margin:14px 0 0;font-size:13px;line-height:1.7;color:#9a948b}
 .step{display:flex;gap:10px;align-items:baseline;font-size:14px;color:#ddd7cd}
 .step-n{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--lime);min-width:24px;line-height:1}
 .download-card{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:30px;min-width:min(100%,340px);backdrop-filter:blur(10px)}

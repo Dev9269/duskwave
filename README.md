@@ -44,6 +44,7 @@ This repository contains the Duskwave Android project (phone app), a native Comp
 
 - **Website:** https://dev9269.github.io/duskwave/
 - **Latest APK:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk
+- **Latest Windows installer:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.3-Windows-x64.exe
 - **All releases:** https://github.com/Dev9269/duskwave/releases
 
 ### Install (Android)
@@ -52,6 +53,16 @@ This repository contains the Duskwave Android project (phone app), a native Comp
 2. Open the downloaded file on your Android phone.
 3. If Android asks, allow **Install unknown apps** for your browser/file manager (one-time).
 4. Install and open **Duskwave**.
+
+The APK is signed with the Duskwave release key. Builds signed with a different key cannot be
+installed over it; uninstall the old app first (back up your data) when switching.
+
+### Install (Windows)
+
+1. Download `Duskwave-1.10.3-Windows-x64.exe` from the releases page.
+2. Run the installer. Windows SmartScreen may ask you to confirm because the installer is not
+   code-signed.
+3. Launch **Duskwave** from the Start Menu or the desktop shortcut.
 
 ## Highlights
 
