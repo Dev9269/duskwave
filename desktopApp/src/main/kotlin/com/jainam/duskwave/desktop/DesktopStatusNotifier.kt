@@ -68,15 +68,15 @@ internal class DesktopStatusNotifierController(
     /** The app's own logo, rendered once — see [setIcon]. */
     private var iconPixmaps: List<TrayPixmap> = emptyList()
 
-    /** Hands the tray the application's own artwork. */
-    fun setIcon(svg: ByteArray) {
+    /** Hands the tray the application's own artwork, as PNG or SVG bytes. */
+    fun setIcon(artwork: ByteArray) {
         if (!isLinuxSession()) {
             // AWT wants one image at the size the tray asks for, not a ladder of pixmaps for a
             // shell to choose from.
-            DesktopAwtTray.setIcon(renderSvg(svg, AWT_ICON_SIZE)?.toImage())
+            DesktopAwtTray.setIcon(renderArtwork(artwork, AWT_ICON_SIZE)?.toImage())
             return
         }
-        val rendered = ICON_SIZES.mapNotNull { size -> renderSvg(svg, size) }
+        val rendered = ICON_SIZES.mapNotNull { size -> renderArtwork(artwork, size) }
         if (rendered.isEmpty()) return
         synchronized(lock) { iconPixmaps = rendered }
         publishProperties()
@@ -284,6 +284,22 @@ private fun TrayPixmap.toImage(): java.awt.image.BufferedImage {
     return image
 }
 
+private fun renderArtwork(artwork: ByteArray, size: Int): TrayPixmap? =
+    if (artwork.isPng()) renderPng(artwork, size) else renderSvg(artwork, size)
+
+private fun ByteArray.isPng(): Boolean =
+    size >= 8 && this[0] == 0x89.toByte() && this[1] == 0x50.toByte() &&
+        this[2] == 0x4E.toByte() && this[3] == 0x47.toByte()
+
+private fun renderPng(png: ByteArray, size: Int): TrayPixmap? = runCatching {
+    val image = org.jetbrains.skia.Image.makeFromEncoded(png)
+    val surface = Surface.makeRasterN32Premul(size, size)
+    val scale = size / maxOf(image.width, image.height).toFloat()
+    surface.canvas.scale(scale, scale)
+    surface.canvas.drawImage(image, 0f, 0f)
+    surface.toTrayPixmap(size)
+}.getOrNull()
+
 private fun renderSvg(svg: ByteArray, size: Int): TrayPixmap? = runCatching {
     val dom = SVGDOM(Data.makeFromBytes(svg))
     dom.setContainerSize(size.toFloat(), size.toFloat())
@@ -292,10 +308,14 @@ private fun renderSvg(svg: ByteArray, size: Int): TrayPixmap? = runCatching {
     val intrinsic = dom.root?.width?.value?.takeIf { it > 0f } ?: size.toFloat()
     surface.canvas.scale(size / intrinsic, size / intrinsic)
     dom.render(surface.canvas)
+    surface.toTrayPixmap(size)
+}.getOrNull()
+
+private fun Surface.toTrayPixmap(size: Int): TrayPixmap? {
     val bitmap = Bitmap()
     bitmap.allocPixels(ImageInfo.makeN32Premul(size, size))
-    if (!surface.readPixels(bitmap, 0, 0)) return@runCatching null
-    val bytes = bitmap.readPixels() ?: return@runCatching null
+    if (!readPixels(bitmap, 0, 0)) return null
+    val bytes = bitmap.readPixels() ?: return null
 
     val argb = ByteArray(size * size * 4)
     for (pixel in 0 until size * size) {
@@ -309,8 +329,8 @@ private fun renderSvg(svg: ByteArray, size: Int): TrayPixmap? = runCatching {
         argb[at + 2] = g
         argb[at + 3] = b
     }
-    TrayPixmap(size, size, argb)
-}.getOrNull()
+    return TrayPixmap(size, size, argb)
+}
 
 /** A host picks whichever of these suits its bar; offering one forces a rescale. */
 private val ICON_SIZES = listOf(22, 32, 48)
