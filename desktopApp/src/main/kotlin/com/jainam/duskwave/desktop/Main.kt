@@ -1,0 +1,189 @@
+package com.jainam.duskwave.desktop
+
+import androidx.compose.runtime.CompositionLocalProvider
+import com.jainam.duskwave.ui.player.PlayerPlatform
+import com.jainam.duskwave.data.DebugLog
+import com.jainam.duskwave.data.TrackLog
+import com.jainam.duskwave.data.innertube.InnerTubeXResolver
+import com.jainam.duskwave.data.innertube.StreamResolver
+import com.jainam.duskwave.data.innertube.potoken.PoTokenGenerator
+import com.jainam.duskwave.data.lyrics.LyricsTranslation
+import com.jainam.duskwave.data.spotify.SpotifyLibrary
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.application
+import androidx.compose.ui.window.rememberWindowState
+import duskwave.desktopapp.generated.resources.Res
+import duskwave.desktopapp.generated.resources.logo
+import java.awt.Dimension
+import java.awt.GraphicsEnvironment
+import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.painterResource
+
+fun main() {
+    // Before any WebView exists, so the sign-in window can start over with an empty jar.
+    DesktopWebCookies.install()
+    DesktopWindowVisibility.install()
+    // The player is the phone's, from the shared UI module; this is what it reads underneath.
+    PlayerPlatform.install(DesktopPlayerHost)
+    com.jainam.duskwave.ui.AppUi.install(DesktopAppUiHost)
+    // The data layer both apps share logs through here, and keeps translated
+    // lyrics beside the rest of the desktop's cache.
+    DebugLog.sink = DebugLog.Sink { level, tag, message, error ->
+        DesktopTrackLog.log("$tag/$level: $message" + (error?.let { " (${it.message})" } ?: ""))
+    }
+    LyricsTranslation.cacheDir = DesktopMediaCache.directory.toFile()
+    // The Spotify library both apps share, on the tokens the web player mints in JavaFX.
+    SpotifyLibrary.auth = SpotifyLibrary.Auth {
+        DesktopSpotifyToken.accessToken()?.let { SpotifyLibrary.Tokens(it, DesktopSpotifyToken.clientToken()) }
+    }
+    // Desktop follows its own language picker (zh-Hant / zh-Hans preserved).
+    com.jainam.duskwave.data.innertube.Innertube.appLanguage = { DesktopStrings.resolvedTag() }
+    // YouTube playback is the phone's StreamResolver over InnerTubeX, with BotGuard PoTokens
+    // minted in JavaFX's WebView where the phone uses Android's.
+    TrackLog.echo = { level, tag, message, error ->
+        DesktopTrackLog.log("$tag/$level: $message" + (error?.let { " (${it.message})" } ?: ""))
+    }
+    StreamResolver.maxKbps = {
+        DesktopStreamClient.ceiling.get() ?: DesktopSourceRegistry.ceiling(null).maxKbps
+    }
+    InnerTubeXResolver.init(
+        filesDir = DesktopMediaCache.directory.toFile(),
+        store = DesktopInnerTubeXStore,
+        poTokenProvider = PoTokenGenerator(
+            createMinter = { DesktopPoTokenWebView.getNewPoTokenGenerator() },
+            available = { DesktopPoTokenWebView.available },
+        ).asTokenProvider(),
+    )
+    // The public "apps open right now" counter lives on the upstream service this fork does not
+    // run, so it is not pinged. Playback, parties and everything local are unaffected.
+    desktopMain()
+}
+
+private fun desktopMain() = application {
+    // Closing puts the window away rather than ending the process, while there is a tray icon to
+    // bring it back from — see [DesktopWindowVisibility].
+    val visible by DesktopWindowVisibility.visible.collectAsState()
+    val state = rememberWindowState(width = 1_220.dp, height = 780.dp)
+    LaunchedEffect(visible) {
+        if (visible && state.isMinimized) {
+            state.isMinimized = false
+        }
+    }
+    // Hoisted so the player can fill the screen and the caption buttons can maximize — see
+    // [DesktopWindowMode]. Fullscreen on Windows is a native borderless window that covers the
+    // taskbar, so it needs no placement change here; only ordinary maximize does.
+    val placement by DesktopWindowMode.placement.collectAsState()
+    LaunchedEffect(placement) { state.placement = placement }
+    // ...and back, for the times the window is moved between placements by something that is not
+    // us; see [DesktopWindowMode.adopt].
+    LaunchedEffect(state) {
+        snapshotFlow { state.placement }.collect(DesktopWindowMode::adopt)
+    }
+    val maximized by DesktopWindowMode.maximized.collectAsState()
+    LaunchedEffect(maximized) {
+        if (DesktopPlatform.isMac) {
+            DesktopMacFrame.updateCornerRadius(maximized)
+        }
+    }
+    Window(
+        onCloseRequest = { if (DesktopWindowVisibility.onCloseRequest()) exitApplication() },
+        visible = visible,
+        title = "Duskwave",
+        icon = painterResource(Res.drawable.logo),
+        state = state,
+        // No system title bar on Windows, where the application draws its own instead — see
+        // [DesktopWindowChrome].
+        undecorated = DesktopPlatform.drawsOwnWindowFrame,
+        // For Mica and Acrylic behind the sidebar and top bar: only a transparent window lets
+        // DWM's material show through the chrome. Fixed at creation, so it is on wherever the
+        // material is possible and the chosen one can be switched live — see [DesktopWindowBackdrop].
+        transparent = DesktopWindowBackdrop.available,
+        resizable = true,
+    ) {
+        val composeWindow = window
+        val openingSize = remember { state.size }
+        LaunchedEffect(composeWindow) {
+            DesktopWindowVisibility.attachWindow(composeWindow)
+            // AWT's default is white, and it is what shows for the frame or two a moved or resized
+            // window takes to repaint: a white band along its edges.
+            // Not over a transparent window, whose clear background is what the material shows
+            // through; DWM moves that window, so there is no band to hide.
+            if (!DesktopWindowBackdrop.available) {
+                composeWindow.background = java.awt.Color.BLACK
+                composeWindow.contentPane.background = java.awt.Color.BLACK
+            } else {
+                composeWindow.background = java.awt.Color(0, 0, 0, 0)
+                composeWindow.contentPane.background = java.awt.Color(0, 0, 0, 0)
+                (composeWindow.contentPane as? javax.swing.JComponent)?.isOpaque = false
+                composeWindow.rootPane.isOpaque = false
+            }
+            // AWT's window sizes are in user-space units, and on Windows those are the same unit
+            // Compose calls dp: a 1220dp window is 1220 AWT units at any display scale. Scaling
+            // them by the graphics transform — as if they were device pixels — opens the window
+            // at 1.25x its intended size on a 125% display.
+            composeWindow.minimumSize = Dimension(
+                MIN_WINDOW_WIDTH_DP.roundToInt(),
+                MIN_WINDOW_HEIGHT_DP.roundToInt(),
+            )
+            // Setting AWT's minimum during the first composition can resize the native peer to
+            // that minimum without updating Compose's state. Compose would then keep laying out a
+            // 1220dp surface inside a 900dp window, cropping the right edge and putting its resize
+            // boundary off-screen until a maximize/restore cycle synchronised the two. Re-assert
+            // the requested opening size on the native peer so both layers start in agreement.
+            // A screen too small for it is clamped by Windows, but Compose's window state would
+            // keep laying out the requested size: a surface larger than the peer, whose trailing
+            // controls — the caption buttons included — fall off its edge. Clamp to the usable
+            // screen area here and write the result back to the state so the layout and the
+            // window agree.
+            val workArea = GraphicsEnvironment.getLocalGraphicsEnvironment().maximumWindowBounds
+            val width = openingSize.width.value.roundToInt().coerceAtMost(workArea.width)
+            val height = openingSize.height.value.roundToInt().coerceAtMost(workArea.height)
+            composeWindow.size = Dimension(width, height)
+            val syncedSize = DpSize(width.dp, height.dp)
+            if (state.size != syncedSize) state.size = syncedSize
+            if (DesktopPlatform.isWindows && DesktopWindowsFrame.install("Duskwave")) {
+                DesktopWindowBackdrop.apply()
+            } else if (DesktopPlatform.isMac && DesktopMacFrame.install(composeWindow)) {
+                DesktopWindowBackdrop.apply()
+            }
+        }
+        val actions = remember {
+            DesktopWindowActions(
+                minimize = {
+                    if (!DesktopWindowsFrame.minimize()) state.isMinimized = true
+                },
+                toggleMaximize = {
+                    if (!DesktopWindowsFrame.toggleMaximize()) {
+                        // An undecorated AWT window otherwise maximizes to the monitor bounds on
+                        // Windows when the native frame bridge is unavailable. Give AWT the
+                        // monitor's usable work area before Compose switches the placement.
+                        if (DesktopPlatform.isWindows && !DesktopWindowMode.maximized.value) {
+                            composeWindow.maximizedBounds =
+                                GraphicsEnvironment.getLocalGraphicsEnvironment().maximumWindowBounds
+                        }
+                        DesktopWindowMode.toggleMaximized()
+                    }
+                },
+                // The same door the system's close button went through, so the tray keeps the
+                // process alive exactly as it did before.
+                close = { if (DesktopWindowVisibility.onCloseRequest()) exitApplication() },
+            )
+        }
+        CompositionLocalProvider(
+            LocalDesktopWindowActions provides actions,
+            LocalDesktopWindowScope provides this,
+        ) {
+            DuskwaveDesktopApp()
+        }
+    }
+}
+
+private const val MIN_WINDOW_WIDTH_DP = 900.0
+private const val MIN_WINDOW_HEIGHT_DP = 600.0

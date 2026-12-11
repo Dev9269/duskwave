@@ -8,7 +8,7 @@
 
 **Feel every note.**
 
-A dark, cinematic music app for Android — built and rebranded by **Jainam H Maru (Dev9269)**.
+A dark, cinematic music app for Android, Windows, and macOS — built and rebranded by **Jainam H Maru (Dev9269)**.
 
 [![Download APK](https://img.shields.io/badge/Download-APK-ffb86b?style=for-the-badge&logo=android&logoColor=1a1008)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk)
 [![Website](https://img.shields.io/badge/Website-Live-8b7bff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dev9269.github.io/duskwave/)
@@ -35,7 +35,7 @@ A dark, cinematic music app for Android — built and rebranded by **Jainam H Ma
 
 **Duskwave** is an Android music streaming app with a bold, dark, cinematic interface. It is designed for people who want their music player to feel as good as the music itself — smooth, immersive, and made for late-night listening.
 
-This repository contains the Duskwave Android project (phone app), along with TV, Wear OS, shared, and backend modules.
+This repository contains the Duskwave Android project (phone app), a native Compose Desktop app for Windows/macOS/Linux, along with TV, Wear OS, shared, and backend modules.
 
 > [!IMPORTANT]
 > Duskwave is an independent project and is **not affiliated with, endorsed by, or connected to YouTube, Google, Spotify, or any other music service**. Use it at your own discretion and follow the terms of the services you access.
@@ -71,6 +71,8 @@ This repository contains the Duskwave Android project (phone app), along with TV
 ```text
 .
 ├── app/          # Main Android phone app
+├── desktopApp/   # Compose Desktop app (Windows/macOS/Linux)
+├── desktopUi/    # Desktop player UI shared with the phone's player
 ├── tv/           # Android TV app
 ├── wearos/       # Wear OS companion app
 ├── shared/       # Shared Kotlin logic
@@ -129,6 +131,39 @@ app/build/outputs/apk/prod/debug/app-prod-universal-debug.apk
 ```powershell
 adb install -r app\build\outputs\apk\prod\debug\app-prod-universal-debug.apk
 ```
+
+### Build Desktop (Windows)
+
+The desktop app is built from the same Kotlin codebase as the phone app — no Electron or
+web player. It needs **JDK 21**, plus:
+
+- **CMake 3.22+**, **Ninja**, and a **MinGW-w64** C++ compiler for the native window, SMTC,
+  and Automix analyser bridges.
+- **WiX 3** for the `.exe`/`.msi` installers.
+
+```powershell
+$env:JAVA_HOME="C:\Path\To\jdk-21"
+$env:Path="$env:JAVA_HOME\bin;<mingw64>\bin;<cmake>\bin;$env:Path"
+
+# Run from source
+.\gradlew.bat :desktopApp:run
+
+# Portable app image
+.\gradlew.bat :desktopApp:createDistributable
+
+# Windows installer
+.\gradlew.bat :desktopApp:packageExe
+```
+
+Outputs:
+
+```text
+desktopApp/build/compose/binaries/main/app/Duskwave/Duskwave.exe
+desktopApp/build/compose/binaries/main/exe/Duskwave-<version>.exe
+```
+
+On macOS, `:desktopApp:packageDmg` produces the `.dmg`; Linux builds use `packageDeb` /
+`packageRpm`.
 
 ## Website
 

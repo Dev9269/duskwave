@@ -9,7 +9,8 @@ package com.jainam.duskwave.data.listentogether
  */
 object JamInvite {
 
-    const val ORIGIN = "https://duskwave.kushagrasingh.in"
+    // The working party host this fork ships with. It serves the invite pages the app opens.
+    const val ORIGIN = "https://bitchord-listen-together.onrender.com"
 
     /** How many characters a party code carries. */
     const val CODE_LENGTH = 6
