@@ -3,11 +3,11 @@ set -euo pipefail
 
 ADB="${ADB:-adb}"
 APP="${APP:-com.dev.duskwave}"
-RECEIVER="$APP/com.music.duskwave.download.DownloadTestReceiver"
-ACTIVITY="$APP/com.music.duskwave.MainActivity"
-SEED="com.music.duskwave.debug.SEED_DOWNLOAD_DEATH_TEST"
-VERIFY="com.music.duskwave.debug.VERIFY_DOWNLOAD_DEATH_TEST"
-CLEAN="com.music.duskwave.debug.CLEAN_DOWNLOAD_DEATH_TEST"
+RECEIVER="$APP/com.jainam.duskwave.download.DownloadTestReceiver"
+ACTIVITY="$APP/com.jainam.duskwave.MainActivity"
+SEED="com.jainam.duskwave.debug.SEED_DOWNLOAD_DEATH_TEST"
+VERIFY="com.jainam.duskwave.debug.VERIFY_DOWNLOAD_DEATH_TEST"
+CLEAN="com.jainam.duskwave.debug.CLEAN_DOWNLOAD_DEATH_TEST"
 
 device_cat() {
   "$ADB" shell run-as "$APP" cat "files/$1" 2>/dev/null | tr -d '\r'
