@@ -1,4 +1,4 @@
-module github.com/KabirSinghBhatia/BitChord/backend
+module github.com/Dev9269/duskwave/backend
 
 go 1.27.0
 
