@@ -71,24 +71,20 @@ jobs:
       - name: Test
         run: ./gradlew :shared:jvmTest :desktopApp:test --console=plain
 
-      - name: Package
-        run: ./gradlew :desktopApp:packageDeb :desktopApp:packageRpm --console=plain
-
+      # The deb and rpm tasks consume the app image, so the portable copy is made
+      # first, straight after the tests.
       - name: Portable tarball
         run: |
           set -eu
           version=$(awk -F'"' '/duskwaveVersionName/ { print $4; exit }' build.gradle.kts)
-          base=desktopApp/build/compose/binaries/main
+          ./gradlew :desktopApp:createDistributable --console=plain
+          app=desktopApp/build/compose/binaries/main/app/Duskwave
           echo "version=$version"
-          find "$base" -maxdepth 3 -type d | sort
-          launcher=$(find "$base" -maxdepth 4 -type f -name Duskwave | head -1)
-          if [ -z "$launcher" ]; then
-            echo "no Duskwave launcher under $base" >&2
-            exit 1
-          fi
-          app=$(dirname "$(dirname "$launcher")")
-          echo "app=$app"
+          test -x "$app/bin/Duskwave"
           tar -czf "Duskwave-${version}-linux-x86_64.tar.gz" -C "$app" .
+
+      - name: Package
+        run: ./gradlew :desktopApp:packageDeb :desktopApp:packageRpm --console=plain
 
       - name: Verify artifacts
         run: |
