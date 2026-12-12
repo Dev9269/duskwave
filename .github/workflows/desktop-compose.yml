@@ -1,0 +1,135 @@
+name: Desktop (Compose)
+
+# Builds and tests the native Compose desktop app on the platforms it ships to.
+#
+# This is the app in `desktopApp/` — not the Electron player under `web/`, which
+# has its own long-standing `desktop.yml`. Installers are made on the system
+# they are for, because jpackage only packages its own host platform.
+#
+# - Push to main (app sources only) and manual runs: build, test, and keep the
+#   installers as workflow artifacts.
+# - macOS runs twice: macos-15-intel for x64, macos-15 for Apple Silicon.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'desktopApp/**'
+      - 'desktopUi/**'
+      - 'shared/**'
+      - 'sharedUi/**'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew'
+      - '.github/workflows/desktop-compose.yml'
+  pull_request:
+    paths:
+      - 'desktopApp/**'
+      - 'desktopUi/**'
+      - 'shared/**'
+      - 'sharedUi/**'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew'
+      - '.github/workflows/desktop-compose.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: desktop-compose-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux x64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # cmake + ninja build the Automix analyser; without them the Linux build
+      # still succeeds but quietly ships with no analyser.
+      - name: Native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build rpm
+
+      - name: Test
+        run: ./gradlew :shared:jvmTest :desktopApp:test --console=plain
+
+      - name: Package
+        run: ./gradlew :desktopApp:packageDeb :desktopApp:packageRpm --console=plain
+
+      - name: Portable tarball
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/.*duskwaveVersionName"\] = "\([0-9.]*\)".*/\1/p' build.gradle.kts | head -1)
+          app=desktopApp/build/compose/binaries/main/app/Duskwave
+          test -x "$app/bin/Duskwave"
+          tar -czf "Duskwave-${version}-linux-x86_64.tar.gz" -C "$app" .
+
+      - name: Verify artifacts
+        run: |
+          set -euo pipefail
+          ls -l desktopApp/build/compose/binaries/main/deb desktopApp/build/compose/binaries/main/rpm
+          ls -l Duskwave-*-linux-x86_64.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duskwave-linux-x64
+          if-no-files-found: error
+          path: |
+            desktopApp/build/compose/binaries/main/deb/*.deb
+            desktopApp/build/compose/binaries/main/rpm/*.rpm
+            Duskwave-*-linux-x86_64.tar.gz
+
+  macos:
+    name: macOS ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            arch: x64
+          - runner: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test
+        run: ./gradlew :shared:jvmTest :desktopApp:test --console=plain
+
+      - name: Package
+        run: ./gradlew :desktopApp:packageDmg --console=plain
+
+      - name: Verify artifacts
+        run: ls -l desktopApp/build/compose/binaries/main/dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duskwave-macos-${{ matrix.arch }}
+          if-no-files-found: error
+          path: desktopApp/build/compose/binaries/main/dmg/*.dmg
