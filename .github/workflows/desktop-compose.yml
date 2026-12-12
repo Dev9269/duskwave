@@ -141,7 +141,15 @@ jobs:
           version=$(awk -F'"' '/duskwaveVersionName/ { print $4; exit }' build.gradle.kts)
           dmg=$(ls desktopApp/build/compose/binaries/main/dmg/*.dmg)
           mv "$dmg" "Duskwave-${version}-macos-${{ matrix.arch }}.dmg"
-          ls -l Duskwave-*-macos-*.dmg
+          dmg="Duskwave-${version}-macos-${{ matrix.arch }}.dmg"
+          hdiutil attach -nobrowse -readonly "$dmg" > /tmp/attach.txt
+          vol=$(awk -F'\t' '/\/Volumes\// { print $NF; exit }' /tmp/attach.txt)
+          echo "mounted at $vol"
+          test -x "$vol/Duskwave.app/Contents/MacOS/Duskwave"
+          test -f "$vol/Duskwave.app/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$vol/Duskwave.app/Contents/Info.plist"
+          hdiutil detach "$vol" > /dev/null
+          ls -l "$dmg"
 
       - uses: actions/upload-artifact@v7
         with:
