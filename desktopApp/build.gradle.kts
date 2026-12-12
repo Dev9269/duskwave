@@ -87,8 +87,12 @@ dependencies {
     // The shared player loads artwork through Coil, as the phone does.
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
 
-    // Automix runs the same two models the Android build does.
-    implementation("com.microsoft.onnxruntime:onnxruntime:1.29.0")
+    // Automix runs the same two models the Android build does. onnxruntime stopped
+    // shipping Intel macOS natives after 1.20, and without one the beat model cannot
+    // load, so Intel Macs stay on the last release that has osx-x64 while everyone
+    // else rides the current one. The Java API used here is unchanged since 1.20.
+    val onnxRuntimeVersion = if (targetOs == "macos" && !isArm64) "1.20.0" else "1.29.0"
+    implementation("com.microsoft.onnxruntime:onnxruntime:$onnxRuntimeVersion")
 
     // Decoding, resampling and demuxing for the audio engine.
     implementation("org.bytedeco:javacpp:$javacppVersion")

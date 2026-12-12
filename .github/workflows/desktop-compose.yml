@@ -2,7 +2,7 @@ name: Desktop (Compose)
 
 # Builds and tests the native Compose desktop app on the platforms it ships to.
 #
-# This is the app in `desktopApp/` — not the Electron player under `web/`, which
+# This is the app in `desktopApp/` â€” not the Electron player under `web/`, which
 # has its own long-standing `desktop.yml`. Installers are made on the system
 # they are for, because jpackage only packages its own host platform.
 #
@@ -51,14 +51,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       # cmake + ninja build the Automix analyser; without them the Linux build
       # still succeeds but quietly ships with no analyser.
@@ -76,9 +76,10 @@ jobs:
 
       - name: Portable tarball
         run: |
-          set -euo pipefail
-          version=$(sed -n 's/.*duskwaveVersionName"\] = "\([0-9.]*\)".*/\1/p' build.gradle.kts | head -1)
+          set -eu
+          version=$(awk -F'"' '/duskwaveVersionName/ { print $4; exit }' build.gradle.kts)
           app=desktopApp/build/compose/binaries/main/app/Duskwave
+          echo "version=$version"
           test -x "$app/bin/Duskwave"
           tar -czf "Duskwave-${version}-linux-x86_64.tar.gz" -C "$app" .
 
@@ -88,7 +89,7 @@ jobs:
           ls -l desktopApp/build/compose/binaries/main/deb desktopApp/build/compose/binaries/main/rpm
           ls -l Duskwave-*-linux-x86_64.tar.gz
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: duskwave-linux-x64
           if-no-files-found: error
@@ -110,14 +111,14 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Test
         run: ./gradlew :shared:jvmTest :desktopApp:test --console=plain
@@ -128,7 +129,7 @@ jobs:
       - name: Verify artifacts
         run: ls -l desktopApp/build/compose/binaries/main/dmg
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: duskwave-macos-${{ matrix.arch }}
           if-no-files-found: error
