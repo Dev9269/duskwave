@@ -8,7 +8,7 @@
 
 **Feel every note.**
 
-A dark, cinematic music app for Android, Windows, and macOS — built and rebranded by **Jainam H Maru (Dev9269)**.
+A dark, cinematic music app for Android, Windows, Linux, and macOS — built and rebranded by **Jainam H Maru (Dev9269)**.
 
 [![Download APK](https://img.shields.io/badge/Download-APK-ffb86b?style=for-the-badge&logo=android&logoColor=1a1008)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk)
 [![Website](https://img.shields.io/badge/Website-Live-8b7bff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dev9269.github.io/duskwave/)
@@ -45,6 +45,9 @@ This repository contains the Duskwave Android project (phone app), a native Comp
 - **Website:** https://dev9269.github.io/duskwave/
 - **Latest APK:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk
 - **Latest Windows installer:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe
+- **Latest Linux package:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-linux-amd64.deb
+- **Latest macOS (Apple Silicon):** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-macos-arm64.dmg
+- **Latest macOS (Intel):** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-macos-x64.dmg
 - **All releases:** https://github.com/Dev9269/duskwave/releases
 
 ### Install (Android)
@@ -63,6 +66,34 @@ installed over it; uninstall the old app first (back up your data) when switchin
 2. Run the installer. Windows SmartScreen may ask you to confirm because the installer is not
    code-signed.
 3. Launch **Duskwave** from the Start Menu or the desktop shortcut.
+
+### Install (Linux)
+
+1. Download `Duskwave-1.10.4-linux-amd64.deb`, `Duskwave-1.10.4-linux-x86_64.rpm`, or the
+   `Duskwave-1.10.4-linux-x86_64.tar.gz` portable build.
+2. Install the package:
+
+```sh
+sudo apt install ./Duskwave-1.10.4-linux-amd64.deb   # Debian / Ubuntu / Kali
+sudo dnf install ./Duskwave-1.10.4-linux-x86_64.rpm  # Fedora / RHEL
+```
+
+The tarball needs no install: extract it and run `bin/Duskwave`. The app registers
+`org.mpris.MediaPlayer2.duskwave`, so media keys and desktop widgets control playback.
+
+### Install (macOS)
+
+1. Download `Duskwave-1.10.4-macos-arm64.dmg` for Apple Silicon or `Duskwave-1.10.4-macos-x64.dmg`
+   for Intel.
+2. Open the DMG and drag **Duskwave** into **Applications**.
+3. The build is not notarized, so the first launch needs **right-click → Open**, or:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Duskwave.app
+```
+
+Intel builds pin `onnxruntime` 1.20 because later releases dropped the Intel macOS native; this
+keeps Automix working there.
 
 ## Highlights
 
@@ -174,7 +205,18 @@ desktopApp/build/compose/binaries/main/exe/Duskwave-<version>.exe
 ```
 
 On macOS, `:desktopApp:packageDmg` produces the `.dmg`; Linux builds use `packageDeb` /
-`packageRpm`.
+`packageRpm`. jpackage only packages its own host platform, so use the matching system or CI.
+
+### Desktop CI
+
+[`.github/workflows/desktop-compose.yml`](.github/workflows/desktop-compose.yml) builds the Compose
+app on every desktop change:
+
+- **Linux x64** (Ubuntu 24.04): tests, `.deb`, `.rpm`, and a portable `.tar.gz`.
+- **macOS Intel** (`macos-15-intel`) and **macOS Apple Silicon** (`macos-15`): tests and a `.dmg`.
+
+Both macOS jobs are green as of v1.10.4, and the Linux `.deb` was installed and launched on
+Kali 2026.3 with playback, Settings, and MPRIS verified.
 
 ## Website
 
