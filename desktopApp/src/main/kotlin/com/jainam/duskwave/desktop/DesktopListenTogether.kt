@@ -247,7 +247,7 @@ internal object DesktopListenTogether {
     fun inviteUrl(code: String): String {
         val server = activePartyServerBase
         return if (server.isNullOrBlank() || server == DEFAULT_SERVER) {
-            JamInvite.url(code)
+            JamInvite.shareUrl(code)
         } else {
             "$server/invite/${code.uppercase()}"
         }

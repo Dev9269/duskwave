@@ -32,6 +32,7 @@ import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.ceil
+import kotlin.math.pow
 
 /** Playback, decoded here rather than behind JavaFX. */
 /**
@@ -467,6 +468,15 @@ class DesktopPlaybackEngine(
         volume = value.coerceIn(0f, 1f)
         sink.gain = volume
         _state.update { it.copy(volume = volume) }
+    }
+
+    /**
+     * Extra headroom-free gain for quiet laptop speakers. The sink runs a peak limiter whenever
+     * this is above 0 dB, so the boost is audible without the hard clipping a raw gain would add.
+     */
+    fun setVolumeBoost(db: Float) {
+        val amount = db.coerceIn(0f, DesktopVolumeBoostSettings.MAX_DB.toFloat())
+        sink.boostGain = if (amount <= 0f) 1f else 10.0.pow(amount / 20.0).toFloat()
     }
 
     /** Sets the source quality ceiling used the next time a track is resolved. */

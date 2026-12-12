@@ -9,8 +9,14 @@ package com.jainam.duskwave.data.listentogether
  */
 object JamInvite {
 
-    // The working party host this fork ships with. It serves the invite pages the app opens.
+    // The working party host this fork ships with. It serves the party API and web client.
     const val ORIGIN = "https://bitchord-listen-together.onrender.com"
+
+    // Where an invite is shared from. The page there opens the app or shows the code, so the
+    // party host is an implementation detail the recipient never has to see.
+    const val SITE_ORIGIN = "https://dev9269.github.io/duskwave"
+
+    private const val INVITE_PAGE = "$SITE_ORIGIN/invite.html"
 
     /** How many characters a party code carries. */
     const val CODE_LENGTH = 6
@@ -18,13 +24,40 @@ object JamInvite {
     /** The normalized party code, for the public invite URL shape only. */
     fun parse(value: String?): String? {
         val text = value?.trim() ?: return null
-        val prefix = "$ORIGIN/invite/"
-        if (!text.startsWith(prefix, ignoreCase = true)) return null
-        // Not removePrefix: it is case-sensitive, and the check above is not.
-        val code = text.substring(prefix.length).substringBefore('?').substringBefore('#')
-        if (code.length != CODE_LENGTH || !code.all(Char::isLetterOrDigit)) return null
-        return code.uppercase()
+
+        val hostedPrefix = "$ORIGIN/invite/"
+        if (text.startsWith(hostedPrefix, ignoreCase = true)) {
+            return normalizeCode(text.substring(hostedPrefix.length).substringBefore('?').substringBefore('#'))
+        }
+
+        // The link friends receive: .../invite.html?code=ABC123
+        if (text.startsWith(INVITE_PAGE, ignoreCase = true)) {
+            val query = text.substring(INVITE_PAGE.length).removePrefix("?").substringBefore('#')
+            val raw = query.split('&').asSequence()
+                .map { it.split('=', limit = 2) }
+                .firstOrNull { it.size == 2 && it[0].equals("code", ignoreCase = true) }
+                ?.get(1)
+            return raw?.let(::normalizeCode)
+        }
+
+        // The path spelling, so a later page may route /invite/<CODE> without another app update.
+        val pathPrefix = "$SITE_ORIGIN/invite/"
+        if (text.startsWith(pathPrefix, ignoreCase = true)) {
+            return normalizeCode(text.substring(pathPrefix.length).substringBefore('?').substringBefore('#'))
+        }
+
+        return null
     }
 
+    /** The link to share: Duskwave's own page, not the party host's address. */
+    fun shareUrl(code: String): String = "$INVITE_PAGE?code=${code.uppercase()}"
+
+    /** The direct party-host URL, for clients that talk to the server themselves. */
     fun url(code: String): String = "$ORIGIN/invite/${code.uppercase()}"
+
+    private fun normalizeCode(value: String): String? {
+        val cleaned = value.trim()
+        if (cleaned.length != CODE_LENGTH || !cleaned.all(Char::isLetterOrDigit)) return null
+        return cleaned.uppercase()
+    }
 }

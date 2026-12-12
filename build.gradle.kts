@@ -42,8 +42,8 @@ buildscript {
  * No "v" in the name â€” the in-app updater reads it as a number; the "v" is the
  * release tag's alone.
  */
-extra["duskwaveVersionCode"] = 45
-extra["duskwaveVersionName"] = "1.10.3"
+extra["duskwaveVersionCode"] = 46
+extra["duskwaveVersionName"] = "1.10.4"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",

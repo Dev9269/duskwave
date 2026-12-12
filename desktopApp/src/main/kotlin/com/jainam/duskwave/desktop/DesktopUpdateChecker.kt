@@ -35,7 +35,7 @@ internal object DesktopUpdateChecker {
     private const val LATEST_RELEASE_URL =
         "https://api.github.com/repos/Dev9269/duskwave/releases/latest"
 
-    val currentVersion: String = System.getProperty("duskwave.version") ?: "1.10.3"
+    val currentVersion: String = System.getProperty("duskwave.version") ?: "1.10.4"
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -67,12 +67,13 @@ internal object DesktopUpdateChecker {
 
     /**
      * The release names its files `Duskwave-<version>-windows-x64-setup.exe` and
-     * `Duskwave-<version>-linux-x86_64.AppImage` (see .github/workflows/release.yml); match on the
-     * platform part so a version change does not matter.
+     * `Duskwave-<version>-linux-x86_64.AppImage`; match on the platform part so a version change
+     * does not matter. The older `Windows-x64.exe` spelling is still accepted because v1.10.3
+     * shipped with it.
      */
     private fun installerUrl(release: JsonObject): String? {
         val suffixes = when {
-            DesktopPlatform.isWindows -> listOf("-windows-x64-setup.exe")
+            DesktopPlatform.isWindows -> listOf("-windows-x64-setup.exe", "-windows-x64.exe")
             DesktopPlatform.isLinux -> listOf(".AppImage", "-linux-amd64.deb")
             else -> return null
         }

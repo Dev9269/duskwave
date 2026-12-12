@@ -2,6 +2,7 @@ package com.jainam.duskwave.data.listentogether
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 
 /**
@@ -60,5 +61,36 @@ class JamInviteTest {
     @Test
     fun `a built url round-trips`() {
         assertEquals("ZZ99QQ", JamInvite.parse(JamInvite.url("zz99qq")))
+    }
+
+    @Test
+    fun `the shared link is Duskwave's own page, not the party host`() {
+        val link = JamInvite.shareUrl("abc123")
+
+        assertEquals("ABC123", JamInvite.parse(link))
+        assertFalse(link.contains("bitchord", ignoreCase = true), link)
+        assertEquals("https://dev9269.github.io/duskwave/invite.html?code=ABC123", link)
+    }
+
+    @Test
+    fun `the invite page accepts its code in any query order`() {
+        val base = "${JamInvite.SITE_ORIGIN}/invite.html"
+        assertEquals("ABC123", JamInvite.parse("$base?code=abc123&utm=x"))
+        assertEquals("ABC123", JamInvite.parse("$base?utm=x&code=ABC123#top"))
+        assertEquals("ABC123", JamInvite.parse("$base?CODE=ABC123"))
+    }
+
+    @Test
+    fun `the path spelling of the invite page also round-trips`() {
+        assertEquals("ABC123", JamInvite.parse("${JamInvite.SITE_ORIGIN}/invite/abc123"))
+    }
+
+    @Test
+    fun `the invite page still refuses a bad or missing code`() {
+        val base = "${JamInvite.SITE_ORIGIN}/invite.html"
+        assertNull(JamInvite.parse(base))
+        assertNull(JamInvite.parse("$base?code=ABC12"))
+        assertNull(JamInvite.parse("$base?other=ABC123"))
+        assertNull(JamInvite.parse("http://dev9269.github.io/duskwave/invite.html?code=ABC123"))
     }
 }

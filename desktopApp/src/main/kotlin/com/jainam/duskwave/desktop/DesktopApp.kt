@@ -1747,6 +1747,11 @@ fun DuskwaveDesktopApp() {
 
     LaunchedEffect(playbackSpeed) { playbackEngine.setPlaybackSpeed(playbackSpeed) }
     LaunchedEffect(volume) { playbackEngine.setVolume(volume) }
+    val volumeBoostEnabled by DesktopVolumeBoostSettings.enabled.collectAsState()
+    val volumeBoostAmount by DesktopVolumeBoostSettings.amountDb.collectAsState()
+    LaunchedEffect(volumeBoostEnabled, volumeBoostAmount) {
+        playbackEngine.setVolumeBoost(if (volumeBoostEnabled) volumeBoostAmount.toFloat() else 0f)
+    }
     LaunchedEffect(audioQuality) { playbackEngine.setAudioQuality(audioQuality.name) }
     LaunchedEffect(automixPerformance) {
         playbackEngine.setAutomixPerformance(automixPerformance)
@@ -6113,6 +6118,8 @@ private fun DesktopSettingsScreen(
                         }
                     }
                     val eqOn by DesktopEqualizerSettings.enabled.collectAsState()
+                    val volumeBoostOn by DesktopVolumeBoostSettings.enabled.collectAsState()
+                    val volumeBoostAmount by DesktopVolumeBoostSettings.amountDb.collectAsState()
                     SettingsToggle(
                         DesktopStrings["skip_silence", "Skip silence"],
                         DesktopStrings["d_shorten_long_gaps_rather_than_playing_them_out", "Shorten long gaps rather than playing them out"],
@@ -6135,6 +6142,31 @@ private fun DesktopSettingsScreen(
                         dolbyAtmos && DesktopCodecs.supportsDolbyAtmos,
                         { if (DesktopCodecs.supportsDolbyAtmos) onDolbyAtmosChange(it) },
                     )
+                    SettingsToggle(
+                        DesktopStrings["volume_boost", "Volume boost"],
+                        DesktopStrings[
+                            "volume_boost_subtitle",
+                            "Raises quiet laptop speakers. Loud peaks are limited, not clipped.",
+                        ],
+                        volumeBoostOn,
+                        { DesktopVolumeBoostSettings.setEnabled(it) },
+                    )
+                    if (volumeBoostOn && settingsRowVisible(DesktopStrings["volume_boost", "Volume boost"])) {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+                            Text("Boost amount", style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                "+$volumeBoostAmount dB",
+                                color = DesktopSecondary,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            DesktopBareSlider(
+                                value = volumeBoostAmount.toFloat(),
+                                onValueChange = { DesktopVolumeBoostSettings.setAmountDb(it.roundToInt()) },
+                                valueRange = 0f..DesktopVolumeBoostSettings.MAX_DB.toFloat(),
+                                steps = DesktopVolumeBoostSettings.MAX_DB - 1,
+                            )
+                        }
+                    }
                     SettingsNavigationRow(
                         title = DesktopStrings["equalizer", "Equalizer"],
                         subtitle = if (eqOn) {
@@ -6673,7 +6705,7 @@ private fun DesktopSettingsScreen(
 /** The line at the foot of the settings sheet, as Android has it. */
 @Composable
 private fun DesktopSettingsFooter(onLicenses: () -> Unit) {
-    val version = remember { System.getProperty("duskwave.version") ?: "1.10.3" }
+    val version = remember { System.getProperty("duskwave.version") ?: "1.10.4" }
     val linkStyles = TextLinkStyles(
         style = SpanStyle(color = DesktopAccent, textDecoration = TextDecoration.Underline),
     )

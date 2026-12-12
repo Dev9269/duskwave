@@ -21,6 +21,9 @@ internal class DesktopAudioSink {
     /** Reused conversion buffer; only the playback thread touches it. */
     private var staging = ByteArray(0)
 
+    /** Peak protection for the volume boost; idle when the boost is off. */
+    private val limiter = DesktopOutputLimiter()
+
     /** Kept short: enough to distinguish real samples from a pipeline producing silence. */
     private var diagnosticBlocks = 0
 
@@ -31,6 +34,18 @@ internal class DesktopAudioSink {
     /** Playback gain, applied to the samples rather than to a mixer control. */
     @Volatile
     var gain: Float = 1f
+
+    /**
+     * Extra linear gain from the volume-boost setting. Above 1, [write] sends the signal through
+     * [limiter] so the boost cannot clip; 1 leaves the old path untouched.
+     */
+    @Volatile
+    var boostGain: Float = 1f
+        set(value) {
+            val linear = value.coerceAtLeast(1f)
+            field = linear
+            if (linear <= 1f) limiter.reset()
+        }
 
     val isOpen: Boolean get() = windowsOutput || line != null
 
@@ -53,6 +68,7 @@ internal class DesktopAudioSink {
                 openedForSelection = selectedDevice
                 format = requested
                 diagnosticBlocks = 0
+                limiter.reset()
                 closeLine(previous)
                 DesktopTrackLog.log(
                     "audio output opened: ${deviceName ?: "Windows system default"} · " +
@@ -118,6 +134,7 @@ internal class DesktopAudioSink {
         openedForSelection = selectedDevice
         format = accepted
         diagnosticBlocks = 0
+        limiter.reset()
         closeLine(previous)
         DesktopTrackLog.log(
             "audio output opened: ${deviceName ?: "system default"} · " +
@@ -151,37 +168,44 @@ internal class DesktopAudioSink {
 
     /** Writes [count] interleaved samples, blocking until the device takes them. */
     fun write(samples: FloatArray, count: Int): Int {
+        if (count <= 0) return 0
+        val effectiveGain = gain * boostGain
+        val writeGain: Float
+        if (effectiveGain > 1f) {
+            limiter.process(samples, count, effectiveGain, format.channels, format.sampleRate)
+            writeGain = 1f
+        } else {
+            writeGain = effectiveGain
+        }
         if (windowsOutput) {
-            val written = DesktopWindowsAudio.write(samples, count, gain)
-            diagnose(samples, count, written)
+            val written = DesktopWindowsAudio.write(samples, count, writeGain)
+            diagnose(samples, count, written, effectiveGain)
             return written
         }
         val target = line ?: return 0
-        if (count <= 0) return 0
-        val bytes = convert(samples, count)
+        val bytes = convert(samples, count, writeGain)
         val written = target.write(bytes, 0, count * format.bytesPerSample)
-        diagnose(samples, count, written)
+        diagnose(samples, count, written, effectiveGain)
         return written
     }
 
-    private fun diagnose(samples: FloatArray, count: Int, written: Int) {
+    private fun diagnose(samples: FloatArray, count: Int, written: Int, effectiveGain: Float) {
         if (diagnosticBlocks < DIAGNOSTIC_BLOCK_LIMIT) {
             diagnosticBlocks++
             val peak = (0 until minOf(count, samples.size)).maxOfOrNull { kotlin.math.abs(samples[it]) } ?: 0f
             if (peak > AUDIBLE_SIGNAL_FLOOR || diagnosticBlocks == DIAGNOSTIC_BLOCK_LIMIT) {
                 DesktopTrackLog.log(
                     "audio output signal: peak=${"%.4f".format(java.util.Locale.ROOT, peak)} " +
-                        "gain=${"%.2f".format(java.util.Locale.ROOT, gain)} wrote=$written bytes",
+                        "gain=${"%.2f".format(java.util.Locale.ROOT, effectiveGain)} wrote=$written bytes",
                 )
                 diagnosticBlocks = DIAGNOSTIC_BLOCK_LIMIT
             }
         }
     }
 
-    /** Floats to whatever the device accepted, scaled by [gain]. */
-    private fun convert(samples: FloatArray, count: Int): ByteArray {
+    /** Floats to whatever the device accepted, scaled by [volume]. */
+    private fun convert(samples: FloatArray, count: Int, volume: Float): ByteArray {
         val current = format
-        val volume = gain
         val bytes = count * current.bytesPerSample
         if (staging.size < bytes) staging = ByteArray(bytes)
         val out = staging
@@ -226,6 +250,7 @@ internal class DesktopAudioSink {
 
     /** Throws away what is queued, so a seek is heard at once. */
     fun flush() {
+        limiter.reset()
         if (windowsOutput) DesktopWindowsAudio.flush() else line?.flush()
     }
 
@@ -235,6 +260,7 @@ internal class DesktopAudioSink {
     }
 
     fun close() {
+        limiter.reset()
         if (windowsOutput) {
             DesktopWindowsAudio.close()
             windowsOutput = false

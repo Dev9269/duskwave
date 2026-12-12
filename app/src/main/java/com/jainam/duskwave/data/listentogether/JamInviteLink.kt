@@ -17,13 +17,18 @@ data class ParsedJamInvite(
 object JamInviteLink {
 
     // The working listen-together host (kept as the functional host for this fork).
-    const val ORIGIN = "https://bitchord-listen-together.onrender.com"
+    const val ORIGIN = JamInvite.ORIGIN
 
     private const val EXTRA_CONSUMED = "duskwave.jamInviteConsumed"
     private val WEB_HOSTS = setOf(
         "bitchord-listen-together.onrender.com",
         "duskwave.kushagrasingh.in",
     )
+
+    // The Duskwave invite page the apps share, e.g. /duskwave/invite.html?code=ABC123.
+    private const val SITE_HOST = "dev9269.github.io"
+    private const val SITE_INVITE_PATH = "/duskwave/invite.html"
+    private const val SITE_INVITE_PREFIX = "/duskwave/invite/"
     private const val CUSTOM_SCHEME = "duskwave"
     private const val CUSTOM_HOST = "party"
 
@@ -78,6 +83,21 @@ object JamInviteLink {
             return ParsedJamInvite(code = code, serverUrl = server)
         }
 
+        // 3. The Duskwave invite page: https://dev9269.github.io/duskwave/invite.html?code=<CODE>
+        //    and its path spelling, /duskwave/invite/<CODE>.
+        if (scheme == "https" && host == SITE_HOST) {
+            val path = uri.path.orEmpty()
+            val rawCode = when {
+                path.equals(SITE_INVITE_PATH, ignoreCase = true) ->
+                    extractQueryParam(query, "code") ?: return null
+                path.startsWith(SITE_INVITE_PREFIX, ignoreCase = true) ->
+                    path.substring(SITE_INVITE_PREFIX.length).substringBefore('/')
+                else -> return null
+            }
+            val code = cleanCode(rawCode) ?: return null
+            return ParsedJamInvite(code = code, serverUrl = server)
+        }
+
         return null
     }
 
@@ -86,7 +106,7 @@ object JamInviteLink {
         return if (!base.isNullOrBlank() && !base.equals(ORIGIN, ignoreCase = true)) {
             "$base/invite/${code.uppercase()}"
         } else {
-            "$ORIGIN/invite/${code.uppercase()}"
+            JamInvite.shareUrl(code)
         }
     }
 

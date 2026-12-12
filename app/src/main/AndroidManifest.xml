@@ -247,6 +247,23 @@
                     android:pathPattern="/invite/......" />
             </intent-filter>
 
+            <!-- The Duskwave invite page the app itself shares. Not autoVerify: this
+                 is a landing page, not a domain association, so Android offers the
+                 app beside the browser instead of opening it silently. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="dev9269.github.io"
+                    android:path="/duskwave/invite.html" />
+                <data
+                    android:scheme="https"
+                    android:host="dev9269.github.io"
+                    android:pathPrefix="/duskwave/invite/" />
+            </intent-filter>
+
             <!-- Custom scheme for Listen Together invites on custom server deployments. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
