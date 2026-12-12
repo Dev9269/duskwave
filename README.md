@@ -10,9 +10,9 @@
 
 A dark, cinematic music app for Android, Windows, and macOS — built and rebranded by **Jainam H Maru (Dev9269)**.
 
-[![Download APK](https://img.shields.io/badge/Download-APK-ffb86b?style=for-the-badge&logo=android&logoColor=1a1008)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK-ffb86b?style=for-the-badge&logo=android&logoColor=1a1008)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk)
 [![Website](https://img.shields.io/badge/Website-Live-8b7bff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dev9269.github.io/duskwave/)
-[![Release](https://img.shields.io/badge/Release-v1.10.3-ff5d6c?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dev9269/duskwave/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v1.10.4-ff5d6c?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dev9269/duskwave/releases/latest)
 
 <br/>
 
@@ -43,8 +43,8 @@ This repository contains the Duskwave Android project (phone app), a native Comp
 ## Download
 
 - **Website:** https://dev9269.github.io/duskwave/
-- **Latest APK:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk
-- **Latest Windows installer:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.3-Windows-x64.exe
+- **Latest APK:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk
+- **Latest Windows installer:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe
 - **All releases:** https://github.com/Dev9269/duskwave/releases
 
 ### Install (Android)
@@ -59,7 +59,7 @@ installed over it; uninstall the old app first (back up your data) when switchin
 
 ### Install (Windows)
 
-1. Download `Duskwave-1.10.3-Windows-x64.exe` from the releases page.
+1. Download `Duskwave-1.10.4-windows-x64-setup.exe` from the releases page.
 2. Run the installer. Windows SmartScreen may ask you to confirm because the installer is not
    code-signed.
 3. Launch **Duskwave** from the Start Menu or the desktop shortcut.

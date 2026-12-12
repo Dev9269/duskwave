@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#07080c" />
+  <meta property="og:title" content="Join a listening party on Duskwave" />
+  <meta property="og:description" content="You're invited. Open the invite in Duskwave, or copy the party code and join from Listen Together." />
+  <meta property="og:image" content="https://dev9269.github.io/duskwave/promo/promo-1.webp" />
+  <meta property="og:type" content="website" />
+  <title>Join a listening party · Duskwave</title>
+  <link rel="icon" href="Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-984JQLV6VB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-984JQLV6VB');
+  </script>
+  <style>
+    .invite-page{min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+    .invite-page::before,.invite-page::after{content:'';position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+    .invite-page::before{width:min(60vw,720px);height:min(60vw,720px);right:-12%;top:-16%;background:radial-gradient(circle,rgba(200,255,90,.16),transparent 68%)}
+    .invite-page::after{width:min(46vw,520px);height:min(46vw,520px);left:-14%;bottom:-18%;background:radial-gradient(circle,rgba(82,229,255,.10),transparent 70%)}
+    .invite-nav{position:relative;z-index:2;padding:24px var(--pad);display:flex;justify-content:center}
+    .invite-nav .brand img{border-radius:12px}
+    .invite-main{flex:1;position:relative;z-index:2;display:grid;place-items:center;padding:24px var(--pad) 56px}
+    .invite-card{width:min(560px,100%);padding:clamp(28px,5vw,52px);border:1px solid var(--line2);border-radius:22px;
+      background:linear-gradient(180deg,rgba(18,20,28,.92),rgba(10,11,16,.96));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+      box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(244,239,230,.06);text-align:center;position:relative;overflow:hidden}
+    .invite-card::before{content:'';position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(200,255,90,.55),transparent)}
+    .invite-kicker{display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.28em;
+      color:var(--lime);padding:8px 13px;border:1px solid rgba(200,255,90,.28);border-radius:999px;background:rgba(200,255,90,.05);margin-bottom:22px}
+    .invite-kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(200,255,90,.8)}
+    .invite-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,11vw,94px);line-height:.86;letter-spacing:.015em;margin-bottom:14px}
+    .invite-title span{background:linear-gradient(110deg,var(--paper) 10%,var(--lime) 55%,#9af0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .invite-lede{color:var(--muted);font-size:15px;line-height:1.6;max-width:38ch;margin:0 auto 30px}
+    .invite-code-box{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.28);padding:18px 16px 16px;margin-bottom:22px}
+    .invite-code-label{display:block;font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:.3em;color:var(--muted2);margin-bottom:8px}
+    .invite-code{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,7vw,42px);font-weight:700;letter-spacing:.22em;line-height:1;
+      padding-left:.22em;color:var(--paper);word-break:break-all}
+    .invite-primary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 22px;border-radius:10px;
+      background:var(--lime);color:#090b02;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;
+      transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+    .invite-primary:hover{transform:translateY(-1px);background:#d4ff7a;box-shadow:0 14px 36px rgba(200,255,90,.2)}
+    .invite-primary svg{width:17px;height:17px}
+    .invite-copy{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:9px 16px;border:1px solid var(--line2);border-radius:8px;
+      color:var(--muted);font-size:12px;letter-spacing:.04em;transition:color .2s,border-color .2s,background .2s}
+    .invite-copy:hover{color:var(--paper);border-color:rgba(244,239,230,.35);background:rgba(255,255,255,.03)}
+    .invite-downloads{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+    .invite-downloads span{width:100%;font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:.26em;color:var(--muted2);margin-bottom:2px}
+    .invite-downloads a{font-size:12.5px;color:var(--paper);border-bottom:1px solid rgba(200,255,90,.35);padding-bottom:1px;transition:color .2s,border-color .2s}
+    .invite-downloads a:hover{color:var(--lime);border-color:var(--lime)}
+    .invite-hint{color:var(--muted2);font-size:12px;line-height:1.6;margin-top:20px}
+    .invite-hint.is-urgent{color:var(--lime)}
+    .invite-error{color:#ffb3ba;font-size:13px;line-height:1.6;margin-top:18px}
+    .invite-error a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+    .invite-card.is-invalid .invite-primary,.invite-card.is-invalid .invite-copy,.invite-card.is-invalid .invite-downloads,.invite-card.is-invalid .invite-hint{display:none}
+    .invite-footer{position:relative;z-index:2;padding:0 var(--pad) 26px;text-align:center;color:var(--muted2);font-size:11.5px}
+    .invite-footer a{color:var(--muted);border-bottom:1px solid var(--line2)}
+    @media (max-width:520px){
+      .invite-nav{padding-top:18px}
+      .invite-main{padding-bottom:36px}
+      .invite-card{border-radius:18px}
+    }
+  </style>
+</head>
+<body class="invite-page">
+  <header class="invite-nav">
+    <a class="brand" href="./" aria-label="Duskwave home">
+      <img src="Logo.png" alt="Duskwave logo" width="38" height="38" />
+      <span class="brand-name">DUSKWAVE</span>
+    </a>
+  </header>
+
+  <main class="invite-main">
+    <section class="invite-card" id="inviteCard">
+      <div class="invite-kicker">LISTEN TOGETHER</div>
+      <h1 class="invite-title">YOU'RE <span>INVITED</span></h1>
+      <p class="invite-lede">Join the party and hear the same song at the same moment, wherever you are.</p>
+
+      <div class="invite-code-box">
+        <span class="invite-code-label">PARTY CODE</span>
+        <strong class="invite-code" id="inviteCode">------</strong>
+      </div>
+
+      <a class="invite-primary" id="openApp" href="#">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Open in Duskwave
+      </a>
+      <button class="invite-copy" id="copyCode" type="button">Copy code</button>
+
+      <div class="invite-downloads">
+        <span>DON'T HAVE THE APP?</span>
+        <a href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk">Android APK</a>
+        <a href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe">Windows installer</a>
+      </div>
+
+      <p class="invite-hint" id="inviteHint">On Android the button opens Duskwave. On Windows, copy the code and enter it in Listen Together.</p>
+      <p class="invite-error" id="inviteError" hidden>
+        This invite is missing its party code. Ask the host for a new link, or
+        <a href="./">start from the Duskwave home page</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="invite-footer">
+    Developed &amp; created by <a href="https://dev9269.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Jainam H Maru (Dev9269)</a>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('code') || '').trim();
+      const code = /^[A-Za-z0-9]{6}$/.test(raw) ? raw.toUpperCase() : '';
+      const card = document.getElementById('inviteCard');
+      const codeEl = document.getElementById('inviteCode');
+      const openApp = document.getElementById('openApp');
+      const copyButton = document.getElementById('copyCode');
+      const hint = document.getElementById('inviteHint');
+      const error = document.getElementById('inviteError');
+
+      if (!code) {
+        card.classList.add('is-invalid');
+        error.hidden = false;
+        return;
+      }
+
+      codeEl.textContent = code;
+      openApp.href = 'duskwave://party/' + code;
+      document.title = 'Party ' + code + ' · Duskwave';
+
+      // The custom scheme has no way to report failure, so leave the code on screen
+      // and say what to do if the app did not come forward.
+      openApp.addEventListener('click', function () {
+        window.setTimeout(function () {
+          hint.textContent = 'Didn’t open? Copy the code above and enter it in Duskwave → Listen Together.';
+          hint.classList.add('is-urgent');
+        }, 1600);
+      });
+
+      copyButton.addEventListener('click', function () {
+        const done = function () {
+          copyButton.textContent = 'Copied';
+          window.setTimeout(function () { copyButton.textContent = 'Copy code'; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(function () { done(); });
+        } else {
+          const field = document.createElement('textarea');
+          field.value = code;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          try { document.execCommand('copy'); } catch (ignored) {}
+          document.body.removeChild(field);
+          done();
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

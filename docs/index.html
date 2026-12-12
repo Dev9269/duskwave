@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <script type="importmap">
     {
       "imports": {
@@ -65,9 +65,9 @@
       <a href="#programs">Programs</a>
       <a href="#charts">Charts</a>
       <a href="#schedule">Schedule</a>
-      <a href="#preview">Preview</a>
-      <a class="nav-dl" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk">
-        <span>Download APK</span>
+      <a href="#listen-together">Listen Together</a>
+      <a class="nav-dl" href="#download">
+        <span>Download</span>
       </a>
     </nav>
   </header>
@@ -91,17 +91,17 @@
           </h1>
           <p class="hero-lead hero-anim">A cinematic music player for Android and Windows with a broadcast soul. Dark, loud, and built for after dark — where every track feels like a live transmission.</p>
           <div class="hero-actions hero-anim">
-            <a class="btn btn-primary mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk">
+            <a class="btn btn-primary mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2h14v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Download APK</span>
+              <span>Download for Android</span>
             </a>
-            <a class="btn btn-ghost mag" href="https://github.com/Dev9269/duskwave" target="_blank" rel="noopener noreferrer">
-              <span>View on GitHub</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <a class="btn btn-ghost mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5 11 5.4v5.1H5V6.5Zm6-1.2 8-1.4v6.6h-8V5.3ZM5 12.5h6v5.1l-6-1.1v-4Zm6 0h8v6.6l-8-1.4v-5.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              <span>Download for Windows</span>
             </a>
           </div>
           <div class="hero-meta hero-anim">
-            <div class="meta-item"><span class="meta-k">Version</span><span class="meta-v">v1.10.3</span></div>
+            <div class="meta-item"><span class="meta-k">Version</span><span class="meta-v">v1.10.4</span></div>
             <div class="meta-item"><span class="meta-k">Platform</span><span class="meta-v">Android · Windows</span></div>
             <div class="meta-item"><span class="meta-k">Access</span><span class="meta-v">Free download</span></div>
           </div>
@@ -440,7 +440,7 @@
           <div class="announce-list">
             <div class="announce-item">
               <span class="announce-date">LATEST</span>
-              <p><strong>v1.10.3 is live.</strong> Download the newest Duskwave build with the refreshed in-app logo and fixes.</p>
+              <p><strong>v1.10.4 is live.</strong> Windows gets a peak-limited volume boost for quiet laptops, and Listen Together invites now share a Duskwave link.</p>
             </div>
             <div class="announce-item">
               <span class="announce-date">UPDATE</span>
@@ -508,6 +508,56 @@
       </div>
     </section>
 
+    <!-- LISTEN TOGETHER -->
+    <section class="section together" id="listen-together">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-tag">LISTEN TOGETHER</span><span class="eyebrow-line"></span></p>
+            <h2 class="section-title reveal">SAME SONG.<br><span class="accent">SAME MOMENT.</span></h2>
+          </div>
+          <p class="section-desc reveal">Start a room on Android or Windows, share one code, and everyone hears the same track at the same second.</p>
+        </div>
+
+        <div class="together-grid">
+          <div class="together-card reveal">
+            <div class="together-card-top">
+              <span class="live-pill small"><span class="live-dot"></span><span class="live-text">PARTY LIVE</span></span>
+              <span class="together-slots">UP TO 10 FRIENDS</span>
+            </div>
+            <h3 class="together-title">JOIN A PARTY</h3>
+            <p class="together-copy">Got a six-character code or an invite link? Drop it here and we'll pass it straight to Duskwave.</p>
+            <form class="party-form" id="partyForm" novalidate>
+              <label class="sr-only" for="partyCode">Party code or invite link</label>
+              <input id="partyCode" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="240" placeholder="ABC123 or paste invite link" aria-describedby="partyHint" />
+              <button class="btn btn-primary" type="submit">Join party</button>
+            </form>
+            <p class="party-hint" id="partyHint">You'll land on the invite page with the code ready to open.</p>
+            <p class="party-error" id="partyError" role="alert" hidden>That doesn't look like a party code. Use the six characters from your host.</p>
+          </div>
+
+          <div class="together-steps reveal">
+            <div class="together-step">
+              <span class="step-n">01</span>
+              <div><h4>Start a room</h4><p>Open Listen Together in Duskwave, pick a nickname, and set how many friends can join.</p></div>
+            </div>
+            <div class="together-step">
+              <span class="step-n">02</span>
+              <div><h4>Share the code</h4><p>Send the Duskwave invite link or let friends scan the QR code from your screen.</p></div>
+            </div>
+            <div class="together-step">
+              <span class="step-n">03</span>
+              <div><h4>Press play together</h4><p>The room keeps everyone on the same song and the same beat, with no drift or echo.</p></div>
+            </div>
+            <a class="host-link mag" href="#download">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2h14v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Get Duskwave</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- HOST / CREATOR -->
     <section class="section host" id="host">
       <div class="container host-grid">
@@ -525,7 +575,7 @@
         <div class="host-copy">
           <p class="eyebrow"><span class="eyebrow-tag">BEHIND THE STATION</span><span class="eyebrow-line"></span></p>
           <h2 class="section-title reveal">BUILT BY<br><span class="accent">DEV9269.</span></h2>
-          <p class="lead reveal">Duskwave is an independent Android music app created by <strong>Jainam H Maru</strong> (Dev9269) — designed with obsession for sound, style, and late-night vibes.</p>
+          <p class="lead reveal">Duskwave is an independent music app for Android and Windows created by <strong>Jainam H Maru</strong> (Dev9269) — designed with obsession for sound, style, and late-night vibes.</p>
           <p class="host-body reveal">The goal is simple: make music feel cinematic. From the player to the visuals, Duskwave is built to be the app you open when the lights go low.</p>
           <div class="host-links reveal">
             <a class="host-link mag" href="https://github.com/Dev9269" target="_blank" rel="noopener noreferrer">
@@ -554,28 +604,42 @@
             <p class="eyebrow"><span class="eyebrow-tag">GET THE APP</span><span class="eyebrow-line"></span></p>
             <h2 class="section-title">TURN IT<br><span class="accent">UP.</span></h2>
             <p class="lead">Download Duskwave for Android or Windows and bring the after-dark music experience to your devices.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.3.apk">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2h14v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Download APK</span>
+            <div class="download-grid">
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk">
+                <span class="download-option-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9h10M6 13h12M12 3c3.5 2.6 5.2 6.2 5.2 10.2 0 2.1-.5 4-1.4 5.6a1 1 0 0 1-.9.5H9.1a1 1 0 0 1-.9-.5c-.9-1.6-1.4-3.5-1.4-5.6C6.8 9.2 8.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.6 6.3 7.2 4.8M15.4 6.3l1.4-1.5M4.8 15.4l-1.7.6M19.2 15.4l1.7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <span class="download-option-copy">
+                  <span class="download-option-kind">ANDROID</span>
+                  <span class="download-option-title">Duskwave APK</span>
+                  <span class="download-option-meta">v1.10.4 · Android 8.0+</span>
+                </span>
+                <span class="download-option-arrow" aria-hidden="true">↓</span>
               </a>
-              <a class="btn btn-ghost mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.3-Windows-x64.exe">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5 11 5.4v5.1H5V6.5Zm6-1.2 8-1.4v6.6h-8V5.3ZM5 12.5h6v5.1l-6-1.1v-4Zm6 0h8v6.6l-8-1.4v-5.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-                <span>Download for Windows</span>
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe">
+                <span class="download-option-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5 11 5.4v5.1H5V6.5Zm6-1.2 8-1.4v6.6h-8V5.3ZM5 12.5h6v5.1l-6-1.1v-4Zm6 0h8v6.6l-8-1.4v-5.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="download-option-copy">
+                  <span class="download-option-kind">WINDOWS</span>
+                  <span class="download-option-title">Duskwave installer</span>
+                  <span class="download-option-meta">v1.10.4 · Windows 10/11 x64</span>
+                </span>
+                <span class="download-option-arrow" aria-hidden="true">↓</span>
               </a>
             </div>
-            <p class="install-note">Windows 10/11 x64 · SmartScreen may ask you to confirm the installer.</p>
+            <p class="install-note">Android: allow browser installs. Windows: confirm SmartScreen if asked.</p>
             <div class="install-steps">
-              <div class="step"><span class="step-n">01</span><span>Download the app</span></div>
+              <div class="step"><span class="step-n">01</span><span>Pick your platform</span></div>
               <div class="step"><span class="step-n">02</span><span>Allow the install</span></div>
-              <div class="step"><span class="step-n">03</span><span>Open Duskwave</span></div>
+              <div class="step"><span class="step-n">03</span><span>Sign in and play</span></div>
             </div>
           </div>
           <div class="download-right">
             <div class="download-card">
               <img src="Logo.png" alt="Duskwave logo" class="download-logo" />
               <div class="dl-row"><span>App</span><strong>Duskwave</strong></div>
-              <div class="dl-row"><span>Version</span><strong>v1.10.3</strong></div>
+              <div class="dl-row"><span>Version</span><strong>v1.10.4</strong></div>
               <div class="dl-row"><span>Platform</span><strong>Android · Windows</strong></div>
               <div class="dl-row"><span>Creator</span><strong>Dev9269</strong></div>
               <div class="dl-row"><span>Price</span><strong>Free</strong></div>
@@ -612,6 +676,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script type="module" src="main.js?v=7"></script>
+  <script type="module" src="main.js?v=8"></script>
 </body>
 </html>

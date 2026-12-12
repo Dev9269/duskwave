@@ -538,6 +538,45 @@
   });
 
   // ---------------------------
+  // LISTEN TOGETHER JOIN
+  // ---------------------------
+  const partyForm = $('#partyForm');
+  if (partyForm) {
+    const input = $('#partyCode');
+    const error = $('#partyError');
+    const codePattern = /^[A-Za-z0-9]{6}$/;
+
+    const codeFrom = (raw) => {
+      const value = (raw || '').trim();
+      if (codePattern.test(value)) return value.toUpperCase();
+      try {
+        const url = new URL(value);
+        const param = (url.searchParams.get('code') || '').trim();
+        if (codePattern.test(param)) return param.toUpperCase();
+        const parts = url.pathname.split('/').filter(Boolean);
+        const last = parts[parts.length - 1] || '';
+        if (codePattern.test(last)) return last.toUpperCase();
+      } catch (_) {
+        // Not a URL: fall through to the inline error.
+      }
+      return '';
+    };
+
+    partyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = codeFrom(input.value);
+      if (!code) {
+        error.hidden = false;
+        input.focus();
+        return;
+      }
+      error.hidden = true;
+      window.location.href = 'invite.html?code=' + encodeURIComponent(code);
+    });
+    input.addEventListener('input', () => { error.hidden = true; });
+  }
+
+  // ---------------------------
   // BOOT
   // ---------------------------
   const hasWebGL = initThree();

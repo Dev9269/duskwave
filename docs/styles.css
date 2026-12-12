@@ -300,6 +300,30 @@ main,footer{position:relative;z-index:2}
 .host-link:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px);background:rgba(200,255,90,.04)}
 .host-link svg{flex:0 0 auto}
 
+/* LISTEN TOGETHER */
+.together{background:linear-gradient(180deg,rgba(255,255,255,.015),transparent 35%)}
+.together-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:44px;align-items:stretch}
+.together-card{position:relative;overflow:hidden;border:1px solid rgba(200,255,90,.22);background:linear-gradient(135deg,#15171d 0%,#0f1116 60%,#13161d 100%);padding:34px;display:flex;flex-direction:column}
+.together-card::after{content:'';position:absolute;right:-80px;bottom:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,90,.16),transparent 68%);pointer-events:none}
+.together-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;position:relative;z-index:2}
+.together-slots{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--muted)}
+.together-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,4vw,52px);line-height:.95;letter-spacing:.04em;margin-bottom:12px;position:relative;z-index:2}
+.together-copy{color:var(--muted);font-size:15px;line-height:1.8;max-width:440px;margin-bottom:24px;position:relative;z-index:2}
+.party-form{display:flex;gap:10px;position:relative;z-index:2}
+.party-form input{flex:1;min-width:0;padding:15px 16px;background:rgba(0,0,0,.35);border:1px solid var(--line2);color:var(--paper);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;transition:border-color .25s,box-shadow .25s;border-radius:2px}
+.party-form input::placeholder{color:#7f7a74;font-weight:400;letter-spacing:.02em}
+.party-form input:focus{outline:none;border-color:rgba(200,255,90,.55);box-shadow:0 0 0 3px rgba(200,255,90,.09)}
+.party-form .btn{flex:0 0 auto;padding:15px 22px}
+.party-hint{margin-top:12px;color:#8f8981;font-size:12px;line-height:1.6;position:relative;z-index:2}
+.party-error{margin-top:12px;color:#ff9aa4;font-size:12px;line-height:1.6;position:relative;z-index:2}
+.together-steps{border:1px solid var(--line);background:rgba(255,255,255,.02);padding:28px;display:flex;flex-direction:column}
+.together-step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.together-step:first-child{padding-top:0}
+.together-step h4{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px}
+.together-step p{color:var(--muted);font-size:14px;line-height:1.75}
+.together-steps .host-link{align-self:flex-start;margin-top:22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 /* DOWNLOAD */
 .download-box{position:relative;overflow:hidden;border:1px solid rgba(200,255,90,.2);background:linear-gradient(135deg,#15171d 0%,#0f1116 45%,#14161d 100%);
   padding:58px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
@@ -311,6 +335,16 @@ main,footer{position:relative;z-index:2}
 .step{display:flex;gap:10px;align-items:baseline;font-size:14px;color:#ddd7cd}
 .step-n{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--lime);min-width:24px;line-height:1}
 .download-card{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:30px;min-width:min(100%,340px);backdrop-filter:blur(10px)}
+.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.download-option{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid var(--line2);background:rgba(0,0,0,.22);transition:all .28s var(--ease);min-width:0}
+.download-option:hover{border-color:rgba(200,255,90,.45);background:rgba(200,255,90,.05);transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.download-option-icon{width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;color:var(--lime);border:1px solid rgba(200,255,90,.25);background:rgba(200,255,90,.05)}
+.download-option-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.download-option-kind{font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;color:var(--lime)}
+.download-option-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700}
+.download-option-meta{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.download-option-arrow{margin-left:auto;color:var(--muted);font-size:18px;transition:transform .25s,color .25s}
+.download-option:hover .download-option-arrow{color:var(--lime);transform:translateY(2px)}
 .download-logo{width:96px;height:96px;border-radius:24px;margin-bottom:24px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
 .dl-row{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(244,239,230,.08);font-size:14px}
 .dl-row:last-child{border-bottom:0;padding-bottom:0}
@@ -356,6 +390,8 @@ main,footer{position:relative;z-index:2}
   .host-grid{grid-template-columns:1fr;gap:30px}
   .host-frame{min-height:460px}
   .download-box{grid-template-columns:1fr}
+  .download-grid{grid-template-columns:1fr}
+  .together-grid{grid-template-columns:1fr}
   .announce-grid{grid-template-columns:1fr}
 }
 @media (max-width: 760px){
@@ -367,7 +403,7 @@ main,footer{position:relative;z-index:2}
   .nav-links.open{display:flex}
   .nav-links a{padding:10px 4px}
   .nav-dl{text-align:center;justify-content:center}
-  .hero{padding:120px 20px 50px;min-height:auto}
+  .hero.section{padding:120px 20px 50px;min-height:auto}
   .container{padding:0 20px}
   .hero-title{font-size:clamp(90px,23vw,160px)}
   .hero-lead{font-size:16px}
@@ -385,6 +421,10 @@ main,footer{position:relative;z-index:2}
   .preview-grid{grid-template-columns:1fr}
   .preview-main,.preview-card{min-height:320px}
   .download-box{padding:32px 22px}
+  .download-option-meta{white-space:normal}
+  .party-form{flex-direction:column}
+  .party-form .btn{width:100%;justify-content:center}
+  .together-card{padding:26px 22px}
   .install-steps{flex-direction:column;gap:10px}
   .scroll-cue{display:none}
   .cursor-glow{display:none}
