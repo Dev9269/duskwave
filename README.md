@@ -142,7 +142,7 @@ If you are unsure where to start, ask in [Discussions](https://github.com/Dev926
 ### Android
 
 ```powershell
-$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot"
+# Point JAVA_HOME at your JDK 17 install first.
 $env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
 
 .\gradlew.bat :app:assembleProdDebug
