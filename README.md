@@ -18,7 +18,7 @@ Dark, loud, and built for after dark. One Kotlin codebase, four native platforms
 [![Desktop CI](https://img.shields.io/github/actions/workflow/status/Dev9269/duskwave/desktop-compose.yml?style=flat-square&label=desktop%20CI)](https://github.com/Dev9269/duskwave/actions/workflows/desktop-compose.yml)
 [![Stars](https://img.shields.io/github/stars/Dev9269/duskwave?style=flat-square&color=ffd166)](https://github.com/Dev9269/duskwave/stargazers)
 
-[**Download**](#download) &nbsp;&middot;&nbsp; [**Website**](https://dev9269.github.io/duskwave/) &nbsp;&middot;&nbsp; [**Releases**](https://github.com/Dev9269/duskwave/releases) &nbsp;&middot;&nbsp; [**Discussions**](https://github.com/Dev9269/duskwave/discussions) &nbsp;&middot;&nbsp; [**Report a bug**](https://github.com/Dev9269/duskwave/issues)
+[**Download**](#download) &nbsp;&middot;&nbsp; [**Watch demo**](https://github.com/Dev9269/duskwave/releases/download/v1.10.4/Duskwave-demo.mp4) &nbsp;&middot;&nbsp; [**Website**](https://dev9269.github.io/duskwave/) &nbsp;&middot;&nbsp; [**Releases**](https://github.com/Dev9269/duskwave/releases) &nbsp;&middot;&nbsp; [**Discussions**](https://github.com/Dev9269/duskwave/discussions) &nbsp;&middot;&nbsp; [**Report a bug**](https://github.com/Dev9269/duskwave/issues)
 
 </div>
 

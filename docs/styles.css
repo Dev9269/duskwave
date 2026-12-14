@@ -107,6 +107,11 @@ main,footer{position:relative;z-index:2}
 .dot{color:var(--hot);-webkit-text-fill-color:var(--hot)}
 .hero-lead{max-width:590px;font-size:clamp(16px,1.7vw,20px);line-height:1.85;color:#d7d1c8;margin-bottom:34px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-demo{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.hero-demo:hover{color:var(--paper)}
+.hero-demo-play{position:relative;flex:0 0 auto;width:26px;height:26px;border:1px solid var(--line2);border-radius:50%;transition:border-color .25s,background .25s}
+.hero-demo-play::after{content:"";position:absolute;left:10px;top:8px;border-left:7px solid var(--hot);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.hero-demo:hover .hero-demo-play{border-color:var(--hot);background:rgba(255,77,94,.08)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s,color .25s;white-space:nowrap;position:relative;will-change:transform}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--lime);color:#12150a;box-shadow:0 10px 35px rgba(200,255,90,.2)}
