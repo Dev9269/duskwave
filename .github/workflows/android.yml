@@ -20,7 +20,26 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
+    # Release-signed artifacts need the keystore, which is a local secret and
+    # not present in this repository. Without it Gradle dies inside
+    # packageProdRelease and every push shows a red X. Skip cleanly instead;
+    # the Check workflow still builds and tests the app, and published release
+    # APKs are attached to the tag by hand.
+    - name: Check for signing configuration
+      id: preflight
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      run: |
+        if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEY_ALIAS" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+          echo "Signing secrets are not set; skipping the signed release build."
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+        fi
+
     - name: Setup Secrets (Keystore & local.properties)
+      if: steps.preflight.outputs.skip != 'true'
       run: |
         echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}" > local.properties
         echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}" >> local.properties
@@ -36,12 +55,15 @@ jobs:
         } > keystore.properties
 
     - name: Grant execute permission for gradlew
+      if: steps.preflight.outputs.skip != 'true'
       run: chmod +x gradlew
 
     - name: Build Signed Prod Release APK
+      if: steps.preflight.outputs.skip != 'true'
       run: ./gradlew assembleProdRelease
 
     - name: Upload APK Artifact
+      if: steps.preflight.outputs.skip != 'true'
       uses: actions/upload-artifact@v4
       with:
         name: duskwave-prod-release-signed
@@ -51,6 +73,7 @@ jobs:
     # only pairs with a phone app signed by the same key, so a prod watch APK
     # for these phone builds can only come from here, never a local build.
     - name: Upload Wear OS APK Artifact
+      if: steps.preflight.outputs.skip != 'true'
       uses: actions/upload-artifact@v4
       with:
         name: duskwave-wear-prod-release-signed
@@ -59,6 +82,7 @@ jobs:
     # The same assembleProdRelease builds the TV app too, with the same key, so
     # release TV APKs come from this run instead of a local machine.
     - name: Upload Android TV APK Artifact
+      if: steps.preflight.outputs.skip != 'true'
       uses: actions/upload-artifact@v4
       with:
         name: duskwave-tv-prod-release-signed
