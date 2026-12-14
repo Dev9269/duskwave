@@ -8,9 +8,9 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/KabirSinghBhatia/Duskwave/backend/clock"
-	"github.com/KabirSinghBhatia/Duskwave/backend/codes"
-	"github.com/KabirSinghBhatia/Duskwave/backend/config"
+	"github.com/Dev9269/duskwave/backend/clock"
+	"github.com/Dev9269/duskwave/backend/codes"
+	"github.com/Dev9269/duskwave/backend/config"
 )
 
 // PartyError represents an error with an HTTP status code and wire error code.

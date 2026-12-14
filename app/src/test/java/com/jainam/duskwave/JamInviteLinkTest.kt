@@ -49,7 +49,7 @@ class JamInviteLinkTest {
     @Test
     fun `builds the canonical share URL`() {
         assertEquals(
-            "https://duskwave.kushagrasingh.in/invite/ABC123",
+            "https://dev9269.github.io/duskwave/invite.html?code=ABC123",
             JamInviteLink.url("abc123"),
         )
     }
@@ -65,11 +65,11 @@ class JamInviteLinkTest {
             JamInviteLink.url("abc123", "https://my-party.onrender.com/"),
         )
         assertEquals(
-            "https://duskwave.kushagrasingh.in/invite/ABC123",
+            "https://dev9269.github.io/duskwave/invite.html?code=ABC123",
             JamInviteLink.url("abc123", ""),
         )
         assertEquals(
-            "https://duskwave.kushagrasingh.in/invite/ABC123",
+            "https://dev9269.github.io/duskwave/invite.html?code=ABC123",
             JamInviteLink.url("abc123", null),
         )
     }
@@ -135,7 +135,7 @@ class JamInviteLinkTest {
         } else {
             JamInviteLink.url(code, activePartyHost)
         }
-        assertEquals("https://duskwave.kushagrasingh.in/invite/JAM001", link)
+        assertEquals("https://dev9269.github.io/duskwave/invite.html?code=JAM001", link)
     }
 
     @Test
@@ -148,7 +148,7 @@ class JamInviteLinkTest {
             JamInviteLink.url(code, customHost)
         }
         assertEquals("https://custom.jam.example.com/invite/JAM002", link)
-        assertNotEquals("https://duskwave.kushagrasingh.in/invite/JAM002", link)
+        assertNotEquals("https://dev9269.github.io/duskwave/invite.html?code=JAM002", link)
     }
 
     @Test

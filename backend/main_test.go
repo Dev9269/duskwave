@@ -13,10 +13,10 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/KabirSinghBhatia/Duskwave/backend/clock"
-	"github.com/KabirSinghBhatia/Duskwave/backend/config"
-	"github.com/KabirSinghBhatia/Duskwave/backend/presence"
-	"github.com/KabirSinghBhatia/Duskwave/backend/protocol"
+	"github.com/Dev9269/duskwave/backend/clock"
+	"github.com/Dev9269/duskwave/backend/config"
+	"github.com/Dev9269/duskwave/backend/presence"
+	"github.com/Dev9269/duskwave/backend/protocol"
 )
 
 func setupTestServer() *httptest.Server {

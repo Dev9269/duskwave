@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/KabirSinghBhatia/Duskwave/backend/config"
+	"github.com/Dev9269/duskwave/backend/config"
 )
 
 // A forwarded chain is append-only, so only the last entry was written by the

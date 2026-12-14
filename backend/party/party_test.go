@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/KabirSinghBhatia/Duskwave/backend/codes"
-	"github.com/KabirSinghBhatia/Duskwave/backend/config"
+	"github.com/Dev9269/duskwave/backend/codes"
+	"github.com/Dev9269/duskwave/backend/config"
 )
 
 func TestCodeNormalisation(t *testing.T) {
