@@ -174,9 +174,13 @@
 
     const tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.brand', { y: -20, opacity: 0, duration: 0.7 }, 0);
-    tl.from('.nav-center, .nav-links a:not(.nav-dl), .menu-btn', { y: -16, opacity: 0, duration: 0.7, stagger: 0.05 }, 0.05);
+    tl.from('.nav-center, .nav-links a:not(.nav-dl):not(.nav-star), .menu-btn', { y: -16, opacity: 0, duration: 0.7, stagger: 0.05 }, 0.05);
     // The outlined download button is animated separately so its final state is
     // always opaque, even if the generic stagger tween is interrupted.
+    tl.fromTo('.nav-star',
+      { y: -16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, clearProps: 'opacity,transform' },
+      0.3);
     tl.fromTo('.nav-dl',
       { y: -16, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.7, clearProps: 'opacity,transform' },

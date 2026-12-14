@@ -1,247 +1,194 @@
 ﻿<div align="center">
 
-<img src="Banner.png" alt="Duskwave banner" width="100%" />
-
-<br/>
+<img src="Banner.png" alt="Duskwave - feel every note" width="100%" />
 
 # Duskwave
 
-**Feel every note.**
+### A cinematic music player for Android, Windows, Linux, and macOS.
 
-A dark, cinematic music app for Android, Windows, Linux, and macOS — built and rebranded by **Jainam H Maru (Dev9269)**.
+Dark, loud, and built for after dark. One Kotlin codebase, four native platforms - no Electron, no web wrapper.
 
 [![Download APK](https://img.shields.io/badge/Download-APK-ffb86b?style=for-the-badge&logo=android&logoColor=1a1008)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk)
-[![Website](https://img.shields.io/badge/Website-Live-8b7bff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dev9269.github.io/duskwave/)
-[![Release](https://img.shields.io/badge/Release-v1.10.4-ff5d6c?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dev9269/duskwave/releases/latest)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-8b7bff?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe)
+[![Website](https://img.shields.io/badge/Website-Live-ff5d6c?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dev9269.github.io/duskwave/)
+[![Star on GitHub](https://img.shields.io/badge/Star-on%20GitHub-ffd166?style=for-the-badge&logo=github&logoColor=1a1008)](https://github.com/Dev9269/duskwave)
 
-<br/>
+[![Release](https://img.shields.io/github/v/release/Dev9269/duskwave?style=flat-square&color=ffb86b&label=release)](https://github.com/Dev9269/duskwave/releases/latest)
+[![License](https://img.shields.io/github/license/Dev9269/duskwave?style=flat-square&color=8b7bff)](./LICENSE)
+[![Desktop CI](https://img.shields.io/github/actions/workflow/status/Dev9269/duskwave/desktop-compose.yml?style=flat-square&label=desktop%20CI)](https://github.com/Dev9269/duskwave/actions/workflows/desktop-compose.yml)
+[![Stars](https://img.shields.io/github/stars/Dev9269/duskwave?style=flat-square&color=ffd166)](https://github.com/Dev9269/duskwave/stargazers)
 
-[Portfolio](https://dev9269.github.io/portfolio/) · [GitHub](https://github.com/Dev9269) · [X (Twitter)](https://x.com/Dev9269Git)
+[**Download**](#download) &nbsp;&middot;&nbsp; [**Website**](https://dev9269.github.io/duskwave/) &nbsp;&middot;&nbsp; [**Releases**](https://github.com/Dev9269/duskwave/releases) &nbsp;&middot;&nbsp; [**Discussions**](https://github.com/Dev9269/duskwave/discussions) &nbsp;&middot;&nbsp; [**Report a bug**](https://github.com/Dev9269/duskwave/issues)
 
 </div>
 
 ---
 
+> [!TIP]
+> **If Duskwave earns a spot in your playlist, star the repo.** Stars are the single biggest way to help more people discover it.
+
+## Why Duskwave
+
+- **Four platforms, one codebase.** A native Compose app for Android, Windows, Linux, and macOS - not a browser in a frame.
+- **Listen Together.** Start a room, share a six-character code, and everyone hears the same track at the same second.
+- **Laptop volume boost.** Up to +12 dB through a final-stage peak limiter, so quiet laptop speakers get louder without turning into clipping mush.
+- **Call-aware Bluetooth playback.** Android pauses when a call arrives and resumes when it ends.
+- **Automix.** An on-device ONNX beat model drives beat-aware transitions, even offline.
+- **Lyrics and a living player.** Synced lyrics, a cinematic now-playing screen, and a player that reacts to the artwork.
+- **Free and open source.** No ads, no subscriptions, no account required to listen. GPL-3.0.
+
 ## Preview
 
 <div align="center">
-  <img src="docs/promo/promo-1.webp" alt="Duskwave promo 1" width="100%" />
+  <img src="docs/promo/promo-1.webp" alt="Duskwave now playing" width="100%" />
   <br/><br/>
-  <img src="docs/promo/promo-2.webp" alt="Duskwave promo 2" width="49%" />
-  <img src="docs/promo/promo-3.webp" alt="Duskwave promo 3" width="49%" />
+  <img src="docs/promo/promo-2.webp" alt="Duskwave library" width="49%" />
+  <img src="docs/promo/promo-3.webp" alt="Duskwave player" width="49%" />
 </div>
-
-## About
-
-**Duskwave** is an Android music streaming app with a bold, dark, cinematic interface. It is designed for people who want their music player to feel as good as the music itself — smooth, immersive, and made for late-night listening.
-
-This repository contains the Duskwave Android project (phone app), a native Compose Desktop app for Windows/macOS/Linux, along with TV, Wear OS, shared, and backend modules.
-
-> [!IMPORTANT]
-> Duskwave is an independent project and is **not affiliated with, endorsed by, or connected to YouTube, Google, Spotify, or any other music service**. Use it at your own discretion and follow the terms of the services you access.
 
 ## Download
 
-- **Website:** https://dev9269.github.io/duskwave/
-- **Latest APK:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk
-- **Latest Windows installer:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe
-- **Latest Linux package:** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-linux-amd64.deb
-- **Latest macOS (Apple Silicon):** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-macos-arm64.dmg
-- **Latest macOS (Intel):** https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-macos-x64.dmg
-- **All releases:** https://github.com/Dev9269/duskwave/releases
+| Platform | Package | Notes |
+| --- | --- | --- |
+| **Android** | [Duskwave APK](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk) | Android 8.0+ |
+| **Windows** | [Duskwave installer](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe) | Windows 10/11 x64 |
+| **Linux** | [.deb](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-linux-amd64.deb) &middot; [.rpm](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-linux-x86_64.rpm) &middot; [portable .tar.gz](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-linux-x86_64.tar.gz) | Debian/Ubuntu/Kali, Fedora/RHEL, or any x64 distro |
+| **macOS** | [Apple Silicon DMG](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-macos-arm64.dmg) &middot; [Intel DMG](https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-macos-x64.dmg) | M-series or Intel |
 
-### Install (Android)
+All builds live on the [releases page](https://github.com/Dev9269/duskwave/releases).
+
+<details>
+<summary><b>Install on Android</b></summary>
 
 1. Download the APK from the website or releases page.
-2. Open the downloaded file on your Android phone.
-3. If Android asks, allow **Install unknown apps** for your browser/file manager (one-time).
+2. Open it on your phone.
+3. If Android asks, allow **Install unknown apps** for your browser or file manager (one-time).
 4. Install and open **Duskwave**.
 
-The APK is signed with the Duskwave release key. Builds signed with a different key cannot be
-installed over it; uninstall the old app first (back up your data) when switching.
+The APK is signed with the Duskwave release key. A build signed with a different key cannot be installed over it; uninstall the old app first and back up your data.
 
-### Install (Windows)
+</details>
 
-1. Download `Duskwave-1.10.4-windows-x64-setup.exe` from the releases page.
-2. Run the installer. Windows SmartScreen may ask you to confirm because the installer is not
-   code-signed.
+<details>
+<summary><b>Install on Windows</b></summary>
+
+1. Download `Duskwave-1.10.4-windows-x64-setup.exe`.
+2. Run it. SmartScreen may ask you to confirm because the installer is not code-signed.
 3. Launch **Duskwave** from the Start Menu or the desktop shortcut.
 
-### Install (Linux)
+</details>
 
-1. Download `Duskwave-1.10.4-linux-amd64.deb`, `Duskwave-1.10.4-linux-x86_64.rpm`, or the
-   `Duskwave-1.10.4-linux-x86_64.tar.gz` portable build.
-2. Install the package:
+<details>
+<summary><b>Install on Linux</b></summary>
 
 ```sh
 sudo apt install ./Duskwave-1.10.4-linux-amd64.deb   # Debian / Ubuntu / Kali
 sudo dnf install ./Duskwave-1.10.4-linux-x86_64.rpm  # Fedora / RHEL
 ```
 
-The tarball needs no install: extract it and run `bin/Duskwave`. The app registers
-`org.mpris.MediaPlayer2.duskwave`, so media keys and desktop widgets control playback.
+The portable tarball needs no install: extract it and run `bin/Duskwave`. The app registers `org.mpris.MediaPlayer2.duskwave`, so media keys and desktop widgets control playback.
 
-### Install (macOS)
+</details>
 
-1. Download `Duskwave-1.10.4-macos-arm64.dmg` for Apple Silicon or `Duskwave-1.10.4-macos-x64.dmg`
-   for Intel.
-2. Open the DMG and drag **Duskwave** into **Applications**.
-3. The build is not notarized, so the first launch needs **right-click → Open**, or:
+<details>
+<summary><b>Install on macOS</b></summary>
+
+1. Open the DMG and drag **Duskwave** into **Applications**.
+2. The build is not notarized, so the first launch needs **right-click &rarr; Open**, or:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Duskwave.app
 ```
 
-Intel builds pin `onnxruntime` 1.20 because later releases dropped the Intel macOS native; this
-keeps Automix working there.
+</details>
 
-## Highlights
+## Under the hood
 
-- **Cinematic UI** — dark, modern player experience built for immersion.
-- **Music playback** — stream and play music with queue/player controls.
-- **YouTube Music sign-in** — account sign-in flow with Google account chooser.
-- **Bluetooth & device playback** — works with Bluetooth audio devices.
-- **Call-aware playback** — playback pauses during phone/voice calls and resumes after.
-- **Playlists & library** — manage and browse your music.
-- **Lyrics / player features** — rich now-playing experience.
-- **Android TV module** — TV app module included in the project (`tv/`).
-- **Wear OS module** — watch companion module included (`wearos/`).
-- **Listen Together backend** — backend module for shared listening features (`backend/`).
+- **Kotlin + Compose Multiplatform** for Android and desktop, with a shared player UI.
+- **Media3/ExoPlayer** on Android, including FFmpeg decoding and a native audio path.
+- **Ktor** networking, **kotlinx.serialization**, and **ONNX Runtime** for Automix.
+- **Native bridges** for Windows SMTC, the Linux MPRIS/desktop integration, and the Automix analyser.
+- **Robot-tested artifacts** - Linux and both macOS architectures build, test, and package in CI on every desktop change.
 
-## Project Structure
+## Roadmap
 
-```text
-.
-├── app/          # Main Android phone app
-├── desktopApp/   # Compose Desktop app (Windows/macOS/Linux)
-├── desktopUi/    # Desktop player UI shared with the phone's player
-├── tv/           # Android TV app
-├── wearos/       # Wear OS companion app
-├── shared/       # Shared Kotlin logic
-├── sharedUi/     # Shared UI components
-├── backend/      # Listen Together backend
-├── web/          # Web-related assets
-├── website/      # Cinematic landing/download website
-├── docs/         # GitHub Pages site + project docs
-├── native/       # Native components
-├── tools/        # Project tools/scripts
-└── gradle/       # Gradle wrapper/config
-```
+- Flatpak, Homebrew cask, and Scoop manifests for one-command installs.
+- More themes, visualizers, and player layouts.
+- Better Linux tray support across GNOME/KDE.
+- More lyrics providers and translation coverage.
 
-## Tech Stack
+Have an idea? Open a [discussion](https://github.com/Dev9269/duskwave/discussions) or an [issue](https://github.com/Dev9269/duskwave/issues). For a list of entry points, see the [good first issues](https://github.com/Dev9269/duskwave/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
-- **Language:** Kotlin
-- **Build:** Gradle (Kotlin DSL)
-- **Platform:** Android (phone), Android TV, Wear OS
-- **Min SDK:** 26
-- **Target SDK:** 36
-- **JDK:** 17
+## Contributing
 
-## Build Locally
+Contributions are welcome - code, translations, bug reports, or a better screenshot.
+
+1. Fork the repo and create a branch.
+2. Keep changes focused and match the surrounding style.
+3. Run the relevant checks before opening a PR (`./gradlew :shared:jvmTest :desktopApp:test` for desktop work).
+4. Describe what changed and why.
+
+If you are unsure where to start, ask in [Discussions](https://github.com/Dev9269/duskwave/discussions).
+
+<details>
+<summary><b>Build from source</b></summary>
 
 ### Prerequisites
 
-- Android Studio (latest stable recommended) or Android SDK command-line tools
-- **JDK 17**
-- Android SDK + platform tools
+- **JDK 17** for the Android app, **JDK 21** for desktop.
+- Android SDK + platform tools.
+- For desktop: **CMake 3.22+**, **Ninja**, **MinGW-w64**, and **WiX 3** on Windows.
 
-### Clone
-
-```bash
-git clone https://github.com/Dev9269/duskwave.git
-cd duskwave
-```
-
-### Build Debug APK (Windows)
+### Android
 
 ```powershell
 $env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot"
 $env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
-$env:Path="$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
 
 .\gradlew.bat :app:assembleProdDebug
-```
-
-APK output:
-
-```text
-app/build/outputs/apk/prod/debug/app-prod-universal-debug.apk
-```
-
-### Install to a connected device
-
-```powershell
 adb install -r app\build\outputs\apk\prod\debug\app-prod-universal-debug.apk
 ```
 
-### Build Desktop (Windows)
-
-The desktop app is built from the same Kotlin codebase as the phone app — no Electron or
-web player. It needs **JDK 21**, plus:
-
-- **CMake 3.22+**, **Ninja**, and a **MinGW-w64** C++ compiler for the native window, SMTC,
-  and Automix analyser bridges.
-- **WiX 3** for the `.exe`/`.msi` installers.
+### Desktop
 
 ```powershell
-$env:JAVA_HOME="C:\Path\To\jdk-21"
-$env:Path="$env:JAVA_HOME\bin;<mingw64>\bin;<cmake>\bin;$env:Path"
-
-# Run from source
-.\gradlew.bat :desktopApp:run
-
-# Portable app image
+.\gradlew.bat :desktopApp:run             # run from source
 .\gradlew.bat :desktopApp:createDistributable
-
-# Windows installer
-.\gradlew.bat :desktopApp:packageExe
+.\gradlew.bat :desktopApp:packageExe     # Windows installer
 ```
 
-Outputs:
+On macOS use `:desktopApp:packageDmg`; on Linux use `:desktopApp:packageDeb` or `:desktopApp:packageRpm`. jpackage only packages its own host platform, so build each target on that OS or in CI.
 
-```text
-desktopApp/build/compose/binaries/main/app/Duskwave/Duskwave.exe
-desktopApp/build/compose/binaries/main/exe/Duskwave-<version>.exe
-```
+Desktop CI: [`.github/workflows/desktop-compose.yml`](.github/workflows/desktop-compose.yml) runs Linux and both macOS architectures on every desktop change.
 
-On macOS, `:desktopApp:packageDmg` produces the `.dmg`; Linux builds use `packageDeb` /
-`packageRpm`. jpackage only packages its own host platform, so use the matching system or CI.
+</details>
 
-### Desktop CI
+## FAQ
 
-[`.github/workflows/desktop-compose.yml`](.github/workflows/desktop-compose.yml) builds the Compose
-app on every desktop change:
+**Is Duskwave free?**
+Yes. It is open source under GPL-3.0, with no ads or subscriptions.
 
-- **Linux x64** (Ubuntu 24.04): tests, `.deb`, `.rpm`, and a portable `.tar.gz`.
-- **macOS Intel** (`macos-15-intel`) and **macOS Apple Silicon** (`macos-15`): tests and a `.dmg`.
+**Why does Windows warn when I install?**
+The installer is not code-signed yet, so SmartScreen asks for confirmation. Click **More info &rarr; Run anyway**.
 
-Both macOS jobs are green as of v1.10.4, and the Linux `.deb` was installed and launched on
-Kali 2026.3 with playback, Settings, and MPRIS verified.
+**Why does macOS say the app is damaged?**
+It is not notarized. Right-click the app and choose **Open**, or run the `xattr` command above.
 
-## Website
-
-The cinematic landing/download page lives in [`docs/`](./docs) (GitHub Pages) and is published at:
-
-https://dev9269.github.io/duskwave/
-
-## Security & Privacy Notes
-
-- This is an actively developed project. Review permissions before installing.
-- For production/release distribution, use a proper release keystore and non-debug build configuration.
-- Do not commit secrets/keystores (`local.properties`, keystore files, tokens).
+**Is Duskwave affiliated with YouTube, Google, or Spotify?**
+No. It is an independent project. You are responsible for complying with the terms of the services you access.
 
 ## Credits
 
-- **Jainam H Maru (Dev9269)** — Developer & creator  
-  [Portfolio](https://dev9269.github.io/portfolio/) · [GitHub](https://github.com/Dev9269) · [X](https://x.com/Dev9269Git)
+**Jainam H Maru (Dev9269)** - developer and creator
+[Portfolio](https://dev9269.github.io/portfolio/) &middot; [GitHub](https://github.com/Dev9269) &middot; [X](https://x.com/Dev9269Git)
 
-- Based on the original open-source upstream project and community contributions (GPLv3).
-
-## Disclaimer
-
-Duskwave is provided for educational/personal use. You are responsible for how you use the app and for complying with applicable laws and third-party service terms.
+Based on the original open-source upstream project and community contributions (GPL-3.0). Built with Kotlin, Compose Multiplatform, Media3, Ktor, ONNX Runtime, InnerTubeX, and NewPipeExtractor.
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.  
-See [LICENSE](./LICENSE) for details.
+GNU General Public License v3.0. See [LICENSE](./LICENSE).
+
+<div align="center">
+  <br/>
+  <sub>If Duskwave made your night a little louder, <a href="https://github.com/Dev9269/duskwave">star the repo</a>.</sub>
+</div>

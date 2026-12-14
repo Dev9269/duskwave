@@ -81,6 +81,8 @@ main,footer{position:relative;z-index:2}
 .nav-links a:hover{color:var(--paper)}
 .nav-dl{padding:12px 20px;border:1px solid rgba(200,255,90,.35)!important;border-radius:6px;color:var(--lime)!important;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px!important;letter-spacing:.08em!important;transition:all .25s!important;background:rgba(200,255,90,.04)}
 .nav-dl:hover{background:rgba(200,255,90,.1)!important;transform:translateY(-1px)}
+.nav-star{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border:1px solid rgba(255,209,102,.35)!important;border-radius:6px;color:#ffd166!important;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px!important;letter-spacing:.08em!important;transition:all .25s!important;background:rgba(255,209,102,.04)}
+.nav-star:hover{background:rgba(255,209,102,.1)!important;border-color:rgba(255,209,102,.6)!important;transform:translateY(-1px)}
 .menu-btn{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;flex-direction:column;justify-content:center;align-items:center;gap:5px;justify-self:end;z-index:5;background:rgba(255,255,255,.02)}
 .menu-btn span{width:18px;height:1.5px;background:var(--paper);transition:transform .25s,opacity .25s;display:block}
 .menu-btn.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
@@ -335,6 +337,11 @@ main,footer{position:relative;z-index:2}
 .inline-link{color:var(--lime);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .step{display:flex;gap:10px;align-items:baseline;font-size:14px;color:#ddd7cd}
 .step-n{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--lime);min-width:24px;line-height:1}
+.star-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:18px 20px;border:1px solid rgba(255,209,102,.22);border-radius:10px;background:rgba(255,209,102,.05);max-width:760px}
+.star-cta div{display:flex;flex-direction:column;gap:4px}
+.star-cta strong{color:#ffd166;font-size:13px;letter-spacing:.04em}
+.star-cta span{color:#9a948b;font-size:13px;line-height:1.5}
+.star-cta .btn{padding:12px 18px;flex:0 0 auto}
 .download-card{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:30px;min-width:min(100%,340px);backdrop-filter:blur(10px)}
 .download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 .download-option{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid var(--line2);background:rgba(0,0,0,.22);transition:all .28s var(--ease);min-width:0}
@@ -404,6 +411,7 @@ main,footer{position:relative;z-index:2}
   .nav-links.open{display:flex}
   .nav-links a{padding:10px 4px}
   .nav-dl{text-align:center;justify-content:center}
+  .nav-star{justify-content:center}
   .hero.section{padding:120px 20px 50px;min-height:auto}
   .container{padding:0 20px}
   .hero-title{font-size:clamp(90px,23vw,160px)}
@@ -428,6 +436,8 @@ main,footer{position:relative;z-index:2}
   .party-form .btn{width:100%;justify-content:center}
   .together-card{padding:26px 22px}
   .install-steps{flex-direction:column;gap:10px}
+  .star-cta{flex-direction:column;align-items:flex-start}
+  .star-cta .btn{width:100%;justify-content:center}
   .scroll-cue{display:none}
   .cursor-glow{display:none}
 }
