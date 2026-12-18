@@ -46,6 +46,14 @@ Dark, loud, and built for after dark. One Kotlin codebase, four native platforms
   <img src="docs/promo/promo-3.webp" alt="Duskwave player" width="49%" />
 </div>
 
+### Real app screenshots (desktop)
+
+<div align="center">
+  <img src="docs/screens/desktop-home.png" alt="Duskwave desktop app screenshot - home" width="100%" />
+  <br/><br/>
+  <img src="docs/screens/desktop-player.png" alt="Duskwave desktop app screenshot - player" width="100%" />
+</div>
+
 ## Download
 
 | Platform | Package | Notes |
@@ -109,6 +117,58 @@ xattr -dr com.apple.quarantine /Applications/Duskwave.app
 - **Ktor** networking, **kotlinx.serialization**, and **ONNX Runtime** for Automix.
 - **Native bridges** for Windows SMTC, the Linux MPRIS/desktop integration, and the Automix analyser.
 - **Robot-tested artifacts** - Linux and both macOS architectures build, test, and package in CI on every desktop change.
+
+## Architecture
+
+```mermaid
+flowchart TB
+  subgraph Clients
+    A[Android app\napp/]
+    D[Desktop app\ndesktopApp/]
+    W[Wear OS\nwearos/]
+    T[TV\ntv/]
+    WEB[Web / website\nweb/ website/]
+  end
+
+  subgraph Shared
+    SU[Shared UI\nsharedUi/]
+    S[Shared core\nshared/]
+    DU[Desktop UI\ndesktopUi/]
+    N[Native bridges\nnative/]
+  end
+
+  subgraph Services
+    B[Backend\nbackend/]
+    LT[Listen Together server]
+  end
+
+  A --> SU
+  D --> DU
+  DU --> SU
+  A --> S
+  D --> S
+  W --> S
+  T --> S
+  SU --> S
+  D --> N
+  A -->|playback / media| M[Media3 / ExoPlayer\n+ audio pipeline]
+  S -->|networking / metadata| K[Ktor + APIs]
+  S -->|Automix| O[ONNX Runtime]
+  S -->|Listen Together| LT
+  B --> LT
+```
+
+| Module | Purpose |
+| --- | --- |
+| `app/` | Android application (Media3 playback, services, Android UI entry). |
+| `shared/` | Shared business logic, data, playback/domain models, networking. |
+| `sharedUi/` | Shared Compose Multiplatform UI used across platforms. |
+| `desktopApp/` | Desktop app entry/packaging (Windows/Linux/macOS). |
+| `desktopUi/` | Desktop-specific UI integration. |
+| `native/` | Native integrations (desktop/platform bridges, analyser/native components). |
+| `backend/` | Backend/service components (including Listen Together support). |
+| `web/` / `website/` | Web assets and project website. |
+| `wearos/` / `tv/` | Wear OS and TV clients. |
 
 ## Roadmap
 
