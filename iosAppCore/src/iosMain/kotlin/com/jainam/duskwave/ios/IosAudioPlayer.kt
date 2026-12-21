@@ -197,7 +197,12 @@ internal class IosAudioPlayer {
 
     private fun playCurrent() {
         val track = current ?: return
-        val item = AVPlayerItem(uRL = NSURL.fileURLWithPath(track.path))
+        val url = if (track.path.startsWith("http://") || track.path.startsWith("https://")) {
+            NSURL.URLWithString(track.path)
+        } else {
+            NSURL.fileURLWithPath(track.path)
+        } ?: return
+        val item = AVPlayerItem(uRL = url)
         player.replaceCurrentItemWithPlayerItem(item)
         observe(item)
         durationSec = track.durationSec
@@ -206,6 +211,36 @@ internal class IosAudioPlayer {
         isPlaying = true
         updateNowPlaying()
         onTrackChanged?.invoke(track)
+        onTick?.invoke()
+    }
+
+    fun playRemote(track: IosTrack, streamUrl: String) {
+        val resolved = track.copy(path = streamUrl)
+        val existing = tracks.indexOfFirst { it.id == track.id }
+        tracks = if (existing >= 0) {
+            tracks.toMutableList().also { it[existing] = resolved }
+        } else {
+            tracks + resolved
+        }
+        val index = tracks.indexOfFirst { it.id == track.id }
+        if (index < 0) return
+        if (shuffle) {
+            order = (tracks.indices - index).shuffled().toMutableList()
+            order.add(0, index)
+        } else {
+            order = tracks.indices.toMutableList()
+        }
+        orderPos = order.indexOf(index).coerceAtLeast(0)
+        val url = NSURL.URLWithString(streamUrl) ?: return
+        val item = AVPlayerItem(uRL = url)
+        player.replaceCurrentItemWithPlayerItem(item)
+        observe(item)
+        durationSec = resolved.durationSec
+        positionSec = 0.0
+        player.play()
+        isPlaying = true
+        updateNowPlaying()
+        onTrackChanged?.invoke(resolved)
         onTick?.invoke()
     }
 

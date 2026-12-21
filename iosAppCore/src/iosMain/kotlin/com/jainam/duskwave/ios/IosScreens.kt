@@ -72,6 +72,7 @@ private fun DsTopProfileRow(onProfile: () -> Unit) {
 @Composable
 internal fun HomeScreen(
     tracks: List<IosTrack>,
+    trending: List<IosTrack> = emptyList(),
     bottomInset: Dp,
     onPlay: (List<IosTrack>, Int) -> Unit,
     onOpenTab: (Int) -> Unit,
@@ -120,6 +121,23 @@ internal fun HomeScreen(
             }
         }
         item { Spacer(Modifier.height(26.dp)) }
+
+        if (trending.isNotEmpty()) {
+            item {
+                DsSectionHeader(
+                    title = "Trending now",
+                    subtitle = "Popular on YouTube Music",
+                )
+            }
+            item { Spacer(Modifier.height(6.dp)) }
+            itemsIndexed(trending.take(12), key = { _, track -> "trend-${track.id}" }) { index, track ->
+                DsTrackRow(
+                    track = track,
+                    onClick = { onPlay(trending, index) },
+                )
+            }
+            item { Spacer(Modifier.height(18.dp)) }
+        }
 
         if (tracks.isNotEmpty()) {
             val recent = tracks.take(8)
@@ -248,6 +266,7 @@ private fun AlbumGrid(
 @Composable
 internal fun ExploreScreen(
     tracks: List<IosTrack>,
+    trending: List<IosTrack> = emptyList(),
     bottomInset: Dp,
     onPlay: (List<IosTrack>, Int) -> Unit,
     onMood: (DsMood) -> Unit,
@@ -278,6 +297,19 @@ internal fun ExploreScreen(
                 moods = DsExploreMoods,
                 onMoodClick = onMood,
             )
+        }
+        if (trending.isNotEmpty()) {
+            item { Spacer(Modifier.height(28.dp)) }
+            item {
+                DsSectionHeader(
+                    title = "Trending now",
+                    subtitle = "Popular on YouTube Music",
+                )
+            }
+            item { Spacer(Modifier.height(6.dp)) }
+            itemsIndexed(trending.take(10), key = { _, track -> "explore-trend-${track.id}" }) { index, track ->
+                DsTrackRow(track = track, onClick = { onPlay(trending, index) })
+            }
         }
         if (albums.isNotEmpty()) {
             item { Spacer(Modifier.height(28.dp)) }
@@ -349,6 +381,7 @@ private fun StationCard(
 @Composable
 internal fun RadioScreen(
     tracks: List<IosTrack>,
+    trending: List<IosTrack> = emptyList(),
     bottomInset: Dp,
     onRadioPlay: (List<IosTrack>) -> Unit,
     onImport: () -> Unit,
@@ -856,6 +889,8 @@ private fun SuggestionRow(text: String, onClick: () -> Unit) {
 @Composable
 internal fun SearchScreen(
     tracks: List<IosTrack>,
+    onlineResults: List<IosTrack> = emptyList(),
+    searchLoading: Boolean = false,
     query: String,
     onQueryChange: (String) -> Unit,
     bottomInset: Dp,
@@ -867,7 +902,7 @@ internal fun SearchScreen(
 ) {
     val focusManager = LocalFocusManager.current
     val q = query.trim()
-    val matches = remember(tracks, q) {
+    val localMatches = remember(tracks, q) {
         if (q.isEmpty()) emptyList()
         else tracks.filter {
             it.title.contains(q, ignoreCase = true) ||
@@ -875,8 +910,8 @@ internal fun SearchScreen(
                 it.album.contains(q, ignoreCase = true)
         }
     }
-    val suggestions = remember(tracks, q, matches) {
-        if (q.isEmpty()) emptyList() else searchSuggestions(tracks, q, matches)
+    val suggestions = remember(tracks, q, localMatches) {
+        if (q.isEmpty()) emptyList() else searchSuggestions(tracks, q, localMatches)
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -948,12 +983,56 @@ internal fun SearchScreen(
                         onClick = { onQueryChange(suggestion) },
                     )
                 }
-                item {
-                    DsDivider(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                    )
+                if (searchLoading) {
+                    item {
+                        Text(
+                            text = "Searching YouTube Music…",
+                            style = DsBodyMedium,
+                            color = DsOnSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 14.dp),
+                        )
+                    }
                 }
-                if (matches.isEmpty()) {
+                if (onlineResults.isNotEmpty()) {
+                    item {
+                        DsSectionHeader(title = "Top results", subtitle = "YouTube Music")
+                    }
+                    item { Spacer(Modifier.height(6.dp)) }
+                    itemsIndexed(onlineResults, key = { _, track -> "online-${track.id}" }) { index, track ->
+                        DsTrackRow(
+                            track = track,
+                            onClick = {
+                                focusManager.clearFocus()
+                                onFocusChange(false)
+                                onPlay(onlineResults, index)
+                            },
+                            artSize = 52.dp,
+                            artRadius = 8.dp,
+                            horizontalPadding = 18.dp,
+                            verticalPadding = 6.dp,
+                        )
+                    }
+                }
+                if (localMatches.isNotEmpty()) {
+                    item { Spacer(Modifier.height(10.dp)) }
+                    item { DsSectionHeader(title = "In your library", subtitle = "${localMatches.size} tracks") }
+                    item { Spacer(Modifier.height(6.dp)) }
+                    itemsIndexed(localMatches, key = { _, track -> "local-${track.id}" }) { index, track ->
+                        DsTrackRow(
+                            track = track,
+                            onClick = {
+                                focusManager.clearFocus()
+                                onFocusChange(false)
+                                onPlay(localMatches, index)
+                            },
+                            artSize = 52.dp,
+                            artRadius = 8.dp,
+                            horizontalPadding = 18.dp,
+                            verticalPadding = 6.dp,
+                        )
+                    }
+                }
+                if (!searchLoading && onlineResults.isEmpty() && localMatches.isEmpty()) {
                     item {
                         Column(
                             modifier = Modifier
@@ -962,33 +1041,18 @@ internal fun SearchScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                text = "No songs found",
+                                text = "No results found",
                                 style = DsTitleMedium,
                                 color = Color.White,
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                text = "Try a different title, artist, or album.",
+                                text = "Try a different search, or check your connection for online results.",
                                 style = DsBodyMedium,
                                 color = DsOnSurfaceVariant,
                                 textAlign = TextAlign.Center,
                             )
                         }
-                    }
-                } else {
-                    itemsIndexed(matches, key = { _, track -> "result-${track.id}" }) { index, track ->
-                        DsTrackRow(
-                            track = track,
-                            onClick = {
-                                focusManager.clearFocus()
-                                onFocusChange(false)
-                                onPlay(matches, index)
-                            },
-                            artSize = 52.dp,
-                            artRadius = 8.dp,
-                            horizontalPadding = 18.dp,
-                            verticalPadding = 6.dp,
-                        )
                     }
                 }
             }

@@ -10,7 +10,16 @@ internal data class IosTrack(
     val album: String,
     val durationSec: Double,
     val artwork: ImageBitmap? = null,
-)
+    val artworkUrl: String? = null,
+    val videoId: String? = null,
+) {
+    val isRemote: Boolean get() = videoId != null
+    val subtitle: String
+        get() = listOf(artist, album)
+            .filter { it.isNotBlank() && it != "Unknown artist" && it != "Local library" }
+            .joinToString(" • ")
+            .ifBlank { artist.ifBlank { if (isRemote) "YouTube Music" else "Local file" } }
+}
 
 internal enum class RepeatMode { OFF, ALL, ONE }
 
