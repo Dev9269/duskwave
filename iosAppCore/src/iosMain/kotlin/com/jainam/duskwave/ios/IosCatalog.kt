@@ -210,7 +210,6 @@ internal object IosCatalog {
                 return@suspendCoroutine
             }
             val request = NSMutableURLRequest(uRL = nsUrl)
-            request.timeoutInterval = 15.0
             request.HTTPMethod = "GET"
             request.setValue(USER_AGENT, forHTTPHeaderField = "User-Agent")
             for ((key, value) in headers) {

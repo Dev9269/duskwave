@@ -207,8 +207,8 @@ fun DuskwaveIosApp() {
     }
     val playMood: (DsMood) -> Unit = { mood ->
         scope.launch {
-            status = "Finding ${mood.title} music..."
-            val results = runCatching { IosCatalog.moodSongs(mood.title) }.getOrDefault(emptyList())
+            status = "Finding ${mood.label} music..."
+            val results = runCatching { IosCatalog.moodSongs(mood.label) }.getOrDefault(emptyList())
             status = null
             if (results.isNotEmpty()) {
                 playResolved(results, 0)

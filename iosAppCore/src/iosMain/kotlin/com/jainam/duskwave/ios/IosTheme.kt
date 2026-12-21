@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 internal val DsBackground = Color(0xFF000000)
 internal val DsSurface = Color(0xFF0D0D0F)
 internal val DsSurfaceVariant = Color(0xFF1C1C1E)
+internal val DsOnSurface = Color(0xFFF5F5F7)
 internal val DsOnSurfaceVariant = Color(0xFF8E8E93)
 internal val DsOutline = Color(0xFF2C2C2E)
 internal val DsGlassFill = Color(0xE0141416)
