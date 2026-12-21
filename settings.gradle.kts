@@ -21,6 +21,14 @@ include(":sharedUi")
 include(":desktopUi")
 include(":desktopApp")
 
+// The iOS framework wrapper is only meaningful on macOS (Xcode toolchain) or
+// when explicitly requested. Keep Windows/Android/desktop dev loops unaffected.
+val enableIos = providers.gradleProperty("enableIos").orNull?.toBoolean()
+    ?: System.getProperty("os.name").contains("Mac", ignoreCase = true)
+if (enableIos) {
+    include(":iosAppCore")
+}
+
 // The Android module only when there is an SDK to build it against. A machine
 // set up for the desktop alone has none, and including it there fails at
 // configuration time — before the desktop module it has nothing to do with can

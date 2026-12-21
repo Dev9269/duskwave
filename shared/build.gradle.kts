@@ -1,4 +1,4 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+﻿import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
@@ -18,6 +18,12 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_17)
         }
     }
+
+    // iOS targets for the Phase 0 walking skeleton and future KMP port.
+    // The bulk of the app logic still lives in jvmSharedMain; iOS compiles
+    // commonMain + iosMain only, so iosMain must stay free of JVM-only APIs.
+    iosArm64()
+    iosSimulatorArm64()
 
     // Android and desktop are both JVM, but the default hierarchy gives them no source set in
     // common.
@@ -59,6 +65,11 @@ kotlin {
         }
         jvmTest.dependencies {
             implementation("com.squareup.okhttp3:mockwebserver:5.3.2")
+        }
+        iosMain.dependencies {
+            // iOS networking uses the Darwin engine (Phase 1). Kept minimal for Phase 0.
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
         }
     }
 }

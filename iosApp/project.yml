@@ -1,0 +1,64 @@
+﻿name: DuskwaveIos
+options:
+  bundleIdPrefix: com.jainam
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: com.jainam.duskwave
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  DuskwaveIos:
+    type: application
+    platform: iOS
+    sources:
+      - path: iosApp
+    resources:
+      - path: iosApp/Assets.xcassets
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: Duskwave
+        CFBundleName: Duskwave
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIBackgroundModes:
+          - audio
+        NSAppleMusicUsageDescription: "Duskwave can show and play your local music library."
+        CADisableMinimumFrameDurationOnPhone: true
+    settings:
+      base:
+        INFOPLIST_FILE: iosApp/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.jainam.duskwave
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]:
+          - "$(inherited)"
+          - "$(SRCROOT)/../iosAppCore/build/bin/iosArm64/releaseFramework"
+        FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]:
+          - "$(inherited)"
+          - "$(SRCROOT)/../iosAppCore/build/bin/iosSimulatorArm64/debugFramework"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-framework"
+          - "ComposeApp"
+          - "-lsqlite3"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
