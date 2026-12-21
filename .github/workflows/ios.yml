@@ -128,6 +128,126 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
+      - name: Prepare tagged AAC test fixtures
+        run: |
+          set -euo pipefail
+          OUT="build/fixtures/DuskwaveMusic"
+          mkdir -p "$OUT"
+          python3 - "$OUT" <<'PY'
+          import math, os, struct, subprocess, sys, wave, zlib
+          from mutagen.mp4 import MP4, MP4Cover
+
+          out_dir = sys.argv[1]
+          rate = 44100
+
+
+          def png_cover(seed, w=512, h=512):
+              palettes = [
+                  ((28, 30, 64), (196, 82, 74), (250, 208, 120)),
+                  ((16, 82, 92), (232, 176, 84), (255, 236, 196)),
+              ]
+              top, bottom, glow = palettes[seed % len(palettes)]
+              cx, cy = (0.72, 0.30) if seed % 2 == 0 else (0.26, 0.34)
+              radius = 0.18
+              rows = []
+              for y in range(h):
+                  v = y / (h - 1)
+                  row = bytearray([0])
+                  base = [int(top[i] + (bottom[i] - top[i]) * v) for i in range(3)]
+                  for x in range(w):
+                      u = x / (w - 1)
+                      d = ((u - cx) ** 2 + (v - cy) ** 2) ** 0.5
+                      if d < radius:
+                          k = 0.85 * (1 - d / radius) ** 0.35
+                      else:
+                          k = max(0.0, 1.0 - abs(v - 0.68) * 9.0) * 0.22
+                      row += bytes(
+                          int(base[i] + (glow[i] - base[i]) * k) for i in range(3)
+                      )
+                  rows.append(bytes(row))
+
+              def chunk(kind, data):
+                  body = kind + data
+                  return (
+                      struct.pack(">I", len(data))
+                      + body
+                      + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+                  )
+
+              return (
+                  b"\x89PNG\r\n\x1a\n"
+                  + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                  + chunk(b"IDAT", zlib.compress(b"".join(rows), 6))
+                  + chunk(b"IEND", b"")
+              )
+
+
+          tracks = [
+              ("01_midnight_pulse", "Midnight Pulse", "Neon Harbor", "After Hours", 10.0, 220.0, 0.30, 0),
+              ("02_ember_drive", "Ember Drive", "Neon Harbor", "After Hours", 8.0, 246.94, 0.26, 0),
+              ("03_afterglow", "Afterglow", "Neon Harbor", "After Hours", 12.0, 329.63, 0.22, 0),
+              ("04_velvet_sky", "Velvet Sky", "Neon Harbor", "After Hours", 9.0, 293.66, 0.24, 0),
+              ("05_paper_lanterns", "Paper Lanterns", "June & The Tides", "Paper Lanterns", 11.0, 261.63, 0.28, 1),
+              ("06_slow_current", "Slow Current", "June & The Tides", "Paper Lanterns", 8.5, 196.0, 0.25, 1),
+              ("07_salt_air", "Salt Air", "June & The Tides", "Paper Lanterns", 12.0, 349.23, 0.23, 1),
+              ("08_golden_hour", "Golden Hour", "June & The Tides", "Paper Lanterns", 10.0, 392.0, 0.22, 1),
+          ]
+
+
+          def encode(wav_path, m4a_path):
+              attempts = [
+                  ["afconvert", "-f", "m4af", "-d", "aac", "-b", "128000", wav_path, m4a_path],
+                  ["afconvert", "-f", "m4af", "-d", "aac", wav_path, m4a_path],
+              ]
+              for cmd in attempts:
+                  if os.path.exists(m4a_path):
+                      os.remove(m4a_path)
+                  res = subprocess.run(cmd, capture_output=True, text=True)
+                  if res.returncode == 0 and os.path.exists(m4a_path) and os.path.getsize(m4a_path) > 0:
+                      return True
+                  print("WARN afconvert failed:", " ".join(cmd), "->", res.returncode, res.stderr.strip())
+              return False
+
+
+          pack_frame = struct.Struct("<hh").pack
+          covers = [png_cover(0), png_cover(1)]
+          tagged = 0
+          for base, title, artist, album, seconds, freq, amp, cover in tracks:
+              wav_path = os.path.join(out_dir, base + ".wav")
+              with wave.open(wav_path, "wb") as w:
+                  w.setnchannels(2)
+                  w.setsampwidth(2)
+                  w.setframerate(rate)
+                  n = int(seconds * rate)
+                  frames = bytearray()
+                  for i in range(n):
+                      t = i / rate
+                      env = min(1.0, t / 0.25, (seconds - t) / 0.25)
+                      sample = (
+                          math.sin(2 * math.pi * freq * t) * 0.6
+                          + math.sin(2 * math.pi * freq * 2 * t) * 0.25
+                          + math.sin(2 * math.pi * freq * 0.5 * t) * 0.15
+                      )
+                      v = int(sample * env * amp * 32767)
+                      frames += pack_frame(v, v)
+                  w.writeframes(bytes(frames))
+              m4a_path = os.path.join(out_dir, base + ".m4a")
+              if encode(wav_path, m4a_path):
+                  os.remove(wav_path)
+                  audio = MP4(m4a_path)
+                  audio["\xa9nam"] = [title]
+                  audio["\xa9ART"] = [artist]
+                  audio["\xa9alb"] = [album]
+                  audio["covr"] = [MP4Cover(covers[cover], imageformat=MP4Cover.FORMAT_PNG)]
+                  audio.save()
+                  tagged += 1
+                  print("seeded", m4a_path, os.path.getsize(m4a_path))
+              else:
+                  print("kept untagged WAV", wav_path, os.path.getsize(wav_path))
+          print(f"fixtures ready: {tagged}/{len(tracks)} tagged m4a")
+          PY
+          ls -lh "$OUT"
+
       - name: Build Kotlin framework (iosSimulatorArm64 debug)
         run: ./gradlew :iosAppCore:linkDebugFrameworkIosSimulatorArm64 -PenableIos=true --console=plain
 
@@ -188,102 +308,12 @@ jobs:
           xcrun simctl io "$UDID" screenshot build/sim/01-home-empty.png
           xcrun simctl terminate "$UDID" com.jainam.duskwave || true
 
-          # 2. Seed eight AAC tracks with tags and generated cover art.
+          # 2. Copy the tagged AAC fixtures staged before the build into Documents.
           DATA=$(xcrun simctl get_app_container "$UDID" com.jainam.duskwave data)
           MUSIC="$DATA/Documents/DuskwaveMusic"
           mkdir -p "$MUSIC"
-          python3 - "$MUSIC" <<'PY'
-          import math, os, struct, subprocess, sys, wave, zlib
-          from mutagen.mp4 import MP4, MP4Cover
-
-          music = sys.argv[1]
-          rate = 22050
-
-
-          def png_cover(seed, w=512, h=512):
-              palettes = [
-                  ((28, 30, 64), (196, 82, 74), (250, 208, 120)),
-                  ((16, 82, 92), (232, 176, 84), (255, 236, 196)),
-              ]
-              top, bottom, glow = palettes[seed % len(palettes)]
-              cx, cy = (0.72, 0.30) if seed % 2 == 0 else (0.26, 0.34)
-              radius = 0.18
-              rows = []
-              for y in range(h):
-                  v = y / (h - 1)
-                  row = bytearray([0])
-                  base = [int(top[i] + (bottom[i] - top[i]) * v) for i in range(3)]
-                  for x in range(w):
-                      u = x / (w - 1)
-                      d = ((u - cx) ** 2 + (v - cy) ** 2) ** 0.5
-                      if d < radius:
-                          k = 0.85 * (1 - d / radius) ** 0.35
-                      else:
-                          k = max(0.0, 1.0 - abs(v - 0.68) * 9.0) * 0.22
-                      row += bytes(
-                          int(base[i] + (glow[i] - base[i]) * k) for i in range(3)
-                      )
-                  rows.append(bytes(row))
-
-              def chunk(kind, data):
-                  body = kind + data
-                  return (
-                      struct.pack(">I", len(data))
-                      + body
-                      + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
-                  )
-
-              return (
-                  b"\x89PNG\r\n\x1a\n"
-                  + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
-                  + chunk(b"IDAT", zlib.compress(b"".join(rows), 6))
-                  + chunk(b"IEND", b"")
-              )
-
-
-          tracks = [
-              ("01_midnight_pulse", "Midnight Pulse", "Neon Harbor", "After Hours", 12.0, 220.0, 0.30, 0),
-              ("02_ember_drive", "Ember Drive", "Neon Harbor", "After Hours", 9.0, 246.94, 0.26, 0),
-              ("03_afterglow", "Afterglow", "Neon Harbor", "After Hours", 15.0, 329.63, 0.22, 0),
-              ("04_velvet_sky", "Velvet Sky", "Neon Harbor", "After Hours", 11.0, 293.66, 0.24, 0),
-              ("05_paper_lanterns", "Paper Lanterns", "June & The Tides", "Paper Lanterns", 13.0, 261.63, 0.28, 1),
-              ("06_slow_current", "Slow Current", "June & The Tides", "Paper Lanterns", 10.0, 196.0, 0.25, 1),
-              ("07_salt_air", "Salt Air", "June & The Tides", "Paper Lanterns", 14.0, 349.23, 0.23, 1),
-              ("08_golden_hour", "Golden Hour", "June & The Tides", "Paper Lanterns", 12.0, 392.0, 0.22, 1),
-          ]
-          covers = [png_cover(0), png_cover(1)]
-          for base, title, artist, album, seconds, freq, amp, cover in tracks:
-              wav_path = os.path.join(music, base + ".wav")
-              with wave.open(wav_path, "wb") as w:
-                  w.setnchannels(1)
-                  w.setsampwidth(2)
-                  w.setframerate(rate)
-                  n = int(seconds * rate)
-                  frames = bytearray()
-                  for i in range(n):
-                      t = i / rate
-                      env = min(1.0, t / 0.25, (seconds - t) / 0.25)
-                      sample = (
-                          math.sin(2 * math.pi * freq * t) * 0.6
-                          + math.sin(2 * math.pi * freq * 2 * t) * 0.25
-                          + math.sin(2 * math.pi * freq * 0.5 * t) * 0.15
-                      )
-                      frames += struct.pack("<h", int(sample * env * amp * 32767))
-                  w.writeframes(bytes(frames))
-              m4a_path = os.path.join(music, base + ".m4a")
-              subprocess.run(
-                  ["afconvert", "-f", "m4af", "-d", "aac", "-b", "128000", wav_path, m4a_path],
-                  check=True,
-              )
-              os.remove(wav_path)
-              audio = MP4(m4a_path)
-              audio["\xa9nam"] = [title]
-              audio["\xa9ART"] = [artist]
-              audio["\xa9alb"] = [album]
-              audio["covr"] = [MP4Cover(covers[cover], imageformat=MP4Cover.FORMAT_PNG)]
-              audio.save()
-              print("seeded", m4a_path, os.path.getsize(m4a_path))
-          PY
+          cp build/fixtures/DuskwaveMusic/* "$MUSIC/"
+          ls -lh "$MUSIC"
 
           # 3. Capture each tab with the seeded library.
           for spec in "0:02-home" "1:03-explore" "2:04-radio" "3:05-library" "4:06-search-browse"; do
