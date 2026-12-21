@@ -39,6 +39,31 @@ This build is an **unsigned `.ipa`** produced by GitHub Actions. You can install
 - **Apple ID verification**: use an app-specific password if your account requires it.
 - **Unsigned IPA won't install directly**: normal. Unsigned IPAs must be signed by Sideloadly/AltStore with your Apple ID before install.
 
+## iOS Simulator (no Mac needed to watch it run)
+The **Simulator smoke test (live run)** CI job boots an iPhone simulator on a
+macOS runner, installs the app, adds three generated WAV tracks to its
+Documents folder and drives these states:
+- empty library
+- populated Library
+- Now Playing while audio is playing
+- Search tab
+
+It uploads the **`Duskwave-ios-simulator`** artifact containing:
+- `01-empty-library.png`, `02-library.png`, `03-now-playing.png`, `04-search.png`
+- `now-playing.mp4` (short screen recording)
+- `Duskwave-simulator-arm64.zip` (simulator `.app`, arm64 only)
+
+The iOS Simulator itself only runs on macOS with Xcode, so it cannot run on a
+Windows PC. If you have an Apple Silicon Mac, unzip the simulator app and run:
+```bash
+xcrun simctl boot "iPhone 16"
+open -a Simulator
+xcrun simctl install booted /path/to/Duskwave.app
+xcrun simctl launch booted com.jainam.duskwave
+```
+`DUSKWAVE_TAB=0|1|2`, `DUSKWAVE_QUERY=...` and `DUSKWAVE_AUTOPLAY=1` can be
+passed via `SIMCTL_CHILD_...` environment variables for scripted states.
+
 ## For developers
 - CI workflow: `.github/workflows/ios.yml`
 - Xcode wrapper: `iosApp/` (generated with XcodeGen in CI)

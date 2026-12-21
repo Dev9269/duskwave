@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.max
+import platform.Foundation.NSProcessInfo
 
 private val Ember = Color(0xFFFF8B5E)
 private val EmberDeep = Color(0xFFB84B2E)
@@ -97,6 +98,15 @@ fun DuskwaveIosApp() {
     LaunchedEffect(Unit) {
         favorites = loadFavorites()
         refresh()
+        // Simulator/CI launch hook. Unset in normal use.
+        val env = NSProcessInfo.processInfo.environment
+        (env["DUSKWAVE_TAB"] as? String)?.toIntOrNull()?.let { tab = it.coerceIn(0, 2) }
+        (env["DUSKWAVE_QUERY"] as? String)?.let { query = it }
+        if ((env["DUSKWAVE_AUTOPLAY"] as? String) == "1" && tracks.isNotEmpty()) {
+            player.playQueue(tracks, 0)
+            showPlayer = true
+            tick += 1
+        }
     }
 
     // Snapshot read: player callbacks bump `tick` so the whole screen re-reads playback state.
