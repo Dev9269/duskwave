@@ -58,6 +58,7 @@ internal class IosAudioPlayer {
     val current: IosTrack? get() = order.getOrNull(orderPos)?.let { tracks.getOrNull(it) }
     val queueSize: Int get() = order.size
     val queuePosition: Int get() = orderPos
+    val queueTracks: List<IosTrack> get() = order.mapNotNull { tracks.getOrNull(it) }
 
     fun configureAudioSession() {
         val session = AVAudioSession.sharedInstance()
@@ -98,6 +99,12 @@ internal class IosAudioPlayer {
             tracksNow.indices.toMutableList()
         }
         orderPos = 0
+        playCurrent()
+    }
+
+    fun playAtQueuePosition(position: Int) {
+        if (position !in order.indices) return
+        orderPos = position
         playCurrent()
     }
 

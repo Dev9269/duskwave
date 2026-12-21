@@ -49,7 +49,9 @@ Documents folder and drives these states:
 - Search tab
 
 It uploads the **`Duskwave-ios-simulator`** artifact containing:
-- `01-empty-library.png`, `02-library.png`, `03-now-playing.png`, `04-search.png`
+- `01-home-empty.png`, `02-home.png`, `03-explore.png`, `04-radio.png`,
+  `05-library.png`, `06-search-browse.png`, `07-search-query.png`,
+  `08-now-playing.png`
 - `now-playing.mp4` (short screen recording)
 - `Duskwave-simulator-arm64.zip` (simulator `.app`, arm64 only)
 
@@ -61,8 +63,9 @@ open -a Simulator
 xcrun simctl install booted /path/to/Duskwave.app
 xcrun simctl launch booted com.jainam.duskwave
 ```
-`DUSKWAVE_TAB=0|1|2`, `DUSKWAVE_QUERY=...` and `DUSKWAVE_AUTOPLAY=1` can be
-passed via `SIMCTL_CHILD_...` environment variables for scripted states.
+`DUSKWAVE_TAB=0..4` (0 Home, 1 Explore, 2 Radio, 3 Library, 4 Search),
+`DUSKWAVE_QUERY=...` and `DUSKWAVE_AUTOPLAY=1` can be passed via
+`SIMCTL_CHILD_...` environment variables for scripted states.
 
 ## For developers
 - CI workflow: `.github/workflows/ios.yml`

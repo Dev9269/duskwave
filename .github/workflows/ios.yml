@@ -116,6 +116,13 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install mutagen for tagged test fixtures
+        run: python3 -m pip install --quiet mutagen
+
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Install XcodeGen
@@ -175,28 +182,79 @@ jobs:
           echo "APP_PATH=$APP_PATH"
           xcrun simctl install "$UDID" "$APP_PATH"
 
-          # 1. Cold launch with an empty library.
+          # 1. Cold launch with an empty library (Home empty state).
           xcrun simctl launch "$UDID" com.jainam.duskwave
-          sleep 6
-          xcrun simctl io "$UDID" screenshot build/sim/01-empty-library.png
+          sleep 5
+          xcrun simctl io "$UDID" screenshot build/sim/01-home-empty.png
           xcrun simctl terminate "$UDID" com.jainam.duskwave || true
 
-          # 2. Seed three generated WAV tracks into the app's Documents folder.
+          # 2. Seed eight AAC tracks with tags and generated cover art.
           DATA=$(xcrun simctl get_app_container "$UDID" com.jainam.duskwave data)
           MUSIC="$DATA/Documents/DuskwaveMusic"
           mkdir -p "$MUSIC"
           python3 - "$MUSIC" <<'PY'
-          import math, os, struct, sys, wave
+          import math, os, struct, subprocess, sys, wave, zlib
+          from mutagen.mp4 import MP4, MP4Cover
+
           music = sys.argv[1]
-          tracks = [
-              ("Midnight_Pulse.wav", 12.0, 220.0, 0.30),
-              ("Ember_Drive.wav", 9.0, 277.18, 0.26),
-              ("Afterglow.wav", 15.0, 329.63, 0.22),
-          ]
           rate = 22050
-          for name, seconds, freq, amp in tracks:
-              path = os.path.join(music, name)
-              with wave.open(path, "wb") as w:
+
+
+          def png_cover(seed, w=512, h=512):
+              palettes = [
+                  ((28, 30, 64), (196, 82, 74), (250, 208, 120)),
+                  ((16, 82, 92), (232, 176, 84), (255, 236, 196)),
+              ]
+              top, bottom, glow = palettes[seed % len(palettes)]
+              cx, cy = (0.72, 0.30) if seed % 2 == 0 else (0.26, 0.34)
+              radius = 0.18
+              rows = []
+              for y in range(h):
+                  v = y / (h - 1)
+                  row = bytearray([0])
+                  base = [int(top[i] + (bottom[i] - top[i]) * v) for i in range(3)]
+                  for x in range(w):
+                      u = x / (w - 1)
+                      d = ((u - cx) ** 2 + (v - cy) ** 2) ** 0.5
+                      if d < radius:
+                          k = 0.85 * (1 - d / radius) ** 0.35
+                      else:
+                          k = max(0.0, 1.0 - abs(v - 0.68) * 9.0) * 0.22
+                      row += bytes(
+                          int(base[i] + (glow[i] - base[i]) * k) for i in range(3)
+                      )
+                  rows.append(bytes(row))
+
+              def chunk(kind, data):
+                  body = kind + data
+                  return (
+                      struct.pack(">I", len(data))
+                      + body
+                      + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+                  )
+
+              return (
+                  b"\x89PNG\r\n\x1a\n"
+                  + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                  + chunk(b"IDAT", zlib.compress(b"".join(rows), 6))
+                  + chunk(b"IEND", b"")
+              )
+
+
+          tracks = [
+              ("01_midnight_pulse", "Midnight Pulse", "Neon Harbor", "After Hours", 12.0, 220.0, 0.30, 0),
+              ("02_ember_drive", "Ember Drive", "Neon Harbor", "After Hours", 9.0, 246.94, 0.26, 0),
+              ("03_afterglow", "Afterglow", "Neon Harbor", "After Hours", 15.0, 329.63, 0.22, 0),
+              ("04_velvet_sky", "Velvet Sky", "Neon Harbor", "After Hours", 11.0, 293.66, 0.24, 0),
+              ("05_paper_lanterns", "Paper Lanterns", "June & The Tides", "Paper Lanterns", 13.0, 261.63, 0.28, 1),
+              ("06_slow_current", "Slow Current", "June & The Tides", "Paper Lanterns", 10.0, 196.0, 0.25, 1),
+              ("07_salt_air", "Salt Air", "June & The Tides", "Paper Lanterns", 14.0, 349.23, 0.23, 1),
+              ("08_golden_hour", "Golden Hour", "June & The Tides", "Paper Lanterns", 12.0, 392.0, 0.22, 1),
+          ]
+          covers = [png_cover(0), png_cover(1)]
+          for base, title, artist, album, seconds, freq, amp, cover in tracks:
+              wav_path = os.path.join(music, base + ".wav")
+              with wave.open(wav_path, "wb") as w:
                   w.setnchannels(1)
                   w.setsampwidth(2)
                   w.setframerate(rate)
@@ -212,31 +270,47 @@ jobs:
                       )
                       frames += struct.pack("<h", int(sample * env * amp * 32767))
                   w.writeframes(bytes(frames))
-              print("wrote", path, os.path.getsize(path))
+              m4a_path = os.path.join(music, base + ".m4a")
+              subprocess.run(
+                  ["afconvert", "-f", "m4af", "-d", "aac", "-b", "128000", wav_path, m4a_path],
+                  check=True,
+              )
+              os.remove(wav_path)
+              audio = MP4(m4a_path)
+              audio["\xa9nam"] = [title]
+              audio["\xa9ART"] = [artist]
+              audio["\xa9alb"] = [album]
+              audio["covr"] = [MP4Cover(covers[cover], imageformat=MP4Cover.FORMAT_PNG)]
+              audio.save()
+              print("seeded", m4a_path, os.path.getsize(m4a_path))
           PY
 
-          # 3. Relaunch: the library should populate from the seeded files.
-          SIMCTL_CHILD_DUSKWAVE_TAB=0 xcrun simctl launch "$UDID" com.jainam.duskwave
-          sleep 6
-          xcrun simctl io "$UDID" screenshot build/sim/02-library.png
+          # 3. Capture each tab with the seeded library.
+          for spec in "0:02-home" "1:03-explore" "2:04-radio" "3:05-library" "4:06-search-browse"; do
+            tab="${spec%%:*}"
+            name="${spec##*:}"
+            SIMCTL_CHILD_DUSKWAVE_TAB="$tab" xcrun simctl launch "$UDID" com.jainam.duskwave
+            sleep 5
+            xcrun simctl io "$UDID" screenshot "build/sim/${name}.png"
+            xcrun simctl terminate "$UDID" com.jainam.duskwave || true
+          done
+
+          # 4. Search results for a query.
+          SIMCTL_CHILD_DUSKWAVE_TAB=4 SIMCTL_CHILD_DUSKWAVE_QUERY="midnight" xcrun simctl launch "$UDID" com.jainam.duskwave
+          sleep 5
+          xcrun simctl io "$UDID" screenshot build/sim/07-search-query.png
           xcrun simctl terminate "$UDID" com.jainam.duskwave || true
 
-          # 4. Launch straight into Now Playing with playback running, recording video.
+          # 5. Now Playing with playback running, recording video.
           xcrun simctl io "$UDID" recordVideo --codec=h264 build/sim/now-playing.mp4 &
           REC_PID=$!
           sleep 2
           SIMCTL_CHILD_DUSKWAVE_AUTOPLAY=1 xcrun simctl launch "$UDID" com.jainam.duskwave
-          sleep 8
-          xcrun simctl io "$UDID" screenshot build/sim/03-now-playing.png
-          sleep 4
+          sleep 7
+          xcrun simctl io "$UDID" screenshot build/sim/08-now-playing.png
+          sleep 3
           kill -INT "$REC_PID" || true
           wait "$REC_PID" || true
-          xcrun simctl terminate "$UDID" com.jainam.duskwave || true
-
-          # 5. Open on the Search tab.
-          SIMCTL_CHILD_DUSKWAVE_TAB=2 xcrun simctl launch "$UDID" com.jainam.duskwave
-          sleep 5
-          xcrun simctl io "$UDID" screenshot build/sim/04-search.png
           xcrun simctl terminate "$UDID" com.jainam.duskwave || true
 
           ls -lh build/sim
