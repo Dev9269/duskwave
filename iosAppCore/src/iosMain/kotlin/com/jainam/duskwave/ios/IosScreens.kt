@@ -58,8 +58,7 @@ private fun DsTopProfileRow(onProfile: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .padding(top = 8.dp),
+            .padding(horizontal = 24.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.End,
     ) {
         DsProfileButton(onClick = onProfile)
@@ -88,22 +87,21 @@ internal fun HomeScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 8.dp, bottom = 4.dp),
+                    .padding(horizontal = 24.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = "duskwave",
                     color = Color.White,
-                    fontSize = 27.sp,
+                    fontSize = 32.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-1f).sp,
+                    letterSpacing = (-1.2).sp,
                     modifier = Modifier.weight(1f),
                 )
                 DsProfileButton(onClick = onProfile)
             }
         }
-        item { Spacer(Modifier.height(8.dp)) }
+        item { Spacer(Modifier.height(6.dp)) }
         item {
             DsSectionHeader(
                 title = "Find Your Mood",
@@ -230,7 +228,7 @@ private fun AlbumGrid(
     ) {
         albums.chunked(2).forEach { pair ->
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 pair.forEach { (title, albumTracks) ->
@@ -267,14 +265,12 @@ internal fun ExploreScreen(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = bottomInset),
     ) {
-        item { DsTopProfileRow(onProfile) }
         item {
             Text(
                 text = "Explore",
-                style = DsDisplay,
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 6.dp, bottom = 16.dp),
+                style = androidx.compose.material3.MaterialTheme.typography.displayLarge,
+                color = DsOnSurface,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 14.dp),
             )
         }
         item {
@@ -362,21 +358,19 @@ internal fun RadioScreen(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = bottomInset),
     ) {
-        item { DsTopProfileRow(onProfile) }
         item {
             Text(
                 text = "Radio",
-                style = DsDisplay,
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 6.dp, bottom = 16.dp),
+                style = androidx.compose.material3.MaterialTheme.typography.displayLarge,
+                color = DsOnSurface,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 14.dp),
             )
         }
         item {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 24.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(
                         Brush.linearGradient(
@@ -431,7 +425,7 @@ internal fun RadioScreen(
             item { Spacer(Modifier.height(12.dp)) }
             item {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     StationCard(
@@ -611,7 +605,7 @@ internal fun LibraryScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 24.dp)
                     .padding(top = 8.dp),
                 horizontalArrangement = Arrangement.End,
             ) {
@@ -626,10 +620,9 @@ internal fun LibraryScreen(
         item {
             Text(
                 text = "Library",
-                style = DsDisplay,
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 12.dp, bottom = 14.dp),
+                style = androidx.compose.material3.MaterialTheme.typography.displayLarge,
+                color = DsOnSurface,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
             )
         }
         item {
@@ -660,22 +653,14 @@ internal fun LibraryScreen(
             }
             item { DsDivider(startPadding = 56.dp) }
         }
-        item { Spacer(Modifier.height(22.dp)) }
+        item { Spacer(Modifier.height(10.dp)) }
         item {
-            Text(
-                text = "Playlists",
-                color = Color.White,
-                fontSize = 18.sp,
-                lineHeight = 24.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = (-0.1f).sp,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
+            DsSectionHeader(title = "Playlists")
         }
         item { Spacer(Modifier.height(12.dp)) }
         item {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 LibraryGridCard(
@@ -898,7 +883,7 @@ internal fun SearchScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 24.dp)
                 .padding(top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

@@ -252,7 +252,7 @@ internal fun MoodGrid(
     ) {
         moods.chunked(2).forEach { pair ->
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 pair.forEach { mood ->

@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -263,27 +264,21 @@ internal fun DsSectionHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 24.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
-                fontSize = 21.sp,
-                lineHeight = 26.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.2f).sp,
-                maxLines = 1,
+                style = MaterialTheme.typography.titleMedium,
+                color = DsOnSurface,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             if (!subtitle.isNullOrBlank()) {
                 Text(
-                    text = subtitle.uppercase(),
-                    fontSize = 14.sp,
-                    lineHeight = 19.sp,
-                    fontWeight = FontWeight.Normal,
-                    letterSpacing = 0.2.sp,
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = DsOnSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -293,14 +288,11 @@ internal fun DsSectionHeader(
         if (onShowAll != null) {
             Text(
                 text = "Show all",
-                fontSize = 15.sp,
-                lineHeight = 20.sp,
-                fontWeight = FontWeight.Normal,
-                color = Color.White.copy(alpha = 0.94f),
+                style = MaterialTheme.typography.titleSmall,
+                color = DsOnSurface,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
                     .clickable(onClick = onShowAll)
-                    .padding(horizontal = 6.dp, vertical = 6.dp),
+                    .padding(start = 12.dp, top = 4.dp, bottom = 4.dp),
             )
         }
     }
