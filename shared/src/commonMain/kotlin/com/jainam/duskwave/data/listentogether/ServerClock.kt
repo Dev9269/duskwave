@@ -1,5 +1,6 @@
-package com.jainam.duskwave.data.listentogether
+﻿package com.jainam.duskwave.data.listentogether
 
+import kotlin.concurrent.Volatile
 
 /**
  * This device's offset from the party server's clock.
@@ -8,30 +9,6 @@ package com.jainam.duskwave.data.listentogether
  * position and the server time it was true at — so a device that cannot
  * translate that timeline into its own cannot be in sync, however fast its
  * connection is. This is the translation.
- *
- * The method is NTP's, cut down to the part that matters over one WebSocket.
- * Each sample is a ping stamped on the way out and a pong carrying the server's
- * own reading:
- *
- * ```
- * offset     = serverMs - (t0 + t1) / 2
- * roundTrip  = t1 - t0
- * ```
- *
- * and the error on that offset is at most half the round trip, because the only
- * thing being assumed is that the two legs took the same time. Which is why the
- * sample with the *smallest* round trip wins rather than the newest or the
- * average: on mobile data a single request delayed behind a radio wake-up is
- * wrong by hundreds of milliseconds, and averaging folds that error in instead
- * of discarding it. A short burst of pings on connect therefore converges
- * faster than a long series would.
- *
- * The local half of every sample is a monotonic reading, not
- * `System.currentTimeMillis`. The wall clock is stepped — by the network
- * operator, by the user setting the time, by a DST change — and any step lands
- * directly in the offset and moves this device's playhead relative to everyone
- * else's. `elapsedRealtime` is monotonic since boot and counts through deep
- * sleep, which is exactly the timeline a playhead should be measured against.
  */
 class ServerClock(
     /**
@@ -40,12 +17,13 @@ class ServerClock(
      * has `System.nanoTime`. Both are monotonic, which is the whole requirement — see the note on
      * the wall clock above.
      */
-    private val localNowMs: () -> Long = { System.nanoTime() / 1_000_000L },
+    private val localNowMs: () -> Long = ::monotonicNowMs,
 ) {
 
     private data class Sample(val offsetMs: Long, val roundTripMs: Long, val takenAtMs: Long)
 
     private val samples = ArrayDeque<Sample>()
+    private val lock = PlatformLock()
 
     @Volatile
     var offsetMs: Long? = null
@@ -58,8 +36,7 @@ class ServerClock(
     /** True once at least one round trip has completed. */
     val synced: Boolean get() = offsetMs != null
 
-    @Synchronized
-    fun record(sentAtLocalMs: Long, serverMs: Long, receivedAtLocalMs: Long) {
+    fun record(sentAtLocalMs: Long, serverMs: Long, receivedAtLocalMs: Long) = lock.withLock {
         val roundTrip = (receivedAtLocalMs - sentAtLocalMs).coerceAtLeast(0)
         val midpoint = sentAtLocalMs + roundTrip / 2
         samples.addLast(Sample(serverMs - midpoint, roundTrip, receivedAtLocalMs))
@@ -78,8 +55,7 @@ class ServerClock(
     /** The server's clock, read from here. Null until the first pong lands. */
     fun serverNowMs(): Long? = offsetMs?.let { localNowMs() + it }
 
-    @Synchronized
-    fun reset() {
+    fun reset() = lock.withLock {
         samples.clear()
         offsetMs = null
         roundTripMs = 0
