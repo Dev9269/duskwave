@@ -9,21 +9,36 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.RepeatOne
+import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -128,7 +143,12 @@ fun DuskwaveIosApp() {
                     .fillMaxSize()
                     .background(Brush.verticalGradient(listOf(Color(0xFF1D120E), NightSoft, Night)))
             ) {
-                Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .windowInsetsPadding(WindowInsets.safeDrawing)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                ) {
                     Header(
                         status = status,
                         onImport = {
@@ -340,11 +360,15 @@ private fun TrackRow(track: IosTrack, isFavorite: Boolean, onClick: () -> Unit, 
                 )
             }
             Spacer(Modifier.width(8.dp))
-            Text(
-                text = if (isFavorite) "♥" else "♡",
-                color = if (isFavorite) Ember else Muted,
-                fontSize = 20.sp,
-                modifier = Modifier.clip(CircleShape).clickable(onClick = onFavorite).padding(8.dp),
+            Icon(
+                imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                contentDescription = if (isFavorite) "Remove favorite" else "Favorite",
+                tint = if (isFavorite) Ember else Muted,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .clickable(onClick = onFavorite)
+                    .padding(8.dp)
+                    .size(22.dp),
             )
         }
     }
@@ -406,15 +430,31 @@ private fun MiniPlayer(
                     Text(track.title, color = Bone, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(track.artist, color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Text(
-                    if (isPlaying) "⏸" else "▶",
-                    color = Night, fontSize = 16.sp,
-                    modifier = Modifier.clip(CircleShape).background(Ember).clickable(onClick = onToggle).padding(horizontal = 12.dp, vertical = 6.dp),
-                )
+                Box(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(Ember)
+                        .clickable(onClick = onToggle)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = if (isPlaying) "Pause" else "Play",
+                        tint = Night,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
                 Spacer(Modifier.width(8.dp))
-                Text(
-                    "⏭", color = Bone, fontSize = 16.sp,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onNext).padding(8.dp),
+                Icon(
+                    imageVector = Icons.Rounded.SkipNext,
+                    contentDescription = "Next track",
+                    tint = Bone,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onNext)
+                        .padding(8.dp)
+                        .size(22.dp),
                 )
             }
         }
@@ -441,22 +481,40 @@ private fun NowPlaying(
     onFavorite: () -> Unit,
 ) {
     Box(
-        modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF241511), NightSoft, Night)))
-            .padding(horizontal = 22.dp, vertical = 16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(Color(0xFF241511), NightSoft, Night))),
     ) {
-        Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(horizontal = 22.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "⌄", color = Bone, fontSize = 30.sp,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onClose).padding(horizontal = 10.dp, vertical = 2.dp),
+                Icon(
+                    imageVector = Icons.Rounded.KeyboardArrowDown,
+                    contentDescription = "Close player",
+                    tint = Bone,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onClose)
+                        .padding(8.dp)
+                        .size(28.dp),
                 )
                 Spacer(Modifier.weight(1f))
                 Text("NOW PLAYING", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                 Spacer(Modifier.weight(1f))
-                Text(
-                    if (isFavorite) "♥" else "♡",
-                    color = if (isFavorite) Ember else Muted, fontSize = 24.sp,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onFavorite).padding(6.dp),
+                Icon(
+                    imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                    contentDescription = if (isFavorite) "Remove favorite" else "Favorite",
+                    tint = if (isFavorite) Ember else Muted,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onFavorite)
+                        .padding(8.dp)
+                        .size(24.dp),
                 )
             }
 
@@ -504,32 +562,56 @@ private fun NowPlaying(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    "⤨", color = if (shuffle) Ember else Muted, fontSize = 20.sp,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onShuffle).padding(10.dp),
+                Icon(
+                    imageVector = Icons.Rounded.Shuffle,
+                    contentDescription = "Shuffle",
+                    tint = if (shuffle) Ember else Muted,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onShuffle)
+                        .padding(10.dp)
+                        .size(22.dp),
                 )
-                Text(
-                    "⏮", color = Bone, fontSize = 26.sp,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onPrevious).padding(10.dp),
+                Icon(
+                    imageVector = Icons.Rounded.SkipPrevious,
+                    contentDescription = "Previous track",
+                    tint = Bone,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onPrevious)
+                        .padding(10.dp)
+                        .size(28.dp),
                 )
                 Box(
                     modifier = Modifier.size(68.dp).clip(CircleShape).background(Ember).clickable(onClick = onToggle),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(if (isPlaying) "⏸" else "▶", color = Night, fontSize = 26.sp, fontWeight = FontWeight.Black)
+                    Icon(
+                        imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = if (isPlaying) "Pause" else "Play",
+                        tint = Night,
+                        modifier = Modifier.size(34.dp),
+                    )
                 }
-                Text(
-                    "⏭", color = Bone, fontSize = 26.sp,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onNext).padding(10.dp),
+                Icon(
+                    imageVector = Icons.Rounded.SkipNext,
+                    contentDescription = "Next track",
+                    tint = Bone,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onNext)
+                        .padding(10.dp)
+                        .size(28.dp),
                 )
-                Text(
-                    when (repeatMode) {
-                        RepeatMode.OFF -> "↻"
-                        RepeatMode.ALL -> "↻"
-                        RepeatMode.ONE -> "↻¹"
-                    },
-                    color = if (repeatMode == RepeatMode.OFF) Muted else Ember, fontSize = 20.sp,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onRepeat).padding(10.dp),
+                Icon(
+                    imageVector = if (repeatMode == RepeatMode.ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                    contentDescription = "Repeat",
+                    tint = if (repeatMode == RepeatMode.OFF) Muted else Ember,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onRepeat)
+                        .padding(10.dp)
+                        .size(22.dp),
                 )
             }
             Spacer(Modifier.height(12.dp))
