@@ -126,7 +126,7 @@ internal fun HomeScreen(
             item {
                 DsSectionHeader(
                     title = "Trending now",
-                    subtitle = "Popular on YouTube Music",
+                    subtitle = "Popular on JioSaavn",
                 )
             }
             item { Spacer(Modifier.height(6.dp)) }
@@ -303,7 +303,7 @@ internal fun ExploreScreen(
             item {
                 DsSectionHeader(
                     title = "Trending now",
-                    subtitle = "Popular on YouTube Music",
+                    subtitle = "Popular on JioSaavn",
                 )
             }
             item { Spacer(Modifier.height(6.dp)) }
@@ -427,17 +427,34 @@ internal fun RadioScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                     DsPillButton(
-                        text = "Shuffle all",
+                        text = if (tracks.isEmpty() && trending.isNotEmpty()) "Start radio" else "Shuffle all",
                         icon = DuskIcons.Shuffle,
                         onClick = {
-                            if (tracks.isEmpty()) onImport() else onRadioPlay(tracks)
+                            if (tracks.isEmpty() && trending.isEmpty()) onImport()
+                            else onRadioPlay(if (tracks.isEmpty()) emptyList() else tracks)
                         },
                     )
                 }
             }
         }
 
-        if (tracks.isEmpty()) {
+        if (trending.isNotEmpty()) {
+            item { Spacer(Modifier.height(28.dp)) }
+            item {
+                DsSectionHeader(
+                    title = "Trending stations",
+                    subtitle = "Start a radio from what is popular",
+                )
+            }
+            item { Spacer(Modifier.height(6.dp)) }
+            itemsIndexed(trending.take(8), key = { _, track -> "radio-trend-${track.id}" }) { index, track ->
+                DsTrackRow(
+                    track = track,
+                    onClick = { onRadioPlay(trending.drop(index)) },
+                )
+            }
+        }
+        if (tracks.isEmpty() && trending.isEmpty()) {
             item {
                 DsEmptyPrompt(
                     title = "No stations yet",
@@ -447,7 +464,8 @@ internal fun RadioScreen(
                     modifier = Modifier.padding(top = 20.dp),
                 )
             }
-        } else {
+        }
+        if (tracks.isNotEmpty()) {
             item { Spacer(Modifier.height(28.dp)) }
             item {
                 DsSectionHeader(
@@ -986,7 +1004,7 @@ internal fun SearchScreen(
                 if (searchLoading) {
                     item {
                         Text(
-                            text = "Searching YouTube Music…",
+                            text = "Searching JioSaavn…",
                             style = DsBodyMedium,
                             color = DsOnSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 24.dp, vertical = 14.dp),
@@ -995,7 +1013,7 @@ internal fun SearchScreen(
                 }
                 if (onlineResults.isNotEmpty()) {
                     item {
-                        DsSectionHeader(title = "Top results", subtitle = "YouTube Music")
+                        DsSectionHeader(title = "Top results", subtitle = "JioSaavn")
                     }
                     item { Spacer(Modifier.height(6.dp)) }
                     itemsIndexed(onlineResults, key = { _, track -> "online-${track.id}" }) { index, track ->

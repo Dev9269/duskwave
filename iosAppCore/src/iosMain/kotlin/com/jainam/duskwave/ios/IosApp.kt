@@ -24,11 +24,15 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import platform.Foundation.NSProcessInfo
+import platform.Foundation.NSUserDefaults
 
 @Composable
 fun DuskwaveIosApp() {
     val player = remember { IosAudioPlayer().also { it.configureAudioSession() } }
     val scope = rememberCoroutineScope()
+    val debugEnabled = remember {
+        (NSProcessInfo.processInfo.environment["DUSKWAVE_DEBUG"] as? String) == "1"
+    }
     var tracks by remember { mutableStateOf(emptyList<IosTrack>()) }
     var trending by remember { mutableStateOf(emptyList<IosTrack>()) }
     var searchResults by remember { mutableStateOf(emptyList<IosTrack>()) }
@@ -53,38 +57,67 @@ fun DuskwaveIosApp() {
     fun playResolved(list: List<IosTrack>, index: Int) {
         if (list.isEmpty() || index !in list.indices) return
         val selected = list[index]
-        if (!selected.isRemote) {
+        if (!selected.isRemote || selected.path.startsWith("http")) {
             player.playQueue(list, index)
             tick += 1
             return
         }
-        status = "Loading ${selected.title}…"
+        status = "Loading ${selected.title}..."
         scope.launch {
-            val url = runCatching { IosCatalog.resolveStream(selected.videoId ?: return@launch) }.getOrNull()
-            if (url.isNullOrBlank()) {
-                status = "Couldn't load this track. Check your connection."
+            val resolved = runCatching { IosCatalog.resolveTrack(selected) }.getOrNull()
+            if (resolved == null) {
+                status = "Could not load this track. Check your connection."
                 tick += 1
                 return@launch
             }
             status = null
-            val resolved = selected.copy(path = url)
             val resolvedList = list.toMutableList().also { it[index] = resolved }
             player.playQueue(resolvedList, index)
-            // Prewarm radio queue for remote tracks.
-            val related = runCatching { IosCatalog.radio(selected.videoId ?: "") }.getOrDefault(emptyList())
-            if (related.isNotEmpty()) {
-                val merged = (resolvedList + related).distinctBy { it.id }
-                player.setTracks(merged)
-            }
             tick += 1
         }
     }
 
     DisposableEffect(Unit) {
-        player.onTick = { tick += 1 }
-        player.onTrackChanged = { track ->
-            currentArtwork = loadArtwork(track.path)
+        player.onTick = {
             tick += 1
+            if (debugEnabled) {
+                val t = player.current
+                if (t != null) {
+                    val pos = (player.positionSec * 10).toInt() / 10.0
+                    NSUserDefaults.standardUserDefaults.setObject(
+                        "pos=$pos;dur=${player.durationSec.toInt()};playing=${player.isPlaying};title=${t.title}",
+                        forKey = "duskwave.debug.playback",
+                    )
+                }
+            }
+        }
+        player.onTrackChanged = { track ->
+            if (debugEnabled) {
+                NSUserDefaults.standardUserDefaults.setObject(
+                    "${track.title}|${track.artist}|${track.source}|${track.path.take(110)}",
+                    forKey = "duskwave.debug.track",
+                )
+            }
+            currentArtwork = if (track.artworkUrl != null) null else loadArtwork(track.path)
+            val artworkUrl = track.artworkUrl
+            if (artworkUrl != null) {
+                scope.launch {
+                    val bitmap = IosCatalog.loadRemoteArtwork(artworkUrl)
+                    if (bitmap != null && player.current?.artworkUrl == artworkUrl) {
+                        currentArtwork = bitmap
+                        tick += 1
+                    }
+                }
+            }
+            if (track.isRemote) {
+                scope.launch {
+                    val related = runCatching { IosCatalog.radio(track) }.getOrDefault(emptyList())
+                    if (related.isNotEmpty()) {
+                        player.appendToQueue(related)
+                        tick += 1
+                    }
+                }
+            }
         }
         onDispose {
             player.onTick = null
@@ -95,14 +128,42 @@ fun DuskwaveIosApp() {
     LaunchedEffect(Unit) {
         favorites = loadFavorites()
         refresh()
-        trending = runCatching { IosCatalog.trendingSongs() }.getOrDefault(emptyList())
         val env = NSProcessInfo.processInfo.environment
         (env["DUSKWAVE_TAB"] as? String)?.toIntOrNull()?.let { tab = it.coerceIn(0, 4) }
         (env["DUSKWAVE_QUERY"] as? String)?.let { query = it }
-        if ((env["DUSKWAVE_AUTOPLAY"] as? String) == "1" && tracks.isNotEmpty()) {
-            player.playQueue(tracks, 0)
-            showPlayer = true
+        trending = runCatching { IosCatalog.trendingSongs() }.getOrDefault(emptyList())
+        if (debugEnabled) {
+            NSUserDefaults.standardUserDefaults.setObject(
+                "trending=${trending.size}",
+                forKey = "duskwave.debug.trending",
+            )
+        }
+        if ((env["DUSKWAVE_ONLINE"] as? String) == "1") {
+            status = "Finding music..."
+            val q = (env["DUSKWAVE_QUERY"] as? String)?.takeIf { it.isNotBlank() } ?: "arijit singh"
+            val online = runCatching { IosCatalog.searchSongs(q) }.getOrDefault(emptyList())
+            if (debugEnabled) {
+                val first = online.firstOrNull()?.let { "${it.title} by ${it.artist} [${it.path.take(70)}]" } ?: "none"
+                NSUserDefaults.standardUserDefaults.setObject(
+                    "query=$q;count=${online.size};first=$first",
+                    forKey = "duskwave.debug.online",
+                )
+            }
+            status = null
+            if (online.isNotEmpty()) {
+                playResolved(online, 0)
+                showPlayer = true
+            } else {
+                status = "Could not reach the online catalogue. Check your connection."
+            }
             tick += 1
+        } else if ((env["DUSKWAVE_AUTOPLAY"] as? String) == "1") {
+            val queue = if (tracks.isNotEmpty()) tracks else trending
+            if (queue.isNotEmpty()) {
+                playResolved(queue, 0)
+                showPlayer = true
+                tick += 1
+            }
         }
     }
 
@@ -117,8 +178,15 @@ fun DuskwaveIosApp() {
         delay(350)
         if (query.trim() != q) return@LaunchedEffect
         val online = runCatching { IosCatalog.searchSongs(q) }.getOrDefault(emptyList())
+        if (query.trim() != q) return@LaunchedEffect
         searchResults = online
         searchLoading = false
+        if (debugEnabled) {
+            NSUserDefaults.standardUserDefaults.setObject(
+                "count=${online.size};first=${online.firstOrNull()?.title ?: "none"}",
+                forKey = "duskwave.debug.search",
+            )
+        }
     }
 
     @Suppress("UNUSED_VARIABLE")
@@ -132,22 +200,15 @@ fun DuskwaveIosApp() {
     }
     val play: (List<IosTrack>, Int) -> Unit = { list, index -> playResolved(list, index) }
     val toggle: () -> Unit = { player.togglePlayPause(); tick += 1 }
-    val next: () -> Unit = {
-        val nextTrack = player.queueTracks.getOrNull(player.queuePosition + 1)
-        if (nextTrack != null && nextTrack.isRemote && nextTrack.path.startsWith("remote:")) {
-            playResolved(player.queueTracks, player.queuePosition + 1)
-        } else {
-            player.next(); tick += 1
-        }
-    }
+    val next: () -> Unit = { player.next(); tick += 1 }
     val previous: () -> Unit = { player.previous(); tick += 1 }
     val openProfile: () -> Unit = {
         focusManager.clearFocus(); searchFocused = false; tab = 3
     }
     val playMood: (DsMood) -> Unit = { mood ->
         scope.launch {
-            status = "Finding ${mood.title} music…"
-            val results = runCatching { IosCatalog.searchSongs(mood.title + " music") }.getOrDefault(emptyList())
+            status = "Finding ${mood.title} music..."
+            val results = runCatching { IosCatalog.moodSongs(mood.title) }.getOrDefault(emptyList())
             status = null
             if (results.isNotEmpty()) {
                 playResolved(results, 0)
@@ -200,10 +261,19 @@ fun DuskwaveIosApp() {
                         onRadioPlay = { list ->
                             if (list.isEmpty()) {
                                 scope.launch {
-                                    val t = runCatching { IosCatalog.trendingSongs() }.getOrDefault(emptyList())
-                                    if (t.isNotEmpty()) playResolved(t, 0) else status = "No connection for radio."
+                                    val t = if (trending.isNotEmpty()) trending
+                                    else runCatching { IosCatalog.searchSongs("trending hindi songs") }.getOrDefault(emptyList())
+                                    if (t.isNotEmpty()) {
+                                        playResolved(t, 0)
+                                        showPlayer = true
+                                        tick += 1
+                                    } else {
+                                        status = "No connection for radio."
+                                    }
                                 }
-                            } else play(list, 0)
+                            } else {
+                                play(list, 0)
+                            }
                         },
                         onImport = openImport,
                         onProfile = openProfile,
@@ -286,12 +356,8 @@ fun DuskwaveIosApp() {
                 onRepeat = { player.cycleRepeat(); tick += 1 },
                 onFavorite = { toggleFavorite(current.id) },
                 onQueueJump = { index ->
-                    val target = player.queueTracks.getOrNull(index)
-                    if (target != null && target.isRemote && target.path.startsWith("remote:")) {
-                        playResolved(player.queueTracks, index)
-                    } else {
-                        player.playAtQueuePosition(index); tick += 1
-                    }
+                    player.playAtQueuePosition(index)
+                    tick += 1
                 },
             )
         }

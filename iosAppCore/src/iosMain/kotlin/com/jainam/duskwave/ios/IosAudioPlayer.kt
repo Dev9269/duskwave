@@ -68,11 +68,25 @@ internal class IosAudioPlayer {
     }
 
     fun setTracks(newTracks: List<IosTrack>) {
-        tracks = newTracks
+        // Preserve the active playback queue when the library is rescanned.
         if (current == null) {
+            tracks = newTracks
             order = newTracks.indices.toMutableList()
             orderPos = 0
         }
+    }
+
+    fun appendToQueue(extra: List<IosTrack>) {
+        if (extra.isEmpty()) return
+        val known = tracks.map { it.id }.toMutableSet()
+        val fresh = extra.filter { known.add(it.id) }
+        if (fresh.isEmpty()) return
+        val startIndex = tracks.size
+        tracks = tracks + fresh
+        val newIndices = (startIndex until tracks.size).toMutableList()
+        val insertAt = (orderPos + 1).coerceIn(0, order.size)
+        order.addAll(insertAt, newIndices)
+        onTick?.invoke()
     }
 
     fun play(track: IosTrack) {
@@ -211,36 +225,6 @@ internal class IosAudioPlayer {
         isPlaying = true
         updateNowPlaying()
         onTrackChanged?.invoke(track)
-        onTick?.invoke()
-    }
-
-    fun playRemote(track: IosTrack, streamUrl: String) {
-        val resolved = track.copy(path = streamUrl)
-        val existing = tracks.indexOfFirst { it.id == track.id }
-        tracks = if (existing >= 0) {
-            tracks.toMutableList().also { it[existing] = resolved }
-        } else {
-            tracks + resolved
-        }
-        val index = tracks.indexOfFirst { it.id == track.id }
-        if (index < 0) return
-        if (shuffle) {
-            order = (tracks.indices - index).shuffled().toMutableList()
-            order.add(0, index)
-        } else {
-            order = tracks.indices.toMutableList()
-        }
-        orderPos = order.indexOf(index).coerceAtLeast(0)
-        val url = NSURL.URLWithString(streamUrl) ?: return
-        val item = AVPlayerItem(uRL = url)
-        player.replaceCurrentItemWithPlayerItem(item)
-        observe(item)
-        durationSec = resolved.durationSec
-        positionSec = 0.0
-        player.play()
-        isPlaying = true
-        updateNowPlaying()
-        onTrackChanged?.invoke(resolved)
         onTick?.invoke()
     }
 

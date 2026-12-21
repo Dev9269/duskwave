@@ -162,11 +162,18 @@ internal fun DsArtwork(
     modifier: Modifier = Modifier,
     iconFraction: Float = 0.30f,
 ) {
+    val artKey = track.artworkUrl ?: track.path
     val bitmap by produceState<ImageBitmap?>(
-        initialValue = ArtworkCache.peek(track.path),
-        key1 = track.path,
+        initialValue = track.artwork ?: ArtworkCache.peek(track.path),
+        key1 = artKey,
     ) {
-        if (value == null) value = ArtworkCache.get(track.path)
+        if (value == null) {
+            value = if (track.artworkUrl != null) {
+                IosCatalog.loadRemoteArtwork(track.artworkUrl)
+            } else {
+                ArtworkCache.get(track.path)
+            }
+        }
     }
     val shape = RoundedCornerShape(radius)
     val palette = artworkPalettes[(track.title.hashCode() and 0x7fffffff) % artworkPalettes.size]
