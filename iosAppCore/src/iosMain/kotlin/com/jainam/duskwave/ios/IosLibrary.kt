@@ -16,7 +16,6 @@ import platform.AVFoundation.commonKey
 import platform.AVFoundation.commonMetadata
 import platform.AVFoundation.duration
 import platform.AVFoundation.stringValue
-import platform.AVFoundation.value
 import platform.CoreMedia.CMTimeGetSeconds
 import platform.Foundation.NSData
 import platform.Foundation.NSDocumentDirectory
@@ -75,7 +74,7 @@ private fun readTrack(path: String): IosTrack {
 
     val asset = AVURLAsset(uRL = NSURL.fileURLWithPath(path), options = null)
     val metadata = asset.commonMetadata.filterIsInstance<AVMetadataItem>()
-    fun meta(key: String): String? = metadata
+    fun meta(key: String?): String? = metadata
         .firstOrNull { it.commonKey == key }
         ?.stringValue
         ?.trim()
