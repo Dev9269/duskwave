@@ -759,6 +759,14 @@ internal fun LibraryScreen(
                     text = if (tracks.isEmpty()) "Import files" else "Add music",
                     onClick = onImport,
                 )
+                Spacer(Modifier.height(20.dp))
+                Text(
+                    text = "iOS preview: JioSaavn streaming + local files. YouTube Music, account sign-in, Spotify import, Dolby/Atmos, and Listen Together are not in this build yet.",
+                    color = DsOnSurfaceVariant.copy(alpha = 0.78f),
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                    textAlign = TextAlign.Center,
+                )
             }
         }
         item { Spacer(Modifier.height(32.dp)) }
