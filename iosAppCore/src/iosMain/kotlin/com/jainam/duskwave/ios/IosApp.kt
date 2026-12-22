@@ -46,6 +46,7 @@ fun DuskwaveIosApp() {
     var tick by remember { mutableStateOf(0) }
     var currentArtwork by remember { mutableStateOf<ImageBitmap?>(null) }
     val focusManager = LocalFocusManager.current
+    val playRequestId = remember { mutableStateOf(0L) }
 
     fun refresh() {
         val loaded = scanLibrary()
@@ -57,7 +58,10 @@ fun DuskwaveIosApp() {
     fun playResolved(list: List<IosTrack>, index: Int) {
         if (list.isEmpty() || index !in list.indices) return
         val selected = list[index]
+        val requestId = playRequestId.value + 1
+        playRequestId.value = requestId
         if (!selected.isRemote || selected.path.startsWith("http")) {
+            status = null
             player.playQueue(list, index)
             tick += 1
             return
@@ -65,6 +69,7 @@ fun DuskwaveIosApp() {
         status = "Loading ${selected.title}..."
         scope.launch {
             val resolved = runCatching { IosCatalog.resolveTrack(selected) }.getOrNull()
+            if (requestId != playRequestId.value) return@launch
             if (resolved == null) {
                 status = "Could not load this track. Check your connection."
                 tick += 1

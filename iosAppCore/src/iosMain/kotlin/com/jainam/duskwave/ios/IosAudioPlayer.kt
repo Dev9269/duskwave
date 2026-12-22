@@ -1,4 +1,4 @@
-﻿package com.jainam.duskwave.ios
+package com.jainam.duskwave.ios
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.AVFAudio.AVAudioSession
@@ -112,7 +112,7 @@ internal class IosAudioPlayer {
         } else {
             tracksNow.indices.toMutableList()
         }
-        orderPos = 0
+        orderPos = if (shuffle) 0 else safeStart
         playCurrent()
     }
 
