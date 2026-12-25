@@ -1,0 +1,25 @@
+{
+  "name": "Duskwave — Free Cinematic Music Player",
+  "short_name": "Duskwave",
+  "description": "Free open-source cinematic music player for Android, iOS, Windows, Linux and macOS by Dev9269.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "Logo.webp",
+      "sizes": "1024x1024",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

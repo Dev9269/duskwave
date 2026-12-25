@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev9269.github.io/duskwave/sitemap.xml

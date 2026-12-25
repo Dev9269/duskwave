@@ -467,3 +467,23 @@ main,footer{position:relative;z-index:2}
 /* no-js fallback */
 .no-js .loader{display:none!important}
 .no-js .reveal{opacity:1;transform:none}
+
+/* skip link + screenshots + FAQ */
+.skip-link{position:fixed;top:-80px;left:16px;z-index:10000;padding:12px 18px;border-radius:10px;background:var(--lime);color:#07080c;font-weight:700;transition:top .2s ease}
+.skip-link:focus{top:16px}
+.shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.shot-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot-card img{width:100%;height:auto;aspect-ratio:1220/780;object-fit:cover}
+.shot-card figcaption{padding:14px 18px;color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line)}
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(18,20,28,.85),rgba(10,11,16,.94));overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:20px 22px;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq-item summary h3{font:inherit;color:inherit}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';color:var(--lime);font-size:20px;line-height:1;flex:none}
+.faq-item[open] summary::after{content:'−'}
+.faq-item summary:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.faq-item p{padding:0 22px 20px;color:var(--muted);font-size:15px}
+@media (max-width: 980px){
+  .shot-grid,.faq-list{grid-template-columns:1fr}
+}
