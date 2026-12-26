@@ -14,52 +14,59 @@
   <meta property="og:site_name" content="Duskwave" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Duskwave: Free Cinematic Music Player for Android, iOS &amp; PC" />
-  <meta property="og:description" content="Duskwave is a free open-source cinematic music player for Android, iOS, Windows, Linux and macOS, built by Dev9269 with playlists, lyrics and Listen Together." />
-  <meta property="og:image" content="https://dev9269.github.io/duskwave/social-preview.png" />
-  <meta property="og:image:width" content="1280" />
-  <meta property="og:image:height" content="640" />
-  <meta property="og:image:alt" content="Duskwave cinematic music player social preview" />
+  <meta property="og:description" content="Free open-source cinematic music player for Android, iOS, Windows, Linux and macOS. Play local music, stream, see lyrics and listen together." />
   <meta property="og:url" content="https://dev9269.github.io/duskwave/" />
+  <meta property="og:image" content="https://dev9269.github.io/duskwave/promo/promo-2.webp" />
+  <meta property="og:image:alt" content="Duskwave cinematic music player preview artwork" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:creator" content="@Dev9269Git" />
   <meta name="twitter:title" content="Duskwave: Free Cinematic Music Player for Android, iOS &amp; PC" />
-  <meta name="twitter:description" content="Free open-source cinematic music player for Android, iPhone, Windows, Linux and macOS by Dev9269. Download the APK, IPA or desktop build." />
-  <meta name="twitter:image" content="https://dev9269.github.io/duskwave/social-preview.png" />
-  <meta name="twitter:image:alt" content="Duskwave cinematic music player social preview" />
+  <meta name="twitter:description" content="Free open-source cinematic music player for Android, iOS, Windows, Linux and macOS. Download Duskwave by Dev9269." />
+  <meta name="twitter:image" content="https://dev9269.github.io/duskwave/promo/promo-2.webp" />
+  <meta name="twitter:creator" content="@Dev9269Git" />
+  <link rel="icon" type="image/webp" href="Logo.webp" />
+  <link rel="apple-touch-icon" href="Logo.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preload" as="image" href="assets/hero-keyart.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://dev9269.github.io/duskwave/#software",
+        "@id": "https://dev9269.github.io/duskwave/#app",
         "name": "Duskwave",
-        "description": "Duskwave is a free open-source cinematic music player for Android, iOS, Windows, Linux and macOS, built by Dev9269 with playlists, lyrics and Listen Together.",
         "url": "https://dev9269.github.io/duskwave/",
-        "downloadUrl": "https://dev9269.github.io/duskwave/#download",
-        "image": "https://dev9269.github.io/duskwave/social-preview.png",
-        "operatingSystem": "Android, iOS, Windows, Linux, macOS",
         "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android, iOS, Windows, Linux, macOS",
         "softwareVersion": "1.10.4",
-        "keywords": "Duskwave, cinematic music player, free music app, Android APK, iOS IPA, Windows, Linux, macOS, open source",
-        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "description": "Duskwave is a free open-source cinematic music player for Android, iOS, Windows, Linux and macOS, with playlists, live lyrics and Listen Together.",
+        "image": "https://dev9269.github.io/duskwave/promo/promo-2.webp",
+        "downloadUrl": "https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "author": { "@id": "https://dev9269.github.io/duskwave/#creator" },
-        "publisher": { "@id": "https://dev9269.github.io/duskwave/#creator" },
-        "sameAs": "https://github.com/Dev9269/duskwave"
+        "author": { "@id": "https://dev9269.github.io/duskwave/#author" },
+        "publisher": { "@id": "https://dev9269.github.io/duskwave/#author" },
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "sameAs": [
+          "https://github.com/Dev9269/duskwave",
+          "https://github.com/Dev9269/duskwave/releases/latest",
+          "https://github.com/Dev9269/duskwave/releases/tag/ios-latest"
+        ]
       },
       {
         "@type": "WebSite",
         "@id": "https://dev9269.github.io/duskwave/#website",
-        "name": "Duskwave",
-        "description": "Official site for Duskwave, the free cinematic music player by Dev9269.",
         "url": "https://dev9269.github.io/duskwave/",
-        "inLanguage": "en",
-        "creator": { "@id": "https://dev9269.github.io/duskwave/#creator" }
+        "name": "Duskwave",
+        "publisher": { "@id": "https://dev9269.github.io/duskwave/#author" },
+        "inLanguage": "en"
       },
       {
         "@type": "Person",
-        "@id": "https://dev9269.github.io/duskwave/#creator",
+        "@id": "https://dev9269.github.io/duskwave/#author",
         "name": "Jainam H Maru",
         "alternateName": "Dev9269",
         "url": "https://dev9269.github.io/portfolio/",
@@ -70,602 +77,336 @@
       },
       {
         "@type": "FAQPage",
-        "@id": "https://dev9269.github.io/duskwave/#faq",
+        "@id": "https://dev9269.github.io/duskwave/#faq-schema",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "Is Duskwave free to download and use?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Duskwave is a free, open-source music player with no ads and no subscriptions. Source code and releases are published on GitHub by Dev9269." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Duskwave is a free, open-source music player with no ads and no subscriptions. Source code and releases are published on GitHub by Dev9269."
+            }
           },
           {
             "@type": "Question",
             "name": "Which devices and platforms does Duskwave support?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Duskwave is available for Android (APK), iPhone and iPad (unsigned IPA preview, iOS 16+), Windows 10/11 x64, Linux (.deb, .rpm, portable .tar.gz) and macOS (Apple Silicon and Intel DMG)." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Duskwave is available for Android (APK), iPhone and iPad (unsigned IPA preview, iOS 16+), Windows 10/11 x64, Linux (.deb, .rpm, portable .tar.gz) and macOS (Apple Silicon and Intel DMG)."
+            }
           },
           {
             "@type": "Question",
             "name": "How do I install Duskwave on iPhone or iPad?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Download the unsigned IPA, then sideload it with Sideloadly or AltStore using a free Apple ID and enable Developer Mode on iOS 16+. Free provisioning requires re-signing every 7 days. The iOS preview streams online music and radio from JioSaavn and plays local files." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the unsigned IPA, then sideload it with Sideloadly or AltStore using a free Apple ID and enable Developer Mode on iOS 16+. Free provisioning requires re-signing every 7 days. The iOS preview streams online music and radio from JioSaavn and plays local files."
+            }
           },
           {
             "@type": "Question",
             "name": "What features does Duskwave include?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Duskwave includes cinematic now-playing playback, library and playlists, live lyrics, Bluetooth and call-aware playback, Listen Together synchronized listening parties, and direct downloads from GitHub Releases." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Duskwave includes cinematic now-playing playback, library and playlists, live lyrics, Bluetooth and call-aware playback, Listen Together synchronized listening parties, and direct downloads from GitHub Releases."
+            }
           }
         ]
       }
     ]
   }
   </script>
-  <link rel="icon" href="Logo.webp" type="image/webp" />
-  <link rel="icon" href="Logo.png" type="image/png" />
-  <link rel="apple-touch-icon" href="Logo.webp" />
-  <link rel="manifest" href="site.webmanifest" />
-  <meta name="application-name" content="Duskwave" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13" />
-  <link rel="preload" as="image" href="promo/promo-1.webp" fetchpriority="high" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-      }
-    }
-  </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-984JQLV6VB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-984JQLV6VB');
-  </script>
 </head>
-<body class="no-js">
-  <a class="skip-link" href="#top">Skip to main content</a>
-  <!-- LOADER -->
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="noise" aria-hidden="true"></div>
+
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader-inner">
-      <div class="loader-mark">
-        <img src="Logo.webp" alt="" width="72" height="72" loading="eager" decoding="async" />
-        <div class="loader-ring"></div>
+      <div class="loader-signal">
+        <span></span><span></span><span></span><span></span><span></span>
       </div>
       <div class="loader-word">DUSKWAVE</div>
-      <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
-      <div class="loader-sub">TUNING THE SIGNAL</div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-meta"><span>92.6 FM</span><span id="loaderPct">00</span></div>
     </div>
   </div>
 
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
-  <canvas id="bg3d" class="bg3d" aria-hidden="true"></canvas>
-
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Duskwave home">
-      <img src="Logo.webp" alt="Duskwave logo" width="40" height="40" loading="eager" decoding="async" />
-      <span class="brand-name">DUSKWAVE</span>
+      <span class="brand-mark" aria-hidden="true">
+        <img class="brand-logo-img" src="Logo.webp" alt="" width="1024" height="1024" decoding="async" />
+      </span>
+      <span class="brand-wordmark">DUSK<span>WAVE</span></span>
     </a>
-    <div class="nav-center">
-      <span class="live-pill"><span class="live-dot"></span><span class="live-text">ON AIR</span><span class="live-freq">92.6 FM</span></span>
-    </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-      <span></span><span></span><span></span>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span>
     </button>
-    <nav class="nav-links" id="navMenu">
-      <a href="#programs">Duskwave features &amp; programs</a>
-      <a href="#charts">Dusk charts &amp; mood stations</a>
-      <a href="#schedule">Broadcast schedule</a>
-      <a href="#listen-together">Listen Together listening parties</a>
-      <a href="#faq">Duskwave FAQ &amp; install help</a>
-      <a class="nav-star" href="https://github.com/Dev9269/duskwave" target="_blank" rel="noopener noreferrer" aria-label="Star Duskwave on GitHub">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        <span>Star</span>
-      </a>
-      <a class="nav-dl" href="#download">
-        <span>Download Duskwave</span>
+    <nav class="nav-menu" id="navMenu" aria-label="Primary">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#programs">Features</a>
+      <a class="nav-link" href="#mood">Mood</a>
+      <a class="nav-link" href="#together">Listen Together</a>
+      <a class="nav-link" href="#download">Download</a>
+      <a class="nav-cta mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk">
+        <span>Get the app</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>
     </nav>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero section" id="hero">
-      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
-      <div class="hero-inner">
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-img" id="heroImg" src="assets/hero-keyart.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />
+        <div class="hero-scrim"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-orb hero-orb-a"></div>
+        <div class="hero-orb hero-orb-b"></div>
+      </div>
+
+      <div class="hero-inner container">
         <div class="hero-copy">
           <p class="eyebrow hero-anim">
             <span class="eyebrow-tag">DUSKWAVE RADIO</span>
             <span class="eyebrow-line"></span>
-            <span class="eyebrow-muted">ANDROID · iOS · WINDOWS · LINUX · macOS</span>
-            <a class="eyebrow-demo" href="https://github.com/Dev9269/duskwave/releases/download/v1.10.4/Duskwave-demo.mp4" target="_blank" rel="noopener noreferrer">
-              <span class="eyebrow-demo-dot" aria-hidden="true"></span>WATCH DEMO
-            </a>
+            <span class="eyebrow-freq">92.6 FM / AFTER DARK</span>
           </p>
+
           <h1 class="hero-title">
             <span class="sr-only">Duskwave: Free Cinematic Music Player — </span>
             <span class="line hero-anim"><span class="word-solid">FEEL</span></span>
             <span class="line hero-anim"><span class="word-stroke">EVERY</span></span>
             <span class="line hero-anim"><span class="word-gradient">NOTE<span class="dot">.</span></span></span>
           </h1>
-          <p class="hero-lead hero-anim">A cinematic music player for Android, iPhone, Windows, Linux, and macOS with a broadcast soul. Dark, loud, and built for after dark - where every track feels like a live transmission.</p>
+
+          <p class="hero-lead hero-anim">A cinematic music player for Android, iOS, Windows, Linux and macOS. Built by Dev9269 for the hours after dark.</p>
+
           <div class="hero-actions hero-anim">
             <a class="btn btn-primary mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-v1.10.4.apk">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2h14v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Download for Android</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2h14v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="btn-text"><span class="btn-kicker">AVAILABLE FOR</span><span class="btn-main">Android</span></span>
             </a>
-            <a class="btn btn-ghost mag" href="https://github.com/Dev9269/duskwave/releases/download/ios-latest/Duskwave-unsigned.ipa" title="Unsigned IPA — sideload with Sideloadly or AltStore">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.6" width="10" height="18.8" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 5.4h2.8M11 18.3h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              <span>Download for iPhone</span>
+            <a class="btn btn-ios mag" href="https://github.com/Dev9269/duskwave/releases/download/ios-latest/Duskwave-unsigned.ipa">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.05c-.02-2.27 1.85-3.36 1.93-3.41-1.05-1.54-2.69-1.75-3.27-1.77-1.39-.14-2.72.82-3.42.82-.71 0-1.8-.8-2.96-.78-1.52.02-2.93.89-3.72 2.25-1.59 2.75-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.85 2.29 1.14-.05 1.57-.74 2.95-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.22.87-1.27 1.23-2.5 1.25-2.56-.03-.01-2.4-.92-2.42-3.65Z"/><path d="M14.1 5.38c.63-.76 1.05-1.82.94-2.88-.91.04-2.01.6-2.66 1.36-.58.68-1.1 1.77-.96 2.81 1.01.08 2.05-.52 2.68-1.29Z"/></svg>
+              </span>
+              <span class="btn-text"><span class="btn-kicker">IOS PREVIEW</span><span class="btn-main">iPhone &amp; iPad</span></span>
             </a>
-            <a class="btn btn-ghost mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5 11 5.4v5.1H5V6.5Zm6-1.2 8-1.4v6.6h-8V5.3ZM5 12.5h6v5.1l-6-1.1v-4Zm6 0h8v6.6l-8-1.4v-5.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-              <span>Download for Windows</span>
-            </a>
-            <a class="btn btn-ghost mag" href="#download">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m7.2 9.4 2.6 2.4-2.6 2.4M12.2 14.6h4.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>macOS & Linux</span>
+            <a class="btn btn-ghost mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-windows-x64.exe">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3V5.5Zm8-1.1 10-1.4V11H11V4.4ZM3 12.5h7v7L3 18.5v-6Zm8 0h10v8.1l-10-1.4v-6.7Z"/></svg>
+              </span>
+              <span class="btn-text"><span class="btn-kicker">DOWNLOAD FOR</span><span class="btn-main">Windows</span></span>
             </a>
           </div>
-          <div class="hero-meta hero-anim">
-            <div class="meta-item"><span class="meta-k">Version</span><span class="meta-v">v1.10.4</span></div>
-            <div class="meta-item"><span class="meta-k">Platform</span><span class="meta-v">Android · iOS · Windows · Linux · macOS</span></div>
-            <div class="meta-item"><span class="meta-k">Access</span><span class="meta-v">Free download</span></div>
-          </div>        </div>
 
-        <div class="hero-panel hero-anim">
-          <div class="player">
-            <div class="player-top">
-              <div class="player-top-left">
-                <span class="live-pill small"><span class="live-dot"></span><span class="live-text">NOW PLAYING</span></span>
-              </div>
-              <div class="player-freq">
-                <span class="freq-num">92.6</span>
-                <span class="freq-unit">DUSK FM</span>
-              </div>
+          <div class="hero-meta hero-anim">
+            <span class="meta-pill"><span class="meta-dot"></span>v1.10.4</span>
+            <span class="meta-pill">GPL-3.0 Open Source</span>
+            <span class="meta-pill">No ads / no subscriptions</span>
+          </div>
+        </div>
+
+        <div class="hero-panel hero-anim" aria-label="Duskwave signal preview">
+          <div class="panel-top">
+            <span class="panel-live"><span class="live-dot"></span>ON AIR</span>
+            <span class="panel-freq">DUSKWAVE 92.6</span>
+          </div>
+          <div class="dial">
+            <div class="dial-ring dial-ring-outer"></div>
+            <div class="dial-ring dial-ring-inner"></div>
+            <div class="dial-sweep" id="dialSweep"></div>
+            <div class="dial-center">
+              <img src="Logo.webp" alt="Duskwave logo" width="1024" height="1024" decoding="async" />
             </div>
-            <div class="player-art">
-              <img src="promo/promo-1.webp" alt="Duskwave After Dark cinematic player artwork" width="1920" height="1080" class="player-art-img" id="playerArt" loading="eager" decoding="async" fetchpriority="high" />
-              <div class="player-art-overlay"></div>
-              <div class="player-art-grid" aria-hidden="true"></div>
-              <div class="player-badge">CINEMATIC MODE</div>
-              <div class="player-art-info">
-                <div class="player-track" id="playerTrack">AFTER DARK</div>
-                <div class="player-artist" id="playerArtist">Duskwave / Original Vibe</div>
-              </div>
+            <div class="dial-ticks" aria-hidden="true">
+              <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
             </div>
-            <div class="player-body">
-              <div class="eq" id="eq" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="progress-wrap">
-                <div class="progress-bar" id="progressBar">
-                  <div class="progress-fill" id="progressFill"><span class="progress-knob"></span></div>
-                </div>
-                <div class="progress-time"><span id="timeNow">1:24</span><span id="timeTotal">3:49</span></div>
-              </div>
-              <div class="player-controls">
-                <button class="pbtn" id="btnPrev" aria-label="Previous" type="button">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zm3.5 7 8.5 6V6z"/></svg>
-                </button>
-                <button class="pbtn pbtn-play" id="btnPlay" aria-label="Play demo" type="button">
-                  <svg class="icon-play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                  <svg class="icon-pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-                </button>
-                <button class="pbtn" id="btnNext" aria-label="Next" type="button">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM6 18l8.5-6L6 6z"/></svg>
-                </button>
-              </div>
-              <div class="player-note">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                <span>Interactive preview panel — download the app for the real experience.</span>
-              </div>
-            </div>
+          </div>
+          <div class="panel-readout">
+            <div><span class="readout-label">SIGNAL</span><span class="readout-value" id="signalValue">92.6</span></div>
+            <div><span class="readout-label">MODE</span><span class="readout-value">CINEMATIC</span></div>
+            <div><span class="readout-label">PLATFORM</span><span class="readout-value">ALL DEVICES</span></div>
+          </div>
+          <div class="signal-bars" aria-hidden="true" id="signalBars">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
       </div>
-      <a class="scroll-cue" href="#programs" aria-label="Scroll down">
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll down">
         <span class="scroll-cue-text">Scroll</span>
         <span class="scroll-cue-line"></span>
       </a>
     </section>
 
-    <!-- TICKER -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track" id="tickerTrack">
         <span>FEEL EVERY NOTE</span><span class="tick-sep">✦</span>
         <span>DUSKWAVE RADIO</span><span class="tick-sep">✦</span>
         <span>AFTER DARK</span><span class="tick-sep">✦</span>
-        <span>ANDROID · iOS · WINDOWS · LINUX · macOS</span><span class="tick-sep">✦</span>
+        <span>ANDROID · iOS · WINDOWS · LINUX · MACOS</span><span class="tick-sep">✦</span>
         <span>DOWNLOAD FREE</span><span class="tick-sep">✦</span>
-        <span>BUILT BY DEV9269</span><span class="tick-sep">✦</span>
         <span>FEEL EVERY NOTE</span><span class="tick-sep">✦</span>
         <span>DUSKWAVE RADIO</span><span class="tick-sep">✦</span>
         <span>AFTER DARK</span><span class="tick-sep">✦</span>
-        <span>ANDROID · iOS · WINDOWS · LINUX · macOS</span><span class="tick-sep">✦</span>
+        <span>ANDROID · iOS · WINDOWS · LINUX · MACOS</span><span class="tick-sep">✦</span>
         <span>DOWNLOAD FREE</span><span class="tick-sep">✦</span>
-        <span>BUILT BY DEV9269</span><span class="tick-sep">✦</span>
       </div>
     </div>
-    <!-- PROGRAMS / FEATURES -->
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="frame">
+            <div class="frame-top">
+              <span class="frame-tag">DUSKWAVE / SIGNAL</span>
+              <span class="frame-index">01</span>
+            </div>
+            <div class="frame-media">
+              <img src="assets/mood-library.webp" alt="Duskwave cinematic library interface mood artwork" width="1280" height="720" loading="lazy" decoding="async" />
+              <div class="frame-overlay"></div>
+              <div class="frame-badge">
+                <span class="frame-badge-big">92.6</span>
+                <span class="frame-badge-small">FM</span>
+              </div>
+            </div>
+            <div class="frame-caption">
+              <span>NOT JUST A PLAYER</span>
+              <span class="frame-caption-line"></span>
+              <span>A SIGNAL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow"><span class="eyebrow-tag">ABOUT THE STATION</span><span class="eyebrow-line"></span></p>
+          <h2 class="section-title reveal">MUSIC,<br><span class="accent">CINEMATIC.</span></h2>
+          <p class="lead reveal">Duskwave is a music player built to feel like a late-night station tuned just for you. It brings atmosphere, motion, and mood to every track you play.</p>
+          <p class="body-text reveal">Made for headphones, night drives, and the moments in between. A personal radio frequency where every song lands deeper.</p>
+          <div class="stats reveal">
+            <div class="stat"><span class="stat-num">5</span><span class="stat-label">Platforms</span></div>
+            <div class="stat"><span class="stat-num">0</span><span class="stat-label">Ads / clutter</span></div>
+            <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Late-night vibes</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section programs" id="programs">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow"><span class="eyebrow-tag">PROGRAM LINEUP</span><span class="eyebrow-line"></span></p>
+            <p class="eyebrow"><span class="eyebrow-tag">FEATURES</span><span class="eyebrow-line"></span></p>
             <h2 class="section-title reveal">WHAT'S<br><span class="accent">ON AIR.</span></h2>
           </div>
-          <p class="section-desc reveal">Real features, presented like a station lineup. Everything Duskwave brings to your Android.</p>
+          <p class="section-desc reveal">Everything tuned for the way music should feel - smooth, beautiful, and yours.</p>
         </div>
 
         <div class="program-grid">
           <article class="program-card reveal">
-            <div class="card-top">
-              <span class="card-num">01</span>
-              <span class="card-tag">PLAYER</span>
-            </div>
-            <div class="card-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7v10M8 4v16M12 7v10M16 4v16M20 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Cinematic Playback</h3>
-            <p>A now-playing experience built around mood, queue, and control — so the music stays front and center.</p>
+            <div class="program-top"><span class="program-num">01</span><span class="program-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></span></div>
+            <h3 class="program-title">Cinematic Playback</h3>
+            <p class="program-desc">A now-playing experience that looks as good as your music sounds - fluid, immersive, alive.</p>
+            <div class="program-bar"></div>
           </article>
-
           <article class="program-card reveal">
-            <div class="card-top">
-              <span class="card-num">02</span>
-              <span class="card-tag">LIBRARY</span>
-            </div>
-            <div class="card-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h9a2 2 0 0 1 2 2v12l-2.5-1.5L12 18l-2.5-1.5L7 18V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 7h1a2 2 0 0 1 2 2v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Library & Playlists</h3>
-            <p>Your music, playlists, and local tracks — organized in one clean, dark interface.</p>
+            <div class="program-top"><span class="program-num">02</span><span class="program-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h10M4 12h10M4 17h6M17 7v8m0 0 2-2m-2 2-2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+            <h3 class="program-title">Library &amp; Playlists</h3>
+            <p class="program-desc">Your collection, organized your way. Playlists that feel personal, not generic.</p>
+            <div class="program-bar"></div>
           </article>
-
           <article class="program-card reveal">
-            <div class="card-top">
-              <span class="card-num">03</span>
-              <span class="card-tag">LYRICS</span>
-            </div>
-            <div class="card-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8h8M8 12h6M7 4h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Live Lyrics</h3>
-            <p>Follow the words as the song moves. For the tracks you don't just hear — you feel.</p>
+            <div class="program-top"><span class="program-num">03</span><span class="program-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 8h10M7 12h6M7 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
+            <h3 class="program-title">Live Lyrics</h3>
+            <p class="program-desc">Follow every word as it plays. Sing along, feel closer, never miss a line.</p>
+            <div class="program-bar"></div>
           </article>
-
           <article class="program-card reveal">
-            <div class="card-top">
-              <span class="card-num">04</span>
-              <span class="card-tag">CONNECT</span>
-            </div>
-            <div class="card-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7.5A2.5 2.5 0 0 1 9.5 5h2A2.5 2.5 0 0 1 14 7.5v9A2.5 2.5 0 0 1 11.5 19h-2A2.5 2.5 0 0 1 7 16.5v-9Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 9h1.5A1.5 1.5 0 0 1 17 10.5v3A1.5 1.5 0 0 1 15.5 15H14M4 10v4M20 10v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Bluetooth Ready</h3>
-            <p>Connect your headphones or speaker and keep the vibe going wherever you are.</p>
+            <div class="program-top"><span class="program-num">04</span><span class="program-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 7h3v10H7V7Zm7 3h3v7h-3v-7Z" stroke="currentColor" stroke-width="1.5"/><path d="M5 17h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+            <h3 class="program-title">Bluetooth Ready</h3>
+            <p class="program-desc">Car, earbuds, speakers - it just connects. Your music follows you everywhere.</p>
+            <div class="program-bar"></div>
           </article>
-
           <article class="program-card reveal">
-            <div class="card-top">
-              <span class="card-num">05</span>
-              <span class="card-tag">SMART</span>
-            </div>
-            <div class="card-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.15 12.8 19.8 19.8 0 0 1 2.08 4.14 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.5"/></svg>
-            </div>
-            <h3>Call-Aware</h3>
-            <p>Music pauses for calls and steps back when it should — then lets you get back to it.</p>
+            <div class="program-top"><span class="program-num">05</span><span class="program-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 8v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+            <h3 class="program-title">Call-Aware</h3>
+            <p class="program-desc">Music pauses when life calls and picks up right where you left off. No missed beats.</p>
+            <div class="program-bar"></div>
           </article>
-
           <article class="program-card reveal">
-            <div class="card-top">
-              <span class="card-num">06</span>
-              <span class="card-tag">UPDATES</span>
-            </div>
-            <div class="card-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Built in the Open</h3>
-            <p>Source on GitHub, direct APK downloads, and new builds shipped through releases.</p>
+            <div class="program-top"><span class="program-num">06</span><span class="program-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 7l8 4 8-4-8-4ZM4 12l8 4 8-4M4 17l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3 class="program-title">Built in the Open</h3>
+            <p class="program-desc">Free and open source. No ads, no lock-in - just a music player made with love.</p>
+            <div class="program-bar"></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CHARTS / VIBE SECTIONS -->
-    <section class="section charts" id="charts">
-      <div class="container charts-layout">
-        <div class="charts-left">
-          <p class="eyebrow"><span class="eyebrow-tag">MUSIC CHARTS</span><span class="eyebrow-line"></span></p>
-          <h2 class="section-title reveal">THE<br><span class="accent">DUSK CHARTS.</span></h2>
-          <p class="section-desc reveal" style="justify-self:start;max-width:520px;margin-top:18px;">The moods that define Duskwave. Pick a vibe, press play in the app, and let the night take over.</p>
-
-          <div class="chart-list reveal">
-            <button class="chart-row active" data-track="0" type="button">
-              <span class="chart-rank">01</span>
-              <span class="chart-cover" style="background-image:url('promo/promo-1.webp')"></span>
-              <span class="chart-info"><span class="chart-name">After Dark</span><span class="chart-genre">Cinematic / Night</span></span>
-              <span class="chart-bar"><span style="width:92%"></span></span>
-              <span class="chart-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <button class="chart-row" data-track="1" type="button">
-              <span class="chart-rank">02</span>
-              <span class="chart-cover" style="background-image:url('promo/promo-2.webp')"></span>
-              <span class="chart-info"><span class="chart-name">Midnight Drive</span><span class="chart-genre">Synth / Cruise</span></span>
-              <span class="chart-bar"><span style="width:78%"></span></span>
-              <span class="chart-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <button class="chart-row" data-track="2" type="button">
-              <span class="chart-rank">03</span>
-              <span class="chart-cover" style="background-image:url('promo/promo-3.webp')"></span>
-              <span class="chart-info"><span class="chart-name">Neon Pulse</span><span class="chart-genre">Bass / Energy</span></span>
-              <span class="chart-bar"><span style="width:71%"></span></span>
-              <span class="chart-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <button class="chart-row" data-track="3" type="button">
-              <span class="chart-rank">04</span>
-              <span class="chart-cover" style="background-image:url('promo/promo-1.webp')"></span>
-              <span class="chart-info"><span class="chart-name">Slow Burn</span><span class="chart-genre">Lo-fi / Calm</span></span>
-              <span class="chart-bar"><span style="width:64%"></span></span>
-              <span class="chart-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-          </div>
-        </div>
-
-        <div class="charts-right reveal">
-          <div class="genre-panel">
-            <div class="genre-panel-head">
-              <span>GENRE STATIONS</span>
-              <span class="genre-live"><span class="live-dot"></span>LIVE VIBE</span>
-            </div>
-            <div class="genre-grid">
-              <div class="genre-card">
-                <div class="genre-icon">◎</div>
-                <div class="genre-name">After Dark</div>
-                <div class="genre-desc">Late night mood</div>
-              </div>
-              <div class="genre-card">
-                <div class="genre-icon">◈</div>
-                <div class="genre-name">Lo-Fi</div>
-                <div class="genre-desc">Slow & focus</div>
-              </div>
-              <div class="genre-card">
-                <div class="genre-icon">⬡</div>
-                <div class="genre-name">Bass</div>
-                <div class="genre-desc">Feel the drop</div>
-              </div>
-              <div class="genre-card">
-                <div class="genre-icon">◉</div>
-                <div class="genre-name">Indie</div>
-                <div class="genre-desc">Fresh finds</div>
-              </div>
-            </div>
-            <div class="dedication">
-              <div class="dedication-label">LISTENER DEDICATION</div>
-              <p class="dedication-text">"For the nights when the world gets quiet and the music gets loud." <span>— Duskwave</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- SCHEDULE / BROADCAST -->
-    <section class="section schedule" id="schedule">
+    <section class="section mood" id="mood">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow"><span class="eyebrow-tag">BROADCAST CALENDAR</span><span class="eyebrow-line"></span></p>
-            <h2 class="section-title reveal">THE<br><span class="accent">SCHEDULE.</span></h2>
+            <p class="eyebrow"><span class="eyebrow-tag">THE MOOD</span><span class="eyebrow-line"></span></p>
+            <h2 class="section-title reveal">TUNED FOR<br><span class="accent">AFTER DARK.</span></h2>
           </div>
-          <p class="section-desc reveal">A station-style look at how Duskwave fits your day — from morning focus to after-dark sessions.</p>
+          <p class="section-desc reveal">A cinematic atmosphere generated for Duskwave — every surface, glow, and signal built around the music.</p>
         </div>
-
-        <div class="schedule-grid reveal">
-          <div class="schedule-day active">
-            <div class="day-name">MON</div>
-            <div class="day-num">01</div>
-          </div>
-          <div class="schedule-day">
-            <div class="day-name">TUE</div>
-            <div class="day-num">02</div>
-          </div>
-          <div class="schedule-day">
-            <div class="day-name">WED</div>
-            <div class="day-num">03</div>
-          </div>
-          <div class="schedule-day">
-            <div class="day-name">THU</div>
-            <div class="day-num">04</div>
-          </div>
-          <div class="schedule-day">
-            <div class="day-name">FRI</div>
-            <div class="day-num">05</div>
-          </div>
-          <div class="schedule-day">
-            <div class="day-name">SAT</div>
-            <div class="day-num">06</div>
-          </div>
-          <div class="schedule-day">
-            <div class="day-name">SUN</div>
-            <div class="day-num">07</div>
-          </div>
-        </div>
-
-        <div class="show-list reveal">
-          <div class="show-row">
-            <div class="show-time">07:00 <span>AM</span></div>
-            <div class="show-line"><span class="show-dot"></span></div>
-            <div class="show-info">
-              <div class="show-name">Morning Signal</div>
-              <div class="show-desc">Fresh tracks and clean energy to start the day.</div>
-            </div>
-            <div class="show-tag">DAILY</div>
-          </div>
-          <div class="show-row">
-            <div class="show-time">02:00 <span>PM</span></div>
-            <div class="show-line"><span class="show-dot"></span></div>
-            <div class="show-info">
-              <div class="show-name">Midday Mix</div>
-              <div class="show-desc">Playlists, charts, and easy listening on the go.</div>
-            </div>
-            <div class="show-tag">MIX</div>
-          </div>
-          <div class="show-row">
-            <div class="show-time">08:00 <span>PM</span></div>
-            <div class="show-line"><span class="show-dot hot"></span></div>
-            <div class="show-info">
-              <div class="show-name">Prime Time Sessions</div>
-              <div class="show-desc">The main show. Cinematic sound, loud and clear.</div>
-            </div>
-            <div class="show-tag hot">LIVE</div>
-          </div>
-          <div class="show-row">
-            <div class="show-time">11:00 <span>PM</span></div>
-            <div class="show-line"><span class="show-dot"></span></div>
-            <div class="show-info">
-              <div class="show-name">After Dark</div>
-              <div class="show-desc">The Duskwave signature — slow, deep, and after dark.</div>
-            </div>
-            <div class="show-tag">DUSK</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ANNOUNCEMENTS / DEDICATIONS -->
-    <section class="section announce">
-      <div class="container announce-grid">
-        <div class="announce-card reveal">
-          <div class="announce-head">
-            <span class="announce-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <span class="announce-title">STATION ANNOUNCEMENTS</span>
-          </div>
-          <div class="announce-list">
-            <div class="announce-item">
-              <span class="announce-date">LATEST</span>
-              <p><strong>v1.10.4 is live.</strong> Windows gets a peak-limited volume boost for quiet laptops, and Listen Together invites now share a Duskwave link.</p>
-            </div>
-            <div class="announce-item">
-              <span class="announce-date">UPDATE</span>
-              <p><strong>New updates drop on GitHub Releases.</strong> Install the latest APK to stay on the newest version.</p>
-            </div>
-            <div class="announce-item">
-              <span class="announce-date">OPEN</span>
-              <p><strong>Built in the open.</strong> Source code and releases are available on GitHub.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="announce-card reveal">
-          <div class="announce-head">
-            <span class="announce-icon red">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.6a4.5 4.5 0 0 0-7.8-3L12 6.6l-1-1a4.5 4.5 0 0 0-7.8 3c0 1.4.6 2.7 1.6 3.6L12 19l7.2-6.8c1-.9 1.6-2.2 1.6-3.6Z" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="announce-title">DEDICATIONS</span>
-          </div>
-          <div class="dedication-cards">
-            <div class="dedication-card">
-              <p>"For the nights when you plug in headphones and disappear into the music."</p>
-              <span>— After Dark</span>
-            </div>
-            <div class="dedication-card">
-              <p>"For the drive home when one more song turns into ten."</p>
-              <span>— Night Drive</span>
-            </div>
-            <div class="dedication-card">
-              <p>"When the beat hits right, everything else goes quiet."</p>
-              <span>— Duskwave</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- PREVIEW GALLERY -->
-    <section class="section preview" id="preview">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-tag">VISUAL PREVIEW</span><span class="eyebrow-line"></span></p>
-            <h2 class="section-title reveal">SEE THE<br><span class="accent">SIGNAL.</span></h2>
-          </div>
-          <p class="section-desc reveal">Cinematic visuals, dark energy, and a vibe made for after dark.</p>
-        </div>
-
-        <div class="preview-grid">
-          <figure class="preview-card preview-main reveal">
-            <img src="promo/promo-1.webp" alt="Duskwave After Dark cinematic music player preview" width="1920" height="1080" loading="lazy" decoding="async" />
-            <div class="preview-overlay">
-              <span class="preview-pill"><span class="live-dot"></span>DUSKWAVE</span>
-              <span class="preview-caption">Feel every note</span>
-            </div>
+        <div class="mood-grid">
+          <figure class="mood-card mood-card-large reveal">
+            <img src="assets/hero-keyart.webp" alt="AI-generated cinematic Duskwave hero artwork with a glowing lime soundwave over a dark horizon" width="1920" height="1080" loading="lazy" decoding="async" />
+            <figcaption class="mood-cap"><span class="mood-cap-tag">SIGNAL / 01</span><span class="mood-cap-title">THE BROADCAST</span></figcaption>
           </figure>
-          <figure class="preview-card reveal">
-            <img src="promo/promo-2.webp" alt="Duskwave Midnight Drive dark-mode visual preview" width="1920" height="1080" loading="lazy" decoding="async" />
-            <div class="preview-overlay"><span class="preview-caption">After dark</span></div>
+          <figure class="mood-card reveal">
+            <img src="assets/mood-playback.webp" alt="AI-generated cinematic playback mood with a glowing lime waveform display in a dark room" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption class="mood-cap"><span class="mood-cap-tag">PLAYBACK / 02</span><span class="mood-cap-title">MIDNIGHT DRIVE</span></figcaption>
           </figure>
-          <figure class="preview-card reveal">
-            <img src="promo/promo-3.webp" alt="Duskwave Neon Pulse cinematic sound visual preview" width="1920" height="1080" loading="lazy" decoding="async" />
-            <div class="preview-overlay"><span class="preview-caption">Cinematic sound</span></div>
+          <figure class="mood-card reveal">
+            <img src="assets/mood-listen-together.webp" alt="AI-generated artwork of two listeners sharing a glowing soundwave on a night rooftop" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption class="mood-cap"><span class="mood-cap-tag">TOGETHER / 03</span><span class="mood-cap-title">SAME WAVELENGTH</span></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- DESKTOP APP SCREENSHOTS -->
-    <section class="section shots" id="screenshots">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-tag">REAL APP SCREENS</span><span class="eyebrow-line"></span></p>
-            <h2 class="section-title reveal">INSIDE THE<br><span class="accent">STATION.</span></h2>
-          </div>
-          <p class="section-desc reveal">A look at the Duskwave desktop home and player screens — dark, focused, and built for listening.</p>
-        </div>
-
-        <div class="shot-grid reveal">
-          <figure class="shot-card">
-            <img src="screens/desktop-home.webp" alt="Duskwave desktop app home screen showing the music library" width="1220" height="780" loading="lazy" decoding="async" />
-            <figcaption>Duskwave desktop — home</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <img src="screens/desktop-player.webp" alt="Duskwave desktop app now-playing player screen" width="1220" height="780" loading="lazy" decoding="async" />
-            <figcaption>Duskwave desktop — player</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- LISTEN TOGETHER -->
-    <section class="section together" id="listen-together">
+    <section class="section together" id="together">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow"><span class="eyebrow-tag">LISTEN TOGETHER</span><span class="eyebrow-line"></span></p>
             <h2 class="section-title reveal">SAME SONG.<br><span class="accent">SAME MOMENT.</span></h2>
           </div>
-          <p class="section-desc reveal">Start a room on Android or Windows, share one code, and everyone hears the same track at the same second.</p>
+          <p class="section-desc reveal">Start a listening party, share a code, and let everyone hear the same beat at the same time - wherever they are.</p>
         </div>
 
-        <div class="together-grid">
-          <div class="together-card reveal">
-            <div class="together-card-top">
-              <span class="live-pill small"><span class="live-dot"></span><span class="live-text">PARTY LIVE</span></span>
-              <span class="together-slots">UP TO 10 FRIENDS</span>
+        <div class="together-layout">
+          <div class="together-console reveal">
+            <div class="console-top">
+              <span class="console-title">DUSKWAVE / LISTEN TOGETHER</span>
+              <span class="console-live"><span class="live-dot"></span>SYNCED</span>
             </div>
-            <h3 class="together-title">JOIN A PARTY</h3>
-            <p class="together-copy">Got a six-character code or an invite link? Drop it here and we'll pass it straight to Duskwave.</p>
-            <form class="party-form" id="partyForm" novalidate>
-              <label class="sr-only" for="partyCode">Party code or invite link</label>
-              <input id="partyCode" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="240" placeholder="ABC123 or paste invite link" aria-describedby="partyHint" />
-              <button class="btn btn-primary" type="submit">Join party</button>
-            </form>
-            <p class="party-hint" id="partyHint">You'll land on the invite page with the code ready to open.</p>
-            <p class="party-error" id="partyError" role="alert" hidden>That doesn't look like a party code. Use the six characters from your host.</p>
+            <div class="together-console-body">
+              <div class="together-visual">
+                <img src="assets/mood-listen-together.webp" alt="Two listeners sharing music together under a glowing soundwave" width="1280" height="720" loading="lazy" decoding="async" />
+                <div class="together-visual-overlay"></div>
+              </div>
+              <div class="together-join">
+                <p class="together-kicker">HAVE AN INVITE?</p>
+                <h3 class="together-title">JOIN A PARTY</h3>
+                <p class="together-copy">Got a six-character code or an invite link? Drop it here and we'll pass it straight to Duskwave.</p>
+                <form class="party-form" id="partyForm" novalidate>
+                  <label class="sr-only" for="partyCode">Party code or invite link</label>
+                  <input id="partyCode" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="240" placeholder="ABC123 or paste invite link" aria-describedby="partyHint" />
+                  <button class="btn btn-primary" type="submit">Join party</button>
+                </form>
+                <p class="party-hint" id="partyHint">You'll land on the invite page with the code ready to open.</p>
+                <p class="party-error" id="partyError" role="alert" hidden>That doesn't look like a party code. Use the six characters from your host.</p>
+              </div>
+            </div>
           </div>
 
           <div class="together-steps reveal">
@@ -690,7 +431,89 @@
       </div>
     </section>
 
-    <!-- HOST / CREATOR -->
+    <section class="section charts" id="charts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-tag">PREVIEW</span><span class="eyebrow-line"></span></p>
+            <h2 class="section-title reveal">SEE IT<br><span class="accent">IN ACTION.</span></h2>
+          </div>
+          <p class="section-desc reveal">A real look at Duskwave on desktop. The Android experience brings the same vibe to your phone.</p>
+        </div>
+
+        <div class="charts-layout">
+          <div class="chart-feature reveal">
+            <div class="chart-feature-frame">
+              <div class="frame-top">
+                <span class="frame-tag">DUSKWAVE / DESKTOP PREVIEW</span>
+                <span class="frame-index" id="previewLabel">HOME SCREEN</span>
+              </div>
+              <div class="chart-feature-media">
+                <img src="screens/desktop-home.webp" data-screen="desktop-home" alt="Duskwave desktop home screen showing playlists and listening stats" class="preview-slide is-active" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="screens/desktop-player.webp" data-screen="desktop-player" alt="Duskwave desktop now playing screen with lyrics and queue" class="preview-slide" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="promo/promo-3.webp" data-screen="android-player" alt="Duskwave cinematic mobile mood artwork" class="preview-slide preview-slide-mobile" width="1080" height="1920" loading="lazy" decoding="async" />
+                <div class="chart-feature-scan"></div>
+              </div>
+              <div class="chart-feature-bottom">
+                <div>
+                  <p class="chart-feature-name" id="previewTitle">The home screen</p>
+                  <p class="chart-feature-artist" id="previewDesc">Your playlists, trending picks, and listening stats - right where you land.</p>
+                </div>
+                <div class="chart-feature-playing">
+                  <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                  <span id="previewTag">DESKTOP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-list reveal" id="previewList">
+            <button class="chart-row is-active" type="button" data-screen="desktop-home" data-tag="DESKTOP" data-label="HOME SCREEN" data-title="The home screen" data-desc="Your playlists, trending picks, and listening stats - right where you land.">
+              <span class="chart-rank">01</span>
+              <span class="chart-cover"><img src="screens/desktop-home.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></span>
+              <span class="chart-meta"><span class="chart-title">Home screen</span><span class="chart-artist">Playlists, stats, quick picks</span></span>
+              <span class="chart-dur">DESK</span>
+            </button>
+            <button class="chart-row" type="button" data-screen="desktop-player" data-tag="DESKTOP" data-label="NOW PLAYING" data-title="The player" data-desc="Full-screen now playing with synced lyrics and your queue close by.">
+              <span class="chart-rank">02</span>
+              <span class="chart-cover"><img src="screens/desktop-player.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></span>
+              <span class="chart-meta"><span class="chart-title">Now playing</span><span class="chart-artist">Lyrics, queue, full control</span></span>
+              <span class="chart-dur">DESK</span>
+            </button>
+            <button class="chart-row" type="button" data-screen="android-player" data-tag="MOBILE" data-label="ON MOBILE" data-title="On your phone" data-desc="The same cinematic feel, built for Android with a player that moves with the music.">
+              <span class="chart-rank">03</span>
+              <span class="chart-cover"><img src="promo/promo-3.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" /></span>
+              <span class="chart-meta"><span class="chart-title">Mobile mood</span><span class="chart-artist">Cinematic, mobile, yours</span></span>
+              <span class="chart-dur">PHONE</span>
+            </button>
+            <p class="chart-note">Real app screens. More coming as Duskwave grows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section screenshots" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-tag">GALLERY</span><span class="eyebrow-line"></span></p>
+            <h2 class="section-title reveal">DESKTOP,<br><span class="accent">UP CLOSE.</span></h2>
+          </div>
+          <p class="section-desc reveal">Sharp desktop views of the Duskwave interface — built for focused listening on a big screen.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot-card reveal">
+            <img src="screens/desktop-home.webp" alt="Duskwave desktop home screen showing playlists, recommendations and listening stats" width="1600" height="1000" loading="lazy" decoding="async" />
+            <figcaption>Home screen on desktop</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <img src="screens/desktop-player.webp" alt="Duskwave desktop player screen showing lyrics, queue and cinematic album art" width="1600" height="1000" loading="lazy" decoding="async" />
+            <figcaption>Now playing on desktop</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="section host" id="host">
       <div class="container host-grid">
         <div class="host-visual reveal">
@@ -707,7 +530,7 @@
         <div class="host-copy">
           <p class="eyebrow"><span class="eyebrow-tag">BEHIND THE STATION</span><span class="eyebrow-line"></span></p>
           <h2 class="section-title reveal">BUILT BY<br><span class="accent">DEV9269.</span></h2>
-          <p class="lead reveal">Duskwave is an independent music app for Android and Windows created by <strong>Jainam H Maru</strong> (Dev9269) — designed with obsession for sound, style, and late-night vibes.</p>
+          <p class="lead reveal">Duskwave is an independent music app for Android and Windows created by <strong>Jainam H Maru</strong> (Dev9269) - designed with obsession for sound, style, and late-night vibes.</p>
           <p class="host-body reveal">The goal is simple: make music feel cinematic. From the player to the visuals, Duskwave is built to be the app you open when the lights go low.</p>
           <div class="host-links reveal">
             <a class="host-link mag" href="https://github.com/Dev9269" target="_blank" rel="noopener noreferrer">
@@ -727,7 +550,6 @@
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="section faq" id="faq">
       <div class="container">
         <div class="section-head">
@@ -759,7 +581,6 @@
       </div>
     </section>
 
-    <!-- DOWNLOAD -->
     <section class="section download" id="download">
       <div class="container">
         <div class="download-box reveal">
@@ -778,135 +599,128 @@
                   <span class="download-option-title">Duskwave APK</span>
                   <span class="download-option-meta">v1.10.4 · Android 8.0+</span>
                 </span>
-                <span class="download-option-arrow" aria-hidden="true">↓</span>
               </a>
-              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/download/ios-latest/Duskwave-unsigned.ipa" title="Unsigned IPA — sideload with Sideloadly or AltStore">
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/download/ios-latest/Duskwave-unsigned.ipa">
                 <span class="download-option-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.8" y="2.4" width="10.4" height="19.2" rx="2.4" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.1h3M10.9 18.6h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.05c-.02-2.27 1.85-3.36 1.93-3.41-1.05-1.54-2.69-1.75-3.27-1.77-1.39-.14-2.72.82-3.42.82-.71 0-1.8-.8-2.96-.78-1.52.02-2.93.89-3.72 2.25-1.59 2.75-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.85 2.29 1.14-.05 1.57-.74 2.95-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.22.87-1.27 1.23-2.5 1.25-2.56-.03-.01-2.4-.92-2.42-3.65Z"/><path d="M14.1 5.38c.63-.76 1.05-1.82.94-2.88-.91.04-2.01.6-2.66 1.36-.58.68-1.1 1.77-.96 2.81 1.01.08 2.05-.52 2.68-1.29Z"/></svg>
                 </span>
                 <span class="download-option-copy">
-                  <span class="download-option-kind">iOS</span>
-                  <span class="download-option-title">Duskwave for iPhone</span>
-                  <span class="download-option-meta">Unsigned IPA · iOS 16+ · sideload required</span>
+                  <span class="download-option-kind">IOS / IPADOS PREVIEW</span>
+                  <span class="download-option-title">Duskwave IPA (unsigned)</span>
+                  <span class="download-option-meta">v0.1.0 · iOS 16+ · sideload with Sideloadly / AltStore (7-day re-sign)</span>
                 </span>
-                <span class="download-option-arrow" aria-hidden="true">↓</span>
               </a>
-              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-windows-x64-setup.exe">
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-windows-x64.exe">
                 <span class="download-option-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5 11 5.4v5.1H5V6.5Zm6-1.2 8-1.4v6.6h-8V5.3ZM5 12.5h6v5.1l-6-1.1v-4Zm6 0h8v6.6l-8-1.4v-5.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3V5.5Zm8-1.1 10-1.4V11H11V4.4ZM3 12.5h7v7L3 18.5v-6Zm8 0h10v8.1l-10-1.4v-6.7Z"/></svg>
                 </span>
                 <span class="download-option-copy">
                   <span class="download-option-kind">WINDOWS</span>
-                  <span class="download-option-title">Duskwave installer</span>
+                  <span class="download-option-title">Duskwave for PC</span>
                   <span class="download-option-meta">v1.10.4 · Windows 10/11 x64</span>
                 </span>
-                <span class="download-option-arrow" aria-hidden="true">↓</span>
               </a>
-              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-linux-amd64.deb">
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-macos-arm64.dmg">
                 <span class="download-option-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m7.2 9.4 2.6 2.4-2.6 2.4M12.2 14.6h4.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <span class="download-option-copy">
-                  <span class="download-option-kind">LINUX</span>
-                  <span class="download-option-title">Debian / Ubuntu / Kali</span>
-                  <span class="download-option-meta">v1.10.4 · .deb · x64</span>
-                </span>
-                <span class="download-option-arrow" aria-hidden="true">↓</span>
-              </a>
-              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-linux-x86_64.rpm">
-                <span class="download-option-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m7.2 9.4 2.6 2.4-2.6 2.4M12.2 14.6h4.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <span class="download-option-copy">
-                  <span class="download-option-kind">LINUX</span>
-                  <span class="download-option-title">Fedora / RHEL</span>
-                  <span class="download-option-meta">v1.10.4 · .rpm · x64</span>
-                </span>
-                <span class="download-option-arrow" aria-hidden="true">↓</span>
-              </a>
-              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-macos-arm64.dmg">
-                <span class="download-option-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.2c0-2 1.7-3 1.8-3.1-1-.1-2 .6-2.5.6-.5 0-1.3-.6-2.2-.6-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.1.9 6.8.6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.2-.6s1.3.6 2.2.6c1 0 1.6-.8 2.1-1.7.7-1 .9-2 .9-2-.1 0-1.8-.7-1.8-2.7Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M14.8 7.6c.5-.6.8-1.4.7-2.2-.7 0-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.6-.4 2.2-1.1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.05c-.02-2.27 1.85-3.36 1.93-3.41-1.05-1.54-2.69-1.75-3.27-1.77-1.39-.14-2.72.82-3.42.82-.71 0-1.8-.8-2.96-.78-1.52.02-2.93.89-3.72 2.25-1.59 2.75-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.85 2.29 1.14-.05 1.57-.74 2.95-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.22.87-1.27 1.23-2.5 1.25-2.56-.03-.01-2.4-.92-2.42-3.65Z"/><path d="M14.1 5.38c.63-.76 1.05-1.82.94-2.88-.91.04-2.01.6-2.66 1.36-.58.68-1.1 1.77-.96 2.81 1.01.08 2.05-.52 2.68-1.29Z"/></svg>
                 </span>
                 <span class="download-option-copy">
                   <span class="download-option-kind">macOS</span>
-                  <span class="download-option-title">Apple Silicon</span>
-                  <span class="download-option-meta">v1.10.4 · M1 / M2 / M3 / M4</span>
+                  <span class="download-option-title">Duskwave for Mac (Apple Silicon)</span>
+                  <span class="download-option-meta">v1.10.4 · M1/M2/M3/M4</span>
                 </span>
-                <span class="download-option-arrow" aria-hidden="true">↓</span>
               </a>
-              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-macos-x64.dmg">
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-macos-x64.dmg">
                 <span class="download-option-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.2c0-2 1.7-3 1.8-3.1-1-.1-2 .6-2.5.6-.5 0-1.3-.6-2.2-.6-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.1.9 6.8.6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.2-.6s1.3.6 2.2.6c1 0 1.6-.8 2.1-1.7.7-1 .9-2 .9-2-.1 0-1.8-.7-1.8-2.7Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M14.8 7.6c.5-.6.8-1.4.7-2.2-.7 0-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.6-.4 2.2-1.1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.05c-.02-2.27 1.85-3.36 1.93-3.41-1.05-1.54-2.69-1.75-3.27-1.77-1.39-.14-2.72.82-3.42.82-.71 0-1.8-.8-2.96-.78-1.52.02-2.93.89-3.72 2.25-1.59 2.75-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.85 2.29 1.14-.05 1.57-.74 2.95-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.22.87-1.27 1.23-2.5 1.25-2.56-.03-.01-2.4-.92-2.42-3.65Z"/><path d="M14.1 5.38c.63-.76 1.05-1.82.94-2.88-.91.04-2.01.6-2.66 1.36-.58.68-1.1 1.77-.96 2.81 1.01.08 2.05-.52 2.68-1.29Z"/></svg>
                 </span>
                 <span class="download-option-copy">
                   <span class="download-option-kind">macOS</span>
-                  <span class="download-option-title">Intel Mac</span>
+                  <span class="download-option-title">Duskwave for Mac (Intel)</span>
                   <span class="download-option-meta">v1.10.4 · Intel x64</span>
                 </span>
-                <span class="download-option-arrow" aria-hidden="true">↓</span>
+              </a>
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-linux-x64.deb">
+                <span class="download-option-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 2.2 4.5 5.1 4.5 8.5 0 1.7-.4 3.2-1.2 4.5l2.2 2.5H6.5L8.7 16c-.8-1.3-1.2-2.8-1.2-4.5C7.5 8.1 9 5.2 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 18.5 8 21M14.5 18.5 16 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <span class="download-option-copy">
+                  <span class="download-option-kind">LINUX</span>
+                  <span class="download-option-title">Duskwave .deb</span>
+                  <span class="download-option-meta">v1.10.4 · Ubuntu / Debian x64</span>
+                </span>
+              </a>
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-linux-x64.rpm">
+                <span class="download-option-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 2.2 4.5 5.1 4.5 8.5 0 1.7-.4 3.2-1.2 4.5l2.2 2.5H6.5L8.7 16c-.8-1.3-1.2-2.8-1.2-4.5C7.5 8.1 9 5.2 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 18.5 8 21M14.5 18.5 16 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <span class="download-option-copy">
+                  <span class="download-option-kind">LINUX</span>
+                  <span class="download-option-title">Duskwave .rpm</span>
+                  <span class="download-option-meta">v1.10.4 · Fedora / RPM x64</span>
+                </span>
+              </a>
+              <a class="download-option mag" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-linux-x64.tar.gz">
+                <span class="download-option-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 2.2 4.5 5.1 4.5 8.5 0 1.7-.4 3.2-1.2 4.5l2.2 2.5H6.5L8.7 16c-.8-1.3-1.2-2.8-1.2-4.5C7.5 8.1 9 5.2 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 18.5 8 21M14.5 18.5 16 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <span class="download-option-copy">
+                  <span class="download-option-kind">LINUX</span>
+                  <span class="download-option-title">Duskwave .tar.gz</span>
+                  <span class="download-option-meta">v1.10.4 · Portable x64</span>
+                </span>
               </a>
             </div>
-            <p class="install-note">
-              Any x64 Linux: <a class="inline-link" href="https://github.com/Dev9269/duskwave/releases/latest/download/Duskwave-1.10.4-linux-x86_64.tar.gz">portable .tar.gz</a> (extract and run <code>bin/Duskwave</code>).
-            </p>
-            <p class="install-note">Android: allow browser installs. Windows: confirm SmartScreen if asked. Linux: install with apt or dnf. macOS: right-click the app and choose Open (unsigned build).</p>
-            <p class="install-note"><strong>iPhone / iPad:</strong> the IPA is unsigned — sideload it with <a class="inline-link" href="https://sideloadly.io/" target="_blank" rel="noopener noreferrer">Sideloadly</a> or AltStore using a free Apple ID (re-sign every 7 days; enable Developer Mode on iOS 16+). This iOS preview streams online music and radio from JioSaavn.</p>
-            <div class="install-steps">
-              <div class="step"><span class="step-n">01</span><span>Pick your platform</span></div>
-              <div class="step"><span class="step-n">02</span><span>Allow the install</span></div>
-              <div class="step"><span class="step-n">03</span><span>Sign in and play</span></div>
-            </div>
-            <div class="star-cta">
-              <div>
-                <strong>Open source. No ads. No subscriptions.</strong>
-                <span>If Duskwave earns a place in your playlist, star it on GitHub.</span>
-              </div>
-              <a class="btn btn-ghost mag" href="https://github.com/Dev9269/duskwave" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                <span>Star on GitHub</span>
-              </a>
-            </div>
+            <p class="download-note">iOS/iPadOS preview: streams music &amp; radio from JioSaavn and plays your local files. Not in the App Store yet - sideload the unsigned IPA (free Apple ID, 7-day re-sign). <a class="download-note-link" href="https://github.com/Dev9269/duskwave/blob/feat/ios/docs/ios/SIDELOAD.md" target="_blank" rel="noopener noreferrer">Sideload guide ↗</a>. Windows 10/11 x64 · macOS Apple Silicon &amp; Intel · Linux .deb / .rpm / .tar.gz · Direct from GitHub Releases.</p>
           </div>
-          <div class="download-right">
-            <div class="download-card">
-              <img src="Logo.webp" alt="Duskwave app icon" width="1024" height="1024" loading="lazy" decoding="async" class="download-logo" />
-              <div class="dl-row"><span>App</span><strong>Duskwave</strong></div>
-              <div class="dl-row"><span>Version</span><strong>v1.10.4</strong></div>
-              <div class="dl-row"><span>Platform</span><strong>Android · iOS · Windows · Linux · macOS</strong></div>
-              <div class="dl-row"><span>Creator</span><strong>Dev9269</strong></div>
-              <div class="dl-row"><span>Price</span><strong>Free</strong></div>
+          <div class="download-right" aria-hidden="true">
+            <div class="download-disc">
+              <div class="disc-ring disc-ring-1"></div>
+              <div class="disc-ring disc-ring-2"></div>
+              <div class="disc-ring disc-ring-3"></div>
+              <div class="disc-center">
+                <img class="disc-logo-img" src="Logo.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
         </div>
-        <p class="credit-line">
-          Developed &amp; created by <a href="https://dev9269.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Jainam H Maru (Dev9269)</a>.
-        </p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-left">
-        <div class="brand"><img src="Logo.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span class="brand-name">DUSKWAVE</span></div>
-        <p class="footer-tag">Feel every note.</p>
+      <div class="footer-brand">
+        <div class="footer-wordmark">DUSK<span>WAVE</span></div>
+        <p class="footer-tag">Feel Every Note.</p>
+        <p class="footer-sub">A cinematic music player by <a href="https://github.com/Dev9269" target="_blank" rel="noopener noreferrer">Dev9269</a></p>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/Dev9269/duskwave" target="_blank" rel="noopener noreferrer">Duskwave source code on GitHub</a>
-        <a href="https://dev9269.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Jainam H Maru portfolio</a>
-        <a href="https://x.com/Dev9269Git" target="_blank" rel="noopener noreferrer">Dev9269 on X</a>
-        <a href="https://github.com/Dev9269/duskwave/releases/latest" target="_blank" rel="noopener noreferrer">Duskwave latest releases</a>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-head">On Air</p>
+          <a href="#about">About</a>
+          <a href="#programs">Features</a>
+          <a href="#mood">Mood</a>
+          <a href="#together">Listen Together</a>
+          <a href="#download">Download</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Elsewhere</p>
+          <a href="https://github.com/Dev9269/duskwave" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Dev9269/duskwave/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://dev9269.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+          <a href="https://x.com/Dev9269Git" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        </div>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 Jainam H Maru (Dev9269)</span>
-      <span>Duskwave</span>
+      <span>&copy; 2026 Duskwave / Jainam H Maru</span>
+      <span class="footer-signal" aria-hidden="true"><span class="live-dot"></span>92.6 FM</span>
     </div>
   </footer>
 
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script type="module" src="main.js?v=10"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
 </html>
