@@ -45,12 +45,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
   <style>
     .policy-top{padding:18px 0;border-bottom:1px solid var(--line);background:rgba(7,8,12,.86)}
     .policy-top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
     .policy-nav-links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-    .policy-nav-links a{transition:color .2s ease}
+    .policy-nav-links a{padding:10px 0;transition:color .2s ease}
     .policy-nav-links a:hover,.policy-nav-links a:focus-visible{color:var(--paper)}
     .policy-hero{position:relative;padding:64px 0 40px;border-bottom:1px solid var(--line);background:
       radial-gradient(ellipse 60% 80% at 85% 10%,rgba(200,255,90,.10),transparent 62%),
@@ -94,7 +94,7 @@
     .policy-footer{padding:34px 0 30px;background:#050608;border-top:1px solid var(--line)}
     .policy-footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted2);font-size:13px}
     .policy-footer-links{display:flex;gap:20px;flex-wrap:wrap}
-    .policy-footer-links a{color:var(--muted);transition:color .2s ease}
+    .policy-footer-links a{color:var(--muted);padding:8px 0;transition:color .2s ease}
     .policy-footer-links a:hover{color:var(--paper)}
     .skip-link:focus{outline:2px solid #0a0b0e;outline-offset:2px}
     @media (max-width:960px){
@@ -133,10 +133,10 @@
     </div>
   </header>
 
-  <section class="policy-hero">
+  <section class="policy-hero" aria-labelledby="policy-title">
     <div class="container">
       <p class="eyebrow">Legal &middot; Effective December 27, 2026</p>
-      <h1>Privacy Policy</h1>
+      <h1 id="policy-title">Privacy Policy</h1>
       <p class="policy-lede">
         Duskwave is a free, open-source music player built by Jainam H Maru (&ldquo;Dev9269&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). This policy explains, in plain language, what the Duskwave apps, website and Listen Together server do with your information &mdash; and what they deliberately do not.
       </p>
