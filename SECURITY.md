@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Duskwave ships often, so only the latest release gets security fixes. If you're on an older build, update from the [Releases](https://github.com/kushagrasinghx/Duskwave/releases) page before reporting.
+Duskwave ships often, so only the latest release gets security fixes. If you're on an older build, update from the [Releases](https://github.com/Dev9269/duskwave/releases) page before reporting.
 
 | Version | Supported |
 |---|---|

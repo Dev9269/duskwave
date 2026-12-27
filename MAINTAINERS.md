@@ -4,8 +4,7 @@ This document lists the maintainers responsible for Duskwave.
 
 | Maintainer | GitHub | Responsibilities |
 |---|---|---|
-| Kushagra Singh | [@kushagrasinghx](https://github.com/kushagrasinghx) | Original BitChord author, core architecture |
-| Jainam H Maru | [@Dev9269](https://github.com/Dev9269) | Duskwave rebrand, desktop packaging, releases |
+| Jainam H Maru | [@Dev9269](https://github.com/Dev9269) | Creator, developer, and maintainer |
 
 ## Responsibilities
 

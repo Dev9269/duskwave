@@ -242,7 +242,7 @@ No. It is an independent project. You are responsible for complying with the ter
 **Jainam H Maru (Dev9269)** - developer and creator
 [Portfolio](https://dev9269.github.io/portfolio/) &middot; [GitHub](https://github.com/Dev9269) &middot; [X](https://x.com/Dev9269Git)
 
-Duskwave is a rebranded fork of [BitChord](https://github.com/kushagrasinghx/BitChord), originally created by **Kushagra Singh**, used and extended under GPL-3.0. Built with Kotlin, Compose Multiplatform, Media3, Ktor, ONNX Runtime, InnerTubeX, and NewPipeExtractor.
+Built with Kotlin, Compose Multiplatform, Media3, Ktor, ONNX Runtime, InnerTubeX, and NewPipeExtractor.
 
 ## License
 
