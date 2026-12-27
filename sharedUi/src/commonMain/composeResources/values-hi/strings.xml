@@ -195,6 +195,10 @@
     <string name="member_since">सदस्य बने</string>
     <string name="import_spotify">Spotify से आयात करें</string>
     <string name="import_spotify_subtitle">प्लेलिस्ट लिंक से</string>
+    <string name="spotify_connect_title">Spotify कनेक्ट करें</string>
+    <string name="spotify_connect_subtitle">अपनी प्लेलिस्ट लोड करने के लिए साइन इन करें</string>
+    <string name="spotify_playlists">Spotify प्लेलिस्ट</string>
+    <string name="spotify_playlists_subtitle">Spotify प्लेलिस्ट पर जाएँ</string>
     <string name="search_library_empty">आपके लोकल म्यूज़िक फ़ोल्डर के गाने खोजें.</string>
     <string name="search_library_hint">गाने, कलाकार और एल्बम</string>
     <string name="search_library_no_results">लोकल म्यूज़िक में “%1$s” से मेल खाता कुछ नहीं.</string>

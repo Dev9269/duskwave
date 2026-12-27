@@ -195,6 +195,10 @@
     <string name="member_since">חבר מאז</string>
     <string name="import_spotify">ייבוא מ-Spotify</string>
     <string name="import_spotify_subtitle">מקישור לפלייליסט</string>
+    <string name="spotify_connect_title">התחברות ל-Spotify</string>
+    <string name="spotify_connect_subtitle">התחברו כדי לטעון את הפלייליסטים שלכם</string>
+    <string name="spotify_playlists">פלייליסטים ב-Spotify</string>
+    <string name="spotify_playlists_subtitle">מעבר לפלייליסט ב-Spotify</string>
     <string name="search_library_empty">מחפש את השירים בתיקיית המוזיקה המקומית שלכם.</string>
     <string name="search_library_hint">שירים, אמנים ואלבומים</string>
     <string name="search_library_no_results">אין דבר במוזיקה המקומית שתואם ל-„%1$s”.</string>

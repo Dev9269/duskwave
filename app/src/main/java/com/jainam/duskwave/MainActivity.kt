@@ -726,6 +726,7 @@ private fun DuskwaveApp(
     // after it.
     var showDiscordLogin by remember { mutableStateOf(false) }
     var showSpotifyLogin by remember { mutableStateOf(false) }
+    var dismissSpotifyHomeCta by rememberSaveable { mutableStateOf(false) }
     var discordDialog by remember { mutableStateOf<DiscordDialog?>(null) }
     var songActions by remember { mutableStateOf<Song?>(null) }
     var showLyricsOffset by remember { mutableStateOf(false) }
@@ -894,6 +895,7 @@ private fun DuskwaveApp(
     val hideHomeVideos by AppSettings.hideHomeVideos.collectAsStateWithLifecycle()
     val hideTopPicks by AppSettings.hideTopPicks.collectAsStateWithLifecycle()
     val hideHomeMoods by AppSettings.hideHomeMoods.collectAsStateWithLifecycle()
+    val spotifyToken by AppSettings.spotifySpdcToken.collectAsStateWithLifecycle()
     // Only what Home draws: Top Picks reads the unfiltered feed from the view model.
     val visibleHomeState = remember(homeState, hideHomeVideos, hideRecents) {
         val loaded = homeState as? UiState.Success
@@ -3627,6 +3629,10 @@ private fun DuskwaveApp(
                                         )
                                     }
                                 },
+                                showSpotifyShortcut = spotifyToken.isNotBlank() || !dismissSpotifyHomeCta,
+                                spotifyConnected = spotifyToken.isNotBlank(),
+                                onSpotifyClick = { navigator.push(AppRoute.Spotify) },
+                                onDismissSpotifyImport = { dismissSpotifyHomeCta = true },
                             )
                             TAB_EXPLORE -> selectedMoodGenre?.let { category ->
                                 MoodGenrePlaylistsScreen(

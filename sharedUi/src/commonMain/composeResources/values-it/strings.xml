@@ -195,6 +195,10 @@
     <string name="member_since">Membro da</string>
     <string name="import_spotify">Importa da Spotify</string>
     <string name="import_spotify_subtitle">Da un collegamento playlist</string>
+    <string name="spotify_connect_title">Connetti Spotify</string>
+    <string name="spotify_connect_subtitle">Accedi per caricare le tue playlist</string>
+    <string name="spotify_playlists">Playlist Spotify</string>
+    <string name="spotify_playlists_subtitle">Passa a una playlist Spotify</string>
     <string name="search_library_empty">Cerca i brani nella cartella Musica locale.</string>
     <string name="search_library_hint">Brani, artisti e album</string>
     <string name="search_library_no_results">Nulla in Musica locale corrisponde a «%1$s».</string>

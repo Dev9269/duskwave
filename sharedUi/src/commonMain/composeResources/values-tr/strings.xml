@@ -195,6 +195,10 @@
     <string name="member_since">Üyelik başlangıcı</string>
     <string name="import_spotify">Spotify’den içe aktar</string>
     <string name="import_spotify_subtitle">Bir çalma listesi bağlantısından</string>
+    <string name="spotify_connect_title">Spotify&#39;ı bağla</string>
+    <string name="spotify_connect_subtitle">Çalma listelerinizi yüklemek için giriş yapın</string>
+    <string name="spotify_playlists">Spotify çalma listeleri</string>
+    <string name="spotify_playlists_subtitle">Bir Spotify çalma listesine geç</string>
     <string name="search_library_empty">Yerel Müzik klasörünüzdeki şarkıları arar.</string>
     <string name="search_library_hint">Şarkılar, Sanatçılar ve Albümler</string>
     <string name="search_library_no_results">Yerel Müzik’te “%1$s” ile eşleşen bir şey yok.</string>

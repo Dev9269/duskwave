@@ -195,6 +195,10 @@
     <string name="member_since">สมาชิกตั้งแต่</string>
     <string name="import_spotify">นำเข้าจาก Spotify</string>
     <string name="import_spotify_subtitle">จากลิงก์เพลย์ลิสต์</string>
+    <string name="spotify_connect_title">เชื่อมต่อ Spotify</string>
+    <string name="spotify_connect_subtitle">ลงชื่อเข้าใช้เพื่อโหลดเพลย์ลิสต์ของคุณ</string>
+    <string name="spotify_playlists">เพลย์ลิสต์ Spotify</string>
+    <string name="spotify_playlists_subtitle">สลับไปยังเพลย์ลิสต์ Spotify</string>
     <string name="search_library_empty">ค้นหาเพลงในโฟลเดอร์เพลงในเครื่องของคุณ</string>
     <string name="search_library_hint">เพลง ศิลปิน และอัลบั้ม</string>
     <string name="search_library_no_results">ไม่มีอะไรในเพลงในเครื่องตรงกับ “%1$s”</string>

@@ -155,6 +155,16 @@ fun HomeScreen(
     artworkMotion: Boolean = true,
     /** The Replay year story's button beside the wordmark, or null for none. See [ReplayYearButton]. */
     replayYear: ReplayYearBadge? = null,
+    /**
+     * Home's way into Spotify: import playlists while disconnected, or switch
+     * to a Spotify playlist once connected. Null hides the card (desktop).
+     */
+    showSpotifyShortcut: Boolean = false,
+    /** Whether the account is connected, which chooses the card's wording. */
+    spotifyConnected: Boolean = false,
+    onSpotifyClick: (() -> Unit)? = null,
+    /** Hides the import prompt for this session; the connected card stays put. */
+    onDismissSpotifyImport: (() -> Unit)? = null,
 ) {
     // Top Picks' pictures and motion wait for the feed — see LocalArtworkImages.
     val feedReady = state !is UiState.Loading
@@ -197,6 +207,15 @@ fun HomeScreen(
                         onSignIn = onSignIn,
                         modifier = Modifier.padding(bottom = 8.dp),
                         motion = LocalArtworkMotion.current && !listState.isScrollInProgress,
+                    )
+                }
+            }
+            if (showSpotifyShortcut && onSpotifyClick != null) {
+                item(key = "spotify-home-shortcut") {
+                    SpotifyHomeCard(
+                        connected = spotifyConnected,
+                        onClick = onSpotifyClick,
+                        onDismiss = if (spotifyConnected) null else onDismissSpotifyImport,
                     )
                 }
             }
@@ -1034,5 +1053,71 @@ internal fun ShelfCard(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+    }
+}
+
+@Composable
+private fun SpotifyHomeCard(
+    connected: Boolean,
+    onClick: () -> Unit,
+    onDismiss: (() -> Unit)? = null,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = PAGE_GUTTER, vertical = 6.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(Color(0xFF1DB954).copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(Res.drawable.spotify_logo),
+                contentDescription = null,
+                tint = Color(0xFF1DB954),
+                modifier = Modifier.size(22.dp),
+            )
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(
+                    if (connected) Res.string.spotify_playlists else Res.string.spotify_connect_title,
+                ),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(
+                    if (connected) Res.string.spotify_playlists_subtitle else Res.string.spotify_connect_subtitle,
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (onDismiss != null) {
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = stringResource(Res.string.cancel),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .clickable(onClick = onDismiss)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+            )
+        }
     }
 }

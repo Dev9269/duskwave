@@ -195,6 +195,10 @@
     <string name="member_since">Anggota sejak</string>
     <string name="import_spotify">Impor dari Spotify</string>
     <string name="import_spotify_subtitle">Dari tautan playlist</string>
+    <string name="spotify_connect_title">Hubungkan Spotify</string>
+    <string name="spotify_connect_subtitle">Masuk untuk memuat playlist Anda</string>
+    <string name="spotify_playlists">Playlist Spotify</string>
+    <string name="spotify_playlists_subtitle">Beralih ke playlist Spotify</string>
     <string name="search_library_empty">Cari lagu di folder Musik Lokal Anda.</string>
     <string name="search_library_hint">Lagu, Artis, dan Album</string>
     <string name="search_library_no_results">Tidak ada di Musik Lokal yang cocok dengan “%1$s”.</string>

@@ -205,6 +205,10 @@
     <string name="member_since">가입일</string>
     <string name="import_spotify">Spotify 가져오기</string>
     <string name="import_spotify_subtitle">플레이리스트 링크에서</string>
+    <string name="spotify_connect_title">Spotify 연결</string>
+    <string name="spotify_connect_subtitle">로그인하여 재생목록 불러오기</string>
+    <string name="spotify_playlists">Spotify 재생목록</string>
+    <string name="spotify_playlists_subtitle">Spotify 재생목록으로 전환</string>
     <string name="sign_in_with_google">Google로 로그인</string>
     <string name="top_picks_for_you">회원님을 위한 추천</string>
     <string name="top_pick_made_for_you">회원님을 위한 맞춤</string>
