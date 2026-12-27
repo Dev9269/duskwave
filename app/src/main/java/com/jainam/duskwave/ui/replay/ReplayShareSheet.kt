@@ -56,6 +56,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.jainam.duskwave.data.settings.AppSettings
 import com.jainam.duskwave.data.stats.ReplaySummary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -87,12 +89,14 @@ fun ReplayShareSheet(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val savedListenerName by AppSettings.listenerName.collectAsStateWithLifecycle()
+    val effectiveHolder = savedListenerName.ifBlank { holder }
     var poster by remember { mutableStateOf<Bitmap?>(null) }
     var failed by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
 
-    LaunchedEffect(summary, page) {
-        poster = runCatching { renderReplayPoster(context, summary, holder, memberSince, page) }
+    LaunchedEffect(summary, page, effectiveHolder) {
+        poster = runCatching { renderReplayPoster(context, summary, effectiveHolder, memberSince, page) }
             .onFailure { failed = true }
             .getOrNull()
     }

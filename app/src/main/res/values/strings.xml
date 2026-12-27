@@ -217,6 +217,17 @@
     <string name="animated_cover_cellular">Play animated cover over cellular</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">Your top songs, artists, albums and genres</string>
+    <string name="listener_name">Listener name</string>
+    <string name="listener_name_subtitle">Shown on your Replay cards and profile</string>
+    <string name="listener_name_dialog_title">Listener name</string>
+    <string name="listener_name_hint">Name shown on Replay</string>
+    <string name="listener_name_unset">Use account or default name</string>
+    <string name="listening_profile_sync">Sync listening profile</string>
+    <string name="listening_profile_sync_subtitle">Shares your name, this year\'s and all-time listening time, top artist and top song with the Duskwave server. Off by default; turning it off deletes the server copy.</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="replay_profile_this_year">This year</string>
+    <string name="replay_profile_all_time">All time</string>
+    <string name="replay_profile_listened">Time listened</string>
     <string name="work_out_genres">Work out genres</string>
     <string name="export_data">Export data</string>
     <string name="export_data_subtitle">Settings and listening history, as one JSON file</string>
@@ -1443,7 +1454,8 @@
     <string name="replay_year_building">Building your year…</string>
     <string name="replay_year_opener_start">Your</string>
     <string name="replay_year_opener_end">in Duskwave</string>
-    <string name="replay_year_opener_detail">Let’s look back at what you played.</string>
+    <string name="replay_year_opener_detail">Let\'s look back at what you played.</string>
+    <string name="replay_year_for">for %1$s</string>
     <string name="replay_year_minutes_start">This year you listened for</string>
     <plurals name="replay_year_minutes_word">
         <item quantity="one">minute</item>

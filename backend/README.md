@@ -119,6 +119,29 @@ matching Kotlin's naming keeps `@SerialName` off every field.
 | `POST /api/parties/{code}/join` | Same body. `404` unknown code, `409` full, `422` no identity. The code is normalised first, so lower case, spaces, and `O`/`I`/`L` typed for `0`/`1` all work. |
 | `GET /api/parties/{code}` | Full snapshot. Needs `Authorization: Bearer <token>`. |
 | `POST /api/parties/{code}/leave` | Give up the slot. Needs the bearer token. |
+| `POST /api/listening/profile` | Opt-in listening profile sync (see below). Body: `id`, `name`, `year`, `yearMs`, `allTimeMs`, `topArtist?`, `topSong?`. |
+| `DELETE /api/listening/profile/{id}` | Delete the card for that install id; the app calls it when syncing is turned off. |
+| `GET /api/stats/listening` | Public aggregate only: `listeners`, `year`, `totalYearMs`, `totalAllTimeMs`, `updatedAt`. |
+
+### Listening profiles (opt-in, aggregate only)
+
+The app can show a Spotify-Wrapped-style listening profile — display name,
+minutes this year, minutes all time, top artist and song. Those totals are
+computed on the device. If the listener turns **Sync listening profile** on in
+Settings, the app sends this single small card to `POST /api/listening/profile`
+so the server can keep it and publish only the sums at `GET /api/stats/listening`:
+
+- a random install UUID (`id`), never an account, email or advertising id;
+- the display name the listener chose (`name`, capped at 40 characters);
+- the calendar year, milliseconds listened this year and all time;
+- the top artist and top song names (optional, capped at 120 characters).
+
+No play history, individual plays, device identifiers or IP addresses are
+stored: the IP is only used transiently by the per-IP rate limiter, like the
+rest of the server. Cards live in one JSON file (`JAM_DATA_DIR/listening-profiles.json`)
+with an entry cap (`JAM_LISTENING_MAX_ENTRIES`), and turning sync off removes
+the card immediately. The full user-facing description is in
+`docs/privacy.html`.
 
 ### WebSocket — `/ws/parties/{code}`
 
@@ -338,6 +361,10 @@ Every one of these is optional — `config/config.go` carries the same defaults.
 | `JAM_ALLOWED_ORIGINS` | *(none)* | Comma-separated browser Origin allowlist. Native clients send no Origin and remain supported. |
 | `JAM_TRUST_PROXY` | `false` | Read `X-Forwarded-For` for rate limiting only when a trusted proxy terminates requests. |
 | `JAM_PUBLIC_ORIGIN` | *(none)* | Public origin emitted verbatim in invite deep links, e.g. `https://party.example.com`. Set it when TLS terminates upstream and `X-Forwarded-Proto` may be rewritten or dropped along the way. |
+| `JAM_DATA_DIR` | `data` | Directory for the listening-profile snapshot. The systemd unit points this at `/var/lib/duskwave-jam` (created via `StateDirectory`). |
+| `JAM_LISTENING_MAX_ENTRIES` | `50000` | Maximum stored listening profiles; new ids are refused past the cap. |
+| `JAM_LISTENING_PINGS_PER_MINUTE` | `12` | Per-IP profile upserts/deletes per minute. |
+| `JAM_LISTENING_RATE_LIMIT_MAX_IPS` | `50000` | Maximum tracked client IPs in the profile limiter. |
 | `PORT` | `8000` | Port the server listens on. |
 
 ## Layout
@@ -347,6 +374,7 @@ clock/clock.go        The one clock, monotonic so anchors never jump
 codes/codes.go        Six-character codes, and reading a mistyped one charitably
 config/config.go      Environment knobs
 hub/hub.go            Who holds a socket, and how a frame reaches everyone
+listening/store.go    Opt-in aggregate listening profiles, one JSON snapshot
 party/party.go        Party, Member, PlaybackState — the sync rule, in-memory state
 protocol/protocol.go  Action and frame-type names
 main.go               REST routes, the socket loop, the heartbeat ticker

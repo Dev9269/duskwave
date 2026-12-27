@@ -109,3 +109,19 @@ var (
 	PresencePingsPerMinute  = getInt("JAM_PRESENCE_PINGS_PER_MINUTE", 20)
 	PresenceRateLimitMaxIPs = getInt("JAM_PRESENCE_RATE_LIMIT_MAX_IPS", 100000)
 )
+
+// Opt-in listening profile sync. One small aggregate card per install id,
+// stored as a single JSON snapshot in DataDir; no play history is ever sent.
+var (
+	DataDir                  = getDataDir("JAM_DATA_DIR", "data")
+	ListeningMaxEntries      = getInt("JAM_LISTENING_MAX_ENTRIES", 50000)
+	ListeningPingsPerMinute  = getInt("JAM_LISTENING_PINGS_PER_MINUTE", 12)
+	ListeningRateLimitMaxIPs = getInt("JAM_LISTENING_RATE_LIMIT_MAX_IPS", 50000)
+)
+
+func getDataDir(key, fallback string) string {
+	if val := strings.TrimSpace(os.Getenv(key)); val != "" {
+		return val
+	}
+	return fallback
+}

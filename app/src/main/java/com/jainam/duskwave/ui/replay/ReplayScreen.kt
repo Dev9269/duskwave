@@ -34,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -53,14 +54,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.jainam.duskwave.R
 import com.jainam.duskwave.data.model.ROW_ART_PX
 import com.jainam.duskwave.data.model.Song
 import com.jainam.duskwave.data.model.artworkAt
+import com.jainam.duskwave.data.settings.AppSettings
 import com.jainam.duskwave.data.stats.ArtistFacts
+import com.jainam.duskwave.data.stats.ListeningProfileSync
+import com.jainam.duskwave.data.stats.ListeningStats
 import com.jainam.duskwave.data.stats.ReplayPeriod
 import com.jainam.duskwave.data.stats.ReplaySummary
+import java.util.Locale
 import com.jainam.duskwave.ui.components.PAGE_GUTTER
 import com.jainam.duskwave.ui.icons.DuskwaveIcons
 import com.jainam.duskwave.ui.player.MeshGradientBackground
@@ -93,7 +99,7 @@ private fun isDarkMode(): Boolean =
 @Composable
 fun ReplayScreen(
     state: ReplayState,
-    /** The signed-in account name embossed on the Replay cards. */
+    /** The signed-in account name embossed on the Replay cards; the Listener name setting overrides it. */
     holder: String,
     onPeriodChange: (ReplayPeriod) -> Unit,
     onOpenStory: (ReplayStoryPage) -> Unit,
@@ -114,6 +120,20 @@ fun ReplayScreen(
 ) {
     val context = LocalContext.current
     val summary = state.summary
+    val savedListenerName by AppSettings.listenerName.collectAsStateWithLifecycle()
+    val effectiveHolder = savedListenerName.ifBlank { holder }
+    // Opening Replay is a natural moment to refresh the opt-in server profile.
+    // The sync itself is throttled and does nothing unless the listener turned
+    // it on in Settings.
+    LaunchedEffect(Unit) { ListeningProfileSync.syncIfEnabled() }
+    // The profile strip always shows this calendar year and all time, whichever
+    // period the charts below are currently switched to.
+    var profileYearMs by remember { mutableStateOf<Long?>(null) }
+    var profileAllMs by remember { mutableStateOf<Long?>(null) }
+    LaunchedEffect(summary, state.period) {
+        profileYearMs = ListeningStats.summary(ReplayPeriod.THIS_YEAR).totalMs
+        profileAllMs = ListeningStats.summary(ReplayPeriod.ALL_TIME).totalMs
+    }
     val leadArtwork = summary?.songs?.firstOrNull()?.song?.thumbnailUrl
     val palette = rememberArtworkColors(leadArtwork)
     val topSongs = stringResource(R.string.top_songs)
@@ -174,7 +194,16 @@ fun ReplayScreen(
             modifier = Modifier.fillMaxSize(),
             contentPadding = contentPadding,
         ) {
-            item("heading") { Heading(state, onPeriodChange, dark) }
+            item("heading") {
+                Heading(
+                    state = state,
+                    onPeriodChange = onPeriodChange,
+                    dark = dark,
+                    listenerName = effectiveHolder.ifBlank { stringResource(R.string.default_replay_holder) },
+                    yearMs = profileYearMs,
+                    allMs = profileAllMs,
+                )
+            }
 
             when {
                 state.loading && summary == null -> item("loading") {
@@ -187,7 +216,7 @@ fun ReplayScreen(
                     item("cards") {
                         ReplayCardRow(
                             cards = summary.cards(context),
-                            holder = holder,
+                            holder = effectiveHolder,
                             memberSince = state.memberSince,
                             onCardClick = onOpenStory,
                         )
@@ -265,7 +294,14 @@ fun ReplayScreen(
 // ── Heading ─────────────────────────────────────────────────────────────────
 
 @Composable
-private fun Heading(state: ReplayState, onPeriodChange: (ReplayPeriod) -> Unit, dark: Boolean) {
+private fun Heading(
+    state: ReplayState,
+    onPeriodChange: (ReplayPeriod) -> Unit,
+    dark: Boolean,
+    listenerName: String,
+    yearMs: Long?,
+    allMs: Long?,
+) {
     val context = LocalContext.current
     val textColor = if (dark) Color.White else Color.Black
     Column(Modifier.padding(horizontal = PAGE_GUTTER + 4.dp)) {
@@ -283,7 +319,66 @@ private fun Heading(state: ReplayState, onPeriodChange: (ReplayPeriod) -> Unit, 
         )
         Spacer(Modifier.height(14.dp))
         PeriodPicker(state.period, onPeriodChange, dark)
+        if (yearMs != null && allMs != null) {
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = listenerName.uppercase(Locale.getDefault()),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.2.sp,
+                color = textColor.copy(alpha = 0.78f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                ProfileStat(
+                    label = stringResource(R.string.replay_profile_this_year),
+                    value = formatListening(context, yearMs),
+                    dark = dark,
+                    modifier = Modifier.weight(1f),
+                )
+                ProfileStat(
+                    label = stringResource(R.string.replay_profile_all_time),
+                    value = formatListening(context, allMs),
+                    dark = dark,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
         Spacer(Modifier.height(18.dp))
+    }
+}
+
+@Composable
+private fun ProfileStat(label: String, value: String, dark: Boolean, modifier: Modifier = Modifier) {
+    val textColor = if (dark) Color.White else Color.Black
+    Column(
+        modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(textColor.copy(alpha = 0.10f))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+    ) {
+        Text(
+            text = label.uppercase(Locale.getDefault()),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.W700,
+            letterSpacing = 1.sp,
+            color = textColor.copy(alpha = 0.6f),
+            maxLines = 1,
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = value,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.W700,
+            color = textColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

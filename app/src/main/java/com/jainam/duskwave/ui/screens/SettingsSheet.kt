@@ -175,6 +175,7 @@ import com.jainam.duskwave.data.settings.ThemeMode
 import com.jainam.duskwave.data.settings.AppFont
 import com.jainam.duskwave.data.settings.PlayerTheme
 import com.jainam.duskwave.data.stats.Backup
+import com.jainam.duskwave.data.stats.ListeningProfileSync
 import com.jainam.duskwave.playback.AudioCache
 import com.jainam.duskwave.ui.player.fullBleedArtworkAvailable
 import kotlinx.coroutines.launch
@@ -339,6 +340,8 @@ fun SettingsScreen(
     val listenBrainzToken by AppSettings.listenBrainzToken.collectAsStateWithLifecycle()
 
     val replayGenres by AppSettings.replayGenres.collectAsStateWithLifecycle()
+    val listenerName by AppSettings.listenerName.collectAsStateWithLifecycle()
+    val listeningProfileSync by AppSettings.listeningProfileSync.collectAsStateWithLifecycle()
 
     // Read here so the row can say "In a party · ABC123" rather than making
     // somebody open the screen to find out whether they are still in one.
@@ -417,6 +420,7 @@ fun SettingsScreen(
         }
     }
     var showListenBrainzTokenDialog by remember { mutableStateOf(false) }
+    var showListenerNameDialog by remember { mutableStateOf(false) }
     var showLastfmLoginDialog by remember { mutableStateOf(false) }
     val scrobbleScope = rememberCoroutineScope()
 
@@ -1647,6 +1651,42 @@ fun SettingsScreen(
                     onClick = onOpenReplay,
                 )
             }
+            val listenerNameTitle = stringResource(R.string.listener_name)
+            val listenerNameDisplay = listenerName.ifBlank { stringResource(R.string.listener_name_unset) }
+            row(listenerNameTitle, "profile", "replay", "wrapped", "name") {
+                SettingsRow(
+                    icon = SfIcons.Person,
+                    title = listenerNameTitle,
+                    subtitle = listenerNameDisplay,
+                    value = null,
+                    onClick = { showListenerNameDialog = true },
+                )
+            }
+            val profileSyncTitle = stringResource(R.string.listening_profile_sync)
+            val onProfileSyncChange: (Boolean) -> Unit = { enabled ->
+                AppSettings.setListeningProfileSync(enabled)
+                backupScope.launch {
+                    if (enabled) {
+                        ListeningProfileSync.syncIfEnabled(force = true)
+                    } else {
+                        ListeningProfileSync.forgetRemote()
+                    }
+                }
+            }
+            row(profileSyncTitle, "profile", "server", "privacy", "stats", "sync", "wrapped") {
+                SettingsRow(
+                    icon = SfIcons.CloudUpload,
+                    title = profileSyncTitle,
+                    subtitle = stringResource(R.string.listening_profile_sync_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = listeningProfileSync,
+                            onCheckedChange = onProfileSyncChange,
+                        )
+                    },
+                    onClick = { onProfileSyncChange(!listeningProfileSync) },
+                )
+            }
             val workOutGenresTitle = stringResource(R.string.work_out_genres)
             row(workOutGenresTitle, "genre", "replay") {
                 SettingsRow(
@@ -1974,12 +2014,17 @@ fun SettingsScreen(
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     val linkStylesCredit = TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.Underline))
+                    val privacyLabel = stringResource(R.string.privacy_policy)
                     val creditLinks = buildAnnotatedString {
                         withLink(LinkAnnotation.Url("https://dev9269.github.io/portfolio/", linkStylesCredit)) { append("Portfolio") }
                         append("  |  ")
                         withLink(LinkAnnotation.Url("https://github.com/Dev9269", linkStylesCredit)) { append("GitHub") }
                         append("  |  ")
                         withLink(LinkAnnotation.Url("https://x.com/Dev9269Git", linkStylesCredit)) { append("X (Twitter)") }
+                        append("  |  ")
+                        withLink(LinkAnnotation.Url("https://dev9269.github.io/duskwave/privacy.html", linkStylesCredit)) {
+                            append(privacyLabel)
+                        }
                     }
                     Text(
                         text = creditLinks,
@@ -2149,6 +2194,37 @@ fun SettingsScreen(
             dismissButton = {
                 TextButton(onClick = { showPerformanceConfirmation = false }) {
                     Text(stringResource(R.string.not_yet))
+                }
+            },
+        )
+    }
+
+    if (showListenerNameDialog) {
+        var nameInput by remember { mutableStateOf(listenerName) }
+        AlertDialog(
+            onDismissRequest = { showListenerNameDialog = false },
+            title = { Text(stringResource(R.string.listener_name_dialog_title)) },
+            text = {
+                OutlinedTextField(
+                    value = nameInput,
+                    onValueChange = { if (it.length <= 40) nameInput = it },
+                    label = { Text(stringResource(R.string.listener_name_hint)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    AppSettings.setListenerName(nameInput)
+                    showListenerNameDialog = false
+                    backupScope.launch { ListeningProfileSync.syncIfEnabled(force = true) }
+                }) {
+                    Text(stringResource(R.string.save))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showListenerNameDialog = false }) {
+                    Text(stringResource(R.string.cancel))
                 }
             },
         )

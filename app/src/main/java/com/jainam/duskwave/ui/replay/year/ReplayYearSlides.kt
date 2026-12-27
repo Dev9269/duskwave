@@ -59,7 +59,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jainam.duskwave.R
+import com.jainam.duskwave.data.settings.AppSettings
 import com.jainam.duskwave.ui.haptics.Haptic
 import com.jainam.duskwave.data.model.CARD_ART_PX
 import com.jainam.duskwave.data.model.HEADER_ART_PX
@@ -77,6 +79,7 @@ import com.jainam.duskwave.ui.replay.grouped
 import com.jainam.duskwave.ui.replay.songRows
 import java.time.LocalDate
 import java.time.format.TextStyle as DateTextStyle
+import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -91,6 +94,8 @@ import kotlin.math.sin
 fun YearSlideContent(slide: YearSlide, year: ReplayYear, palette: MeshPalette) {
     val accent = remember(palette) { accentOf(palette) }
     val confetti = remember(palette) { confettiOf(palette) }
+    val savedListenerName by AppSettings.listenerName.collectAsStateWithLifecycle()
+    val listenerName = savedListenerName.ifBlank { stringResource(R.string.default_replay_holder) }
     Column(
         Modifier
             .fillMaxSize()
@@ -98,7 +103,7 @@ fun YearSlideContent(slide: YearSlide, year: ReplayYear, palette: MeshPalette) {
             .padding(top = CHROME_HEIGHT + 6.dp, bottom = 72.dp),
     ) {
         when (slide) {
-            YearSlide.OPENER -> Opener(year, accent, confetti)
+            YearSlide.OPENER -> Opener(year, accent, confetti, listenerName)
             YearSlide.MINUTES -> Minutes(year, accent, confetti)
             YearSlide.BUSIEST_DAY -> BusiestDay(year, accent)
             YearSlide.CLOCK -> Clock(year, accent)
@@ -125,7 +130,7 @@ fun YearSlideContent(slide: YearSlide, year: ReplayYear, palette: MeshPalette) {
             )
             YearSlide.MONTHS -> Months(year, accent)
             YearSlide.DISCOVERY -> Discovery(year, accent)
-            YearSlide.SUMMARY -> Summary(year, accent)
+            YearSlide.SUMMARY -> Summary(year, accent, listenerName)
         }
     }
 }
@@ -147,7 +152,12 @@ private fun SetupLine(text: String, start: Long = 120) {
 // ── Cards ───────────────────────────────────────────────────────────────────
 
 @Composable
-private fun ColumnScope.Opener(year: ReplayYear, accent: Color, confetti: List<Color>) {
+private fun ColumnScope.Opener(
+    year: ReplayYear,
+    accent: Color,
+    confetti: List<Color>,
+    listenerName: String,
+) {
     val clock = LocalSlideClock.current
     val reveal = YearSlide.OPENER.revealAtMs
     // The title first, set and timed like every other card's opening line.
@@ -191,6 +201,19 @@ private fun ColumnScope.Opener(year: ReplayYear, accent: Color, confetti: List<C
         }
     }
     Spacer(Modifier.height(12.dp))
+    Text(
+        stringResource(R.string.replay_year_for, listenerName).uppercase(Locale.getDefault()),
+        style = TextStyle(
+            fontSize = 14.sp,
+            fontWeight = FontWeight.W800,
+            letterSpacing = 2.2.sp,
+            color = Color.White.copy(alpha = 0.85f),
+        ),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.enter(clock, reveal + 200),
+    )
+    Spacer(Modifier.height(8.dp))
     // Underneath the year, once it has landed.
     Text(
         stringResource(R.string.replay_year_opener_detail),
@@ -908,7 +931,7 @@ private fun ColumnScope.Discovery(year: ReplayYear, accent: Color) {
 }
 
 @Composable
-private fun ColumnScope.Summary(year: ReplayYear, accent: Color) {
+private fun ColumnScope.Summary(year: ReplayYear, accent: Color, listenerName: String) {
     val clock = LocalSlideClock.current
     val summary = year.data.summary
     val artist = summary.artists.firstOrNull()
@@ -923,11 +946,25 @@ private fun ColumnScope.Summary(year: ReplayYear, accent: Color) {
             modifier = Modifier.slam(clock, 200, from = 1.8f),
         )
         Spacer(Modifier.width(16.dp))
-        Text(
-            stringResource(R.string.replay_year_summary_title, year.year.toString()),
-            style = huge(44.sp).copy(letterSpacing = (-1.5).sp),
-            modifier = Modifier.enter(clock, 450),
-        )
+        Column {
+            Text(
+                stringResource(R.string.replay_year_summary_title, year.year.toString()),
+                style = huge(44.sp).copy(letterSpacing = (-1.5).sp),
+                modifier = Modifier.enter(clock, 450),
+            )
+            Text(
+                listenerName.uppercase(Locale.getDefault()),
+                style = TextStyle(
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.W800,
+                    letterSpacing = 1.8.sp,
+                    color = Color.White.copy(alpha = 0.8f),
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.enter(clock, 520),
+            )
+        }
     }
     Spacer(Modifier.height(26.dp))
     Row(Modifier.fillMaxWidth()) {

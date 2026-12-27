@@ -15,6 +15,7 @@ import (
 
 	"github.com/Dev9269/duskwave/backend/clock"
 	"github.com/Dev9269/duskwave/backend/config"
+	"github.com/Dev9269/duskwave/backend/listening"
 	"github.com/Dev9269/duskwave/backend/presence"
 	"github.com/Dev9269/duskwave/backend/protocol"
 )
@@ -22,6 +23,8 @@ import (
 func setupTestServer() *httptest.Server {
 	// Each test server starts with its own party-creation allowance.
 	createLimiter = newIPRateLimiter(time.Minute, config.CreateRatePerMinute, config.RateLimitMaxEntries)
+	listeningStore, _ = listening.Open("", 0)
+	listeningLimiter = newIPRateLimiter(time.Minute, config.ListeningPingsPerMinute, config.ListeningRateLimitMaxIPs)
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handleRoot)
 	mux.HandleFunc("GET /healthz", handleHealthz)
@@ -33,6 +36,9 @@ func setupTestServer() *httptest.Server {
 	mux.HandleFunc("POST /api/presence", handlePresence)
 	mux.HandleFunc("GET /api/stats/live", handleLiveStats)
 	mux.HandleFunc("GET /api/stats/live/badge.svg", handleLiveBadge)
+	mux.HandleFunc("POST /api/listening/profile", handleListeningProfileUpsert)
+	mux.HandleFunc("DELETE /api/listening/profile/{id}", handleListeningProfileDelete)
+	mux.HandleFunc("GET /api/stats/listening", handleListeningStats)
 	mux.HandleFunc("GET /invite/{code}", handleInviteLanding)
 	mux.HandleFunc("GET /ws/parties/{code}", handleWebSocket)
 

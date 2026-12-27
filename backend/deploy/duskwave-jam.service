@@ -19,6 +19,11 @@ Environment=JAM_MAX_UPCOMING_QUEUE=25
 Environment=JAM_MAX_PARTIES=200
 Environment=JAM_CREATE_RATE_PER_MINUTE=2
 Environment=JAM_CONNECTION_IDLE_MS=900000
+# Opt-in listening profiles live in a single JSON file here. StateDirectory
+# creates it owned by User=duskwave, so it survives restarts and ProtectSystem.
+Environment=JAM_DATA_DIR=/var/lib/duskwave-jam
+StateDirectory=duskwave-jam
+StateDirectoryMode=0700
 # Browser origins the web player runs on (no wildcards; see config.IsAllowedOrigin).
 Environment=JAM_ALLOWED_ORIGINS=https://duskwave.in,https://duskwave-8bw.pages.dev,http://localhost:5173
 

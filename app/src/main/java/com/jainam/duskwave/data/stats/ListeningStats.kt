@@ -50,11 +50,13 @@ import java.util.Locale
  * question. Days are still counted, as a total per day inside the bucket, which
  * is enough for "your biggest day" without a file per day to get there.
  *
- * ## Nothing leaves the device
+ * ## Kept on the device unless the listener opts in
  *
- * There is no upload, no account and no id. [Backup] can write the whole thing
- * out as JSON because the user asked it to, and that is the only way any of this
- * goes anywhere.
+ * There is no account and no automatic upload of play history. [Backup] writes
+ * the whole thing out as JSON when the user asks, and if the listener turns on
+ * the opt-in listening profile sync, only the aggregate card described in
+ * [ListeningProfileSync] (display name, this year and all-time totals, top
+ * artist and song, plus a random install id) leaves the device.
  */
 object ListeningStats {
 

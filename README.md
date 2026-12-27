@@ -244,6 +244,10 @@ No. It is an independent project. You are responsible for complying with the ter
 
 Built with Kotlin, Compose Multiplatform, Media3, Ktor, ONNX Runtime, InnerTubeX, and NewPipeExtractor.
 
+## Privacy
+
+See the [Duskwave Privacy Policy](https://dev9269.github.io/duskwave/privacy.html). Listening stats stay on your device unless you turn on the opt-in listening profile sync or Google Drive backup.
+
 ## License
 
 GNU General Public License v3.0. See [LICENSE](./LICENSE).

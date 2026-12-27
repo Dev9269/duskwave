@@ -726,6 +726,20 @@ object AppSettings {
      */
     val replayGenres = MutableStateFlow(true)
 
+    /**
+     * The name embossed on Replay cards and sent with the opt-in listening
+     * profile. Empty falls back to the signed-in account name, then to the
+     * localized listener label.
+     */
+    val listenerName = MutableStateFlow("")
+
+    /**
+     * Opt-in server sync for the listening profile: display name, this year's
+     * and all-time listening totals, top artist and top song. Off by default.
+     * Turning it off also deletes the card stored on the server.
+     */
+    val listeningProfileSync = MutableStateFlow(false)
+
     // ── Library ─────────────────────────────────────────────────────────────
 
     /** Hides short clips, recorder output and non-music formats from Local Music. */
@@ -1189,6 +1203,8 @@ object AppSettings {
         listenBrainzPrimaryArtistOnly.value = prefs.getBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, false)
         spotifySpdcToken.value = secret(KEY_SPOTIFY_SPDC_TOKEN)
         replayGenres.value = prefs.getBoolean(KEY_REPLAY_GENRES, true)
+        listenerName.value = prefs.getString(KEY_LISTENER_NAME, "").orEmpty()
+        listeningProfileSync.value = prefs.getBoolean(KEY_LISTENING_PROFILE_SYNC, false)
         filterNonMusicAudio.value = prefs.getBoolean(KEY_FILTER_NON_MUSIC_AUDIO, true)
         localMusicSort.value = readLocalMusicSort(KEY_LOCAL_MUSIC_SORT)
         downloadedMusicSort.value = readLocalMusicSort(KEY_DOWNLOADED_MUSIC_SORT)
@@ -2113,6 +2129,17 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_REPLAY_GENRES, value).apply()
     }
 
+    fun setListenerName(value: String) {
+        val cleaned = value.trim().take(40)
+        listenerName.value = cleaned
+        prefs.edit().putString(KEY_LISTENER_NAME, cleaned).apply()
+    }
+
+    fun setListeningProfileSync(value: Boolean) {
+        listeningProfileSync.value = value
+        prefs.edit().putBoolean(KEY_LISTENING_PROFILE_SYNC, value).apply()
+    }
+
     fun setFilterNonMusicAudio(value: Boolean) {
         filterNonMusicAudio.value = value
         prefs.edit().putBoolean(KEY_FILTER_NON_MUSIC_AUDIO, value).apply()
@@ -2496,6 +2523,8 @@ object AppSettings {
     private const val KEY_LYRICS_SOURCE_ORDER = "lyrics_source_order"
     private const val KEY_PRIORITIZE_SYLLABLE_SYNC = "prioritize_syllable_sync"
     private const val KEY_REPLAY_GENRES = "replay_genres"
+    private const val KEY_LISTENER_NAME = "listener_name"
+    private const val KEY_LISTENING_PROFILE_SYNC = "listening_profile_sync"
     private const val KEY_FILTER_NON_MUSIC_AUDIO = "filter_non_music_audio"
     private const val KEY_SHOW_CACHE_FOLDER = "show_cache_folder"
     private const val KEY_LOCAL_MUSIC_SORT = "local_music_sort"

@@ -194,6 +194,12 @@ class DuskwaveApplication : Application(), SingletonImageLoader.Factory, Configu
         // PlaybackService because the Replay page reads it from the UI side and
         // both live in this process — one owner, one directory.
         ListeningStats.init(this)
+        // Opt-in listening profile sync. Off unless the listener turned it on;
+        // also finishes a pending delete if they turned it off offline.
+        com.jainam.duskwave.data.stats.ListeningProfileSync.init(this)
+        CoroutineScope(Dispatchers.IO).launch {
+            com.jainam.duskwave.data.stats.ListeningProfileSync.syncIfEnabled()
+        }
         // After AppSettings, whose switch decides whether half of it runs.
         ArtistFacts.init(this)
         // One cache directory can only be opened once per process, and

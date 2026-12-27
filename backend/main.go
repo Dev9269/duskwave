@@ -11,10 +11,12 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"path/filepath"
 	"sort"
 	"strings"
 	"sync"
 	"time"
+	"unicode"
 
 	"github.com/gorilla/websocket"
 
@@ -22,6 +24,7 @@ import (
 	"github.com/Dev9269/duskwave/backend/codes"
 	"github.com/Dev9269/duskwave/backend/config"
 	"github.com/Dev9269/duskwave/backend/hub"
+	"github.com/Dev9269/duskwave/backend/listening"
 	"github.com/Dev9269/duskwave/backend/party"
 	"github.com/Dev9269/duskwave/backend/presence"
 	"github.com/Dev9269/duskwave/backend/protocol"
@@ -36,6 +39,10 @@ var (
 		config.PresenceMaxEntries,
 	)
 	presenceLimiter = newIPRateLimiter(time.Minute, config.PresencePingsPerMinute, config.PresenceRateLimitMaxIPs)
+	// Opt-in listening profile sync. An empty path keeps this in memory until
+	// main replaces it with the persistent store from JAM_DATA_DIR.
+	listeningStore, _ = listening.Open("", 0)
+	listeningLimiter  = newIPRateLimiter(time.Minute, config.ListeningPingsPerMinute, config.ListeningRateLimitMaxIPs)
 	upgrader = websocket.Upgrader{
 		// Answered only to a browser that offered it with its token (see
 		// parseSocketToken); a native client offers no subprotocol and gets none.
@@ -50,6 +57,12 @@ var (
 func main() {
 	go startHeartbeatTicker()
 	go startPresenceSweeper()
+
+	profiles, err := listening.Open(filepath.Join(config.DataDir, "listening-profiles.json"), config.ListeningMaxEntries)
+	if err != nil {
+		log.Fatalf("listening profile store: %v", err)
+	}
+	listeningStore = profiles
 
 	mux := http.NewServeMux()
 
@@ -67,6 +80,11 @@ func main() {
 	mux.HandleFunc("POST /api/presence", handlePresence)
 	mux.HandleFunc("GET /api/stats/live", handleLiveStats)
 	mux.HandleFunc("GET /api/stats/live/badge.svg", handleLiveBadge)
+
+	// Opt-in listening profile sync (aggregates only) and its public totals
+	mux.HandleFunc("POST /api/listening/profile", handleListeningProfileUpsert)
+	mux.HandleFunc("DELETE /api/listening/profile/{id}", handleListeningProfileDelete)
+	mux.HandleFunc("GET /api/stats/listening", handleListeningStats)
 
 	// Web invite endpoint
 	mux.HandleFunc("GET /invite/{code}", handleInviteLanding)
@@ -97,7 +115,7 @@ func corsMiddleware(next http.Handler) http.Handler {
 		if origin != "" && config.IsAllowedOrigin(origin) {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Vary", "Origin")
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 		}
 		if r.Method == "OPTIONS" {
@@ -371,6 +389,131 @@ func handleLiveBadge(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate, max-age=0")
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write([]byte(svg))
+}
+
+const (
+	listeningMaxNameRunes = 40
+	listeningMaxTextRunes = 120
+	// A century of continuous listening; anything past this is a typo or a
+	// forged payload, not a real total.
+	listeningMaxMs = int64(100) * 365 * 24 * 60 * 60 * 1000
+)
+
+type listeningProfileRequest struct {
+	ID        string `json:"id"`
+	Name      string `json:"name"`
+	Year      int    `json:"year"`
+	YearMs    int64  `json:"yearMs"`
+	AllTimeMs int64  `json:"allTimeMs"`
+	TopArtist string `json:"topArtist"`
+	TopSong   string `json:"topSong"`
+}
+
+// cleanProfileText trims, drops control characters, and caps the rune count so
+// the stored name is a single short line. Markup is left alone: the server
+// never renders these strings as HTML.
+func cleanProfileText(raw string, maxRunes int) string {
+	cleaned := strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) {
+			return -1
+		}
+		return r
+	}, strings.TrimSpace(raw))
+	runes := []rune(cleaned)
+	if len(runes) > maxRunes {
+		cleaned = strings.TrimSpace(string(runes[:maxRunes]))
+	}
+	return cleaned
+}
+
+// listeningOriginAllowed mirrors the presence rule: native apps send no
+// Origin header, while a browser must be one of the configured origins.
+func listeningOriginAllowed(r *http.Request) bool {
+	origin := r.Header.Get("Origin")
+	return origin == "" || config.IsAllowedOrigin(origin)
+}
+
+// handleListeningProfileUpsert stores one install's opt-in aggregate listening
+// card. The app sends only a random install id, the display name the listener
+// chose, this year's and all-time listening totals, and the top artist and
+// song — never a play history or an account.
+func handleListeningProfileUpsert(w http.ResponseWriter, r *http.Request) {
+	if !listeningOriginAllowed(r) {
+		jsonError(w, http.StatusForbidden, "origin_not_allowed", "Listening profiles are only accepted from the Duskwave apps and allowed sites.")
+		return
+	}
+	if !listeningLimiter.Allow(clientIP(r)) {
+		jsonError(w, http.StatusTooManyRequests, "rate_limited", "Too many profile updates from this address.")
+		return
+	}
+	var body listeningProfileRequest
+	if !decodeJSONBody(w, r, &body) {
+		return
+	}
+	if _, ok := presence.ParseID(body.ID); !ok {
+		jsonError(w, http.StatusUnprocessableEntity, "invalid_id", "id must be a UUID.")
+		return
+	}
+	if body.Year < 2000 || body.Year > time.Now().Year()+1 {
+		jsonError(w, http.StatusUnprocessableEntity, "invalid_year", "year is out of range.")
+		return
+	}
+	if body.YearMs < 0 || body.AllTimeMs < 0 || body.YearMs > listeningMaxMs || body.AllTimeMs > listeningMaxMs {
+		jsonError(w, http.StatusUnprocessableEntity, "invalid_listening_ms", "Listening totals are out of range.")
+		return
+	}
+	saved, accepted, err := listeningStore.Upsert(listening.Profile{
+		ID:        strings.ToLower(body.ID),
+		Name:      cleanProfileText(body.Name, listeningMaxNameRunes),
+		Year:      body.Year,
+		YearMs:    body.YearMs,
+		AllTimeMs: body.AllTimeMs,
+		TopArtist: cleanProfileText(body.TopArtist, listeningMaxTextRunes),
+		TopSong:   cleanProfileText(body.TopSong, listeningMaxTextRunes),
+	})
+	if err != nil {
+		log.Printf("listening profile upsert: %v", err)
+		jsonError(w, http.StatusInternalServerError, "server_error", "Could not save the listening profile.")
+		return
+	}
+	if !accepted {
+		jsonError(w, http.StatusServiceUnavailable, "capacity_reached", "The listening profile store is full.")
+		return
+	}
+	jsonResponse(w, http.StatusOK, map[string]interface{}{"ok": true, "updatedAt": saved.UpdatedAt})
+}
+
+// handleListeningProfileDelete removes the card for an install id. The app
+// calls it when the listener turns syncing off, so the stored copy goes with
+// the permission rather than waiting for a retention sweep.
+func handleListeningProfileDelete(w http.ResponseWriter, r *http.Request) {
+	if !listeningOriginAllowed(r) {
+		jsonError(w, http.StatusForbidden, "origin_not_allowed", "Listening profiles are only accepted from the Duskwave apps and allowed sites.")
+		return
+	}
+	if !listeningLimiter.Allow(clientIP(r)) {
+		jsonError(w, http.StatusTooManyRequests, "rate_limited", "Too many profile updates from this address.")
+		return
+	}
+	id := r.PathValue("id")
+	if _, ok := presence.ParseID(id); !ok {
+		jsonError(w, http.StatusUnprocessableEntity, "invalid_id", "id must be a UUID.")
+		return
+	}
+	if _, err := listeningStore.Delete(strings.ToLower(id)); err != nil {
+		log.Printf("listening profile delete: %v", err)
+		jsonError(w, http.StatusInternalServerError, "server_error", "Could not delete the listening profile.")
+		return
+	}
+	jsonResponse(w, http.StatusOK, map[string]interface{}{"ok": true})
+}
+
+// handleListeningStats publishes only sums: how many installs synced a profile
+// and how much listening they add up to. No names, ids or per-person figures.
+func handleListeningStats(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Cache-Control", "public, max-age=60")
+	jsonResponse(w, http.StatusOK, listeningStore.Aggregate(time.Now().Year()))
 }
 
 func handleCreateParty(w http.ResponseWriter, r *http.Request) {
