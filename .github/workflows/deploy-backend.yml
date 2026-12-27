@@ -30,7 +30,7 @@ jobs:
       HOST: ${{ secrets.ORACLE_HOST }}
       KNOWN_HOSTS: ${{ secrets.ORACLE_KNOWN_HOSTS }}
     steps:
-      # This deploy path came from the upstream project. Without the three
+      # The Oracle deploy path is optional. Without the three
       # Oracle secrets it cannot run, and a red X on every backend commit is
       # noise. Skip cleanly until the secrets exist.
       - name: Check for deploy configuration
@@ -50,10 +50,16 @@ jobs:
           ssh -i ~/.ssh/deploy deploy@"$HOST"
       - name: Health check
         if: steps.preflight.outputs.skip != 'true'
+        env:
+          DEPLOY_HEALTH_URL: ${{ secrets.DEPLOY_HEALTH_URL }}
         run: |
-          # Update this URL when pointing the deploy at a new host.
+          # Set the DEPLOY_HEALTH_URL repository secret (e.g. https://api.your-domain.example/healthz).
+          if [ -z "$DEPLOY_HEALTH_URL" ]; then
+            echo "DEPLOY_HEALTH_URL is not set; skipping health check."
+            exit 0
+          fi
           for i in $(seq 1 12); do
-            curl -fsS https://api.duskwave.kushagrasingh.in/healthz && exit 0
+            curl -fsS "$DEPLOY_HEALTH_URL" && exit 0
             sleep 5
           done
           exit 1

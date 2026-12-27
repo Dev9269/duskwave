@@ -224,26 +224,16 @@
                 <data android:host="youtu.be" />
             </intent-filter>
 
-            <!-- Public Listen Together invites. autoVerify makes a tap open
-                 Duskwave directly once the domain publishes its assetlinks
-                 association for the production signing certificate. -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="https"
-                    android:host="duskwave.kushagrasingh.in"
-                    android:pathPattern="/invite/......" />
-            </intent-filter>
-            <!-- Working listen-together host for this fork. -->
+            <!-- Public Listen Together invites: https://<party-host>/invite/<CODE>.
+                 The default host is a placeholder; set LISTEN_TOGETHER_SERVER to
+                 your deployed backend and replace this host to handle real links. -->
             <intent-filter android:autoVerify="false">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="https"
-                    android:host="bitchord-listen-together.onrender.com"
+                    android:host="jam.duskwave.example"
                     android:pathPattern="/invite/......" />
             </intent-filter>
 

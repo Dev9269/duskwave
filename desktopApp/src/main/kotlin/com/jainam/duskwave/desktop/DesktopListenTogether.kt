@@ -124,7 +124,7 @@ internal object DesktopListenTogether {
     private val DEFAULT_SERVER: String by lazy {
         normalizeServerUrl(
             System.getProperty("duskwave.listentogether.server").orEmpty()
-                .ifBlank { "https://bitchord-listen-together.onrender.com" },
+                .ifBlank { "https://jam.duskwave.example" },
         ).getOrNull().orEmpty()
     }
 

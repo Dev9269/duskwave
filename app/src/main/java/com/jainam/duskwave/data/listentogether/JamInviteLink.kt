@@ -16,13 +16,13 @@ data class ParsedJamInvite(
 /** Relays a Duskwave web or scheme invite from [com.jainam.duskwave.MainActivity] to Compose. */
 object JamInviteLink {
 
-    // The working listen-together host (kept as the functional host for this fork).
+    // The default party host for invite links. Override LISTEN_TOGETHER_SERVER at
+    // build time to point a release at a real backend.
     const val ORIGIN = JamInvite.ORIGIN
 
     private const val EXTRA_CONSUMED = "duskwave.jamInviteConsumed"
     private val WEB_HOSTS = setOf(
-        "bitchord-listen-together.onrender.com",
-        "duskwave.kushagrasingh.in",
+        "jam.duskwave.example",
     )
 
     // The Duskwave invite page the apps share, e.g. /duskwave/invite.html?code=ABC123.
@@ -59,7 +59,7 @@ object JamInviteLink {
     /**
      * Parses an incoming invite:
      * 1. duskwave://party/<CODE>?server=<SERVER>
-     * 2. https://duskwave.kushagrasingh.in/invite/<CODE>?server=<SERVER>
+     * 2. https://jam.duskwave.example/invite/<CODE>?server=<SERVER>
      */
     fun parseInvite(value: String?): ParsedJamInvite? {
         val uri = runCatching { URI(value ?: return null) }.getOrNull() ?: return null
@@ -76,7 +76,7 @@ object JamInviteLink {
             return ParsedJamInvite(code = code, serverUrl = server)
         }
 
-        // 2. Official web domain: https://duskwave.kushagrasingh.in/invite/<CODE>
+        // 2. Official web domain: https://jam.duskwave.example/invite/<CODE>
         if (scheme == "https" && host in WEB_HOSTS) {
             val match = INVITE_PATH.matchEntire(uri.path.orEmpty()) ?: return null
             val code = match.groupValues[1].uppercase()

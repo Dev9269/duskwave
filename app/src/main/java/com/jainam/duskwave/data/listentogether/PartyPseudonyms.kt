@@ -25,7 +25,7 @@ import javax.crypto.spec.SecretKeySpec
  * another. These are pseudonyms, not authentication.
  */
 internal object PartyPseudonyms {
-    private const val VERSION = "bit-chord/party-pseudonym/v1"
+    private const val VERSION = "duskwave/party-pseudonym/v1"
 
     fun derive(secret: String, serverBase: String, subject: String): String {
         val message = field(VERSION) + field(canonicalServer(serverBase)) + field(subject)

@@ -20,7 +20,7 @@ import uuid
 import websockets
 from urllib.request import Request, urlopen
 
-DEFAULT_SERVER = "https://bitchord-listen-together.onrender.com"
+DEFAULT_SERVER = "https://jam.duskwave.example"
 
 
 def post(url, body):

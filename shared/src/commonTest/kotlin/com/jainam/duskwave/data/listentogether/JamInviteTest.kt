@@ -25,8 +25,8 @@ class JamInviteTest {
     fun `the scheme and host may be in any case`() {
         // QR codes often carry URLs upper-cased; this used to fall through and
         // the desktop field kept the first six letters, "HTTPSB".
-        assertEquals("ABC123", JamInvite.parse("HTTPS://BITCHORD-LISTEN-TOGETHER.ONRENDER.COM/INVITE/ABC123"))
-        assertEquals("ABC123", JamInvite.parse("Https://Bitchord-Listen-Together.onrender.com/invite/abc123"))
+        assertEquals("ABC123", JamInvite.parse("HTTPS://JAM.DUSKWAVE.EXAMPLE/INVITE/ABC123"))
+        assertEquals("ABC123", JamInvite.parse("Https://Jam.DuskWave.Example/invite/abc123"))
     }
 
     @Test
@@ -42,7 +42,7 @@ class JamInviteTest {
 
     @Test
     fun `plain http is refused`() {
-        assertNull(JamInvite.parse("http://bitchord-listen-together.onrender.com/invite/ABC123"))
+        assertNull(JamInvite.parse("http://jam.duskwave.example/invite/ABC123"))
     }
 
     @Test
@@ -68,7 +68,7 @@ class JamInviteTest {
         val link = JamInvite.shareUrl("abc123")
 
         assertEquals("ABC123", JamInvite.parse(link))
-        assertFalse(link.contains("bitchord", ignoreCase = true), link)
+        assertFalse(link.contains(JamInvite.ORIGIN.removePrefix("https://"), ignoreCase = true), link)
         assertEquals("https://dev9269.github.io/duskwave/invite.html?code=ABC123", link)
     }
 

@@ -51,10 +51,10 @@ val desktopModuleIndexUrl = localProperty("MODULE_INDEX_URL")
 
 // Last.fm signs every request with these, so signing in from inside the app
 // needs them at hand. Supplied locally and never committed, as on Android.
-// The public party server this build ships with. The same host the phone joins, kept as the
-// functional endpoint for this fork; a local LISTEN_TOGETHER_SERVER still overrides it.
+// The party server this build ships with. A local LISTEN_TOGETHER_SERVER
+// property overrides the placeholder with a real deployment.
 val listenTogetherServer = localProperty("LISTEN_TOGETHER_SERVER")
-    .ifBlank { "https://bitchord-listen-together.onrender.com" }
+    .ifBlank { "https://jam.duskwave.example" }
 val lastfmApiKey = localProperty("LASTFM_API_KEY")
 val lastfmSecret = localProperty("LASTFM_SECRET")
 

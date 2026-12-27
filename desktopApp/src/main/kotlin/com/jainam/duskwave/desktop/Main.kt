@@ -61,8 +61,8 @@ fun main() {
             available = { DesktopPoTokenWebView.available },
         ).asTokenProvider(),
     )
-    // The public "apps open right now" counter lives on the upstream service this fork does not
-    // run, so it is not pinged. Playback, parties and everything local are unaffected.
+    // Duskwave does not run the optional public "apps open right now" counter,
+    // so it is not pinged. Playback, parties and everything local are unaffected.
     desktopMain()
 }
 

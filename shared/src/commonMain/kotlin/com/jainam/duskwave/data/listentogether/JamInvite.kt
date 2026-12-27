@@ -9,8 +9,9 @@ package com.jainam.duskwave.data.listentogether
  */
 object JamInvite {
 
-    // The working party host this fork ships with. It serves the party API and web client.
-    const val ORIGIN = "https://bitchord-listen-together.onrender.com"
+    // Default party host for invite links. A real deployment overrides it with
+    // LISTEN_TOGETHER_SERVER at build time.
+    const val ORIGIN = "https://jam.duskwave.example"
 
     // Where an invite is shared from. The page there opens the app or shows the code, so the
     // party host is an implementation detail the recipient never has to see.

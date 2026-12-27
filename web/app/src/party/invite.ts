@@ -1,10 +1,10 @@
 /**
- * Party invites (JamInviteLink.kt): `https://duskwave.kushagrasingh.in/invite/<CODE>`,
+ * Party invites (JamInviteLink.kt): `https://jam.duskwave.example/invite/<CODE>`,
  * optionally `?server=<custom server>`, and `duskwave://party/<CODE>`. On the
  * web the first is a route of this app (`/invite/:code`).
  */
 
-export const INVITE_ORIGIN = 'https://duskwave.kushagrasingh.in';
+export const INVITE_ORIGIN = 'https://jam.duskwave.example';
 export const CODE_LENGTH = 6;
 
 /** Letters and digits only, upper case; null unless it's six of them. */

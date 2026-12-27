@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.10.0",
   "description": "Duskwave for Windows, macOS and Linux",
-  "author": "Kushagra Singh",
+  "author": "Jainam H Maru",
   "homepage": "https://duskwave.in",
   "main": "out/main.cjs",
   "scripts": {

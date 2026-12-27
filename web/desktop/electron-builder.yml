@@ -3,7 +3,7 @@
 # .github/workflows/desktop.yml, one runner per OS.
 appId: in.duskwave.desktop
 productName: Duskwave
-copyright: Copyright © Kushagra Singh
+copyright: Copyright (c) 2026 Jainam H Maru
 directories:
   output: release
   buildResources: build
@@ -44,7 +44,7 @@ linux:
   # The package name (@duskwave/desktop) can't name a file; Linux programs are lowercase.
   executableName: duskwave
   category: AudioVideo;Audio;Player
-  maintainer: Kushagra Singh
+  maintainer: Jainam H Maru
   synopsis: Music player for YouTube Music
   target:
     - target: AppImage

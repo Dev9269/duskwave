@@ -23,7 +23,7 @@ class JamInviteLinkTest {
     fun `parses and normalizes a public invite`() {
         assertEquals(
             "A1B2C3",
-            JamInviteLink.parse("https://duskwave.kushagrasingh.in/invite/a1b2c3"),
+            JamInviteLink.parse("https://jam.duskwave.example/invite/a1b2c3"),
         )
     }
 
@@ -31,19 +31,19 @@ class JamInviteLinkTest {
     fun `accepts query parameters without making them part of the code`() {
         assertEquals(
             "ABC123",
-            JamInviteLink.parse("https://duskwave.kushagrasingh.in/invite/ABC123?from=share"),
+            JamInviteLink.parse("https://jam.duskwave.example/invite/ABC123?from=share"),
         )
     }
 
     @Test
     fun `rejects other hosts schemes paths and malformed codes`() {
-        assertNull(JamInviteLink.parse("http://duskwave.kushagrasingh.in/invite/ABC123"))
+        assertNull(JamInviteLink.parse("http://jam.duskwave.example/invite/ABC123"))
         assertNull(JamInviteLink.parse("https://example.com/invite/ABC123"))
-        assertNull(JamInviteLink.parse("https://duskwave.kushagrasingh.in/"))
-        assertNull(JamInviteLink.parse("https://duskwave.kushagrasingh.in/download"))
-        assertNull(JamInviteLink.parse("https://duskwave.kushagrasingh.in/invite/ABC123/"))
-        assertNull(JamInviteLink.parse("https://duskwave.kushagrasingh.in/invite/ABC123/extra"))
-        assertNull(JamInviteLink.parse("https://duskwave.kushagrasingh.in/invite/TOO-LONG"))
+        assertNull(JamInviteLink.parse("https://jam.duskwave.example/"))
+        assertNull(JamInviteLink.parse("https://jam.duskwave.example/download"))
+        assertNull(JamInviteLink.parse("https://jam.duskwave.example/invite/ABC123/"))
+        assertNull(JamInviteLink.parse("https://jam.duskwave.example/invite/ABC123/extra"))
+        assertNull(JamInviteLink.parse("https://jam.duskwave.example/invite/TOO-LONG"))
     }
 
     @Test
@@ -102,7 +102,7 @@ class JamInviteLinkTest {
 
     @Test
     fun `parses web invite with server parameter`() {
-        val invite = JamInviteLink.parseInvite("https://duskwave.kushagrasingh.in/invite/ABC123?server=https%3A%2F%2Fcustom.example.com")
+        val invite = JamInviteLink.parseInvite("https://jam.duskwave.example/invite/ABC123?server=https%3A%2F%2Fcustom.example.com")
         assertEquals("ABC123", invite?.code)
         assertEquals("https://custom.example.com", invite?.serverUrl)
     }
@@ -165,7 +165,7 @@ class JamInviteLinkTest {
 
     @Test
     fun `invariant 4 explicit invite target ignores idle fallback`() {
-        val explicitInvite = "https://duskwave.kushagrasingh.in/invite/JAM004?server=https%3A%2F%2Ftarget.party.com"
+        val explicitInvite = "https://jam.duskwave.example/invite/JAM004?server=https%3A%2F%2Ftarget.party.com"
         val parsed = JamInviteLink.parseInvite(explicitInvite)
         assertEquals("JAM004", parsed?.code)
         assertEquals("https://target.party.com", parsed?.serverUrl)
