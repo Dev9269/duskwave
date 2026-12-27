@@ -99,7 +99,8 @@ class Presence(
         // so it still needs a close.
         if (open) announced = true
         try {
-            val call = Http.client.newCall(request)
+            // No ambient WebDAV credential: presence only talks to Duskwave.
+            val call = Http.transportClient.newCall(request)
             call.timeout().timeout(timeoutSec, TimeUnit.SECONDS)
             call.execute().use { response ->
                 if (!open) announced = false

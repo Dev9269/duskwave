@@ -13,6 +13,15 @@
 }
 
 {$DOMAIN} {
+	# Baseline hardening for both API responses and the HTML invite landing.
+	# no-referrer keeps a party code in /invite/<code> out of outbound Referer
+	# headers (the invite page links to GitHub); frame denial stops clickjacking.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+	}
 	# Over 90% of requests are the apps' /healthz probe. Answer it here instead
 	# of proxying it: no upstream dial, no extra goroutine and buffers per probe.
 	# The apps only check for a 2xx whose body contains "ok":true.

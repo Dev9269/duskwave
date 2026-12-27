@@ -110,7 +110,9 @@ object ListeningProfileSync {
                     .post(payload.toRequestBody(JSON))
                     .build()
                 val ok = runCatching {
-                    Http.client.newCall(request).also { it.timeout().timeout(TIMEOUT_SEC, TimeUnit.SECONDS) }
+                    // transportClient carries no ambient WebDAV Basic credential:
+                    // the sync server must never receive another service's login.
+                    Http.transportClient.newCall(request).also { it.timeout().timeout(TIMEOUT_SEC, TimeUnit.SECONDS) }
                         .execute().use { response ->
                             if (!response.isSuccessful) {
                                 DebugLog.w(TAG, "profile sync refused: HTTP ${response.code}")
@@ -155,7 +157,7 @@ object ListeningProfileSync {
             .delete()
             .build()
         val ok = runCatching {
-            Http.client.newCall(request).also { it.timeout().timeout(TIMEOUT_SEC, TimeUnit.SECONDS) }
+            Http.transportClient.newCall(request).also { it.timeout().timeout(TIMEOUT_SEC, TimeUnit.SECONDS) }
                 .execute().use { response ->
                     if (!response.isSuccessful && response.code != 404) {
                         DebugLog.w(TAG, "profile delete refused: HTTP ${response.code}")
@@ -164,8 +166,11 @@ object ListeningProfileSync {
                 }
         }.onFailure { DebugLog.d(TAG, "profile delete failed: ${it.message}") }.getOrDefault(false)
         if (ok) {
+            // Forget the install id too, so turning sync back on later starts
+            // with a fresh id rather than reusing the deleted profile's.
             store.edit()
                 .putBoolean(KEY_PENDING_DELETE, false)
+                .remove(KEY_INSTALL_ID)
                 .remove(KEY_LAST_SYNC_MS)
                 .remove(KEY_LAST_PAYLOAD)
                 .apply()

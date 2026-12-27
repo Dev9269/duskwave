@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"html/template"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -516,6 +517,71 @@ func TestInviteLanding(t *testing.T) {
 	}
 	if !strings.Contains(content, code) {
 		t.Errorf("Expected HTML content to contain party code %s", code)
+	}
+
+	// The invite page ships a per-response CSP nonce for its one style block
+	// and one script, plus headers that keep the party code out of Referer and
+	// stop the page being framed.
+	csp := resActive.Header.Get("Content-Security-Policy")
+	if !strings.HasPrefix(csp, "default-src 'none';") || !strings.Contains(csp, "frame-ancestors 'none'") {
+		t.Errorf("unexpected CSP on invite page: %q", csp)
+	}
+	nonceStart := strings.Index(csp, "script-src 'nonce-")
+	if nonceStart < 0 {
+		t.Fatalf("invite CSP has no script nonce: %q", csp)
+	}
+	nonce := strings.TrimPrefix(csp[nonceStart:], "script-src 'nonce-")
+	nonce = nonce[:strings.Index(nonce, "'")]
+	if nonce == "" {
+		t.Fatal("invite CSP nonce is empty")
+	}
+	if !strings.Contains(content, `<style nonce="`+nonce+`">`) || !strings.Contains(content, `<script nonce="`+nonce+`">`) {
+		t.Errorf("invite page style/script do not carry the CSP nonce %q", nonce)
+	}
+	if !strings.Contains(csp, "style-src 'nonce-"+nonce+"'") {
+		t.Errorf("invite page style nonce differs from script nonce: %q", csp)
+	}
+	for header, want := range map[string]string{
+		"X-Content-Type-Options": "nosniff",
+		"Referrer-Policy":        "no-referrer",
+		"X-Frame-Options":        "DENY",
+	} {
+		if got := resActive.Header.Get(header); got != want {
+			t.Errorf("%s = %q, want %q", header, got, want)
+		}
+	}
+	if strings.Contains(content, `style="color:`) {
+		t.Errorf("invite page still relies on an inline style attribute that the CSP would block")
+	}
+}
+
+// Invite page text fields (track metadata, invalid codes) are untrusted input
+// rendered into HTML and a script. They must be context-escaped, and the
+// script URLs must stay quoted strings.
+func TestInviteTemplateEscapesUntrustedText(t *testing.T) {
+	var buf bytes.Buffer
+	err := inviteTemplate.Execute(&buf, invitePageData{
+		Code:              `ABCDEF"><script>alert(2)</script>`,
+		DeepLink:          `duskwave://party/ABCDEF?server=x`,
+		IntentURI:         template.URL(`intent://party/ABCDEF?server=x#Intent;scheme=duskwave;end`),
+		SafeDeepLink:      template.URL(`duskwave://party/ABCDEF?server=x`),
+		CurrentSongTitle:  `<script>alert(1)</script>`,
+		CurrentSongArtist: `"><img src=x onerror=alert(2)>`,
+		MemberCount:       1,
+		IsActive:          true,
+		Nonce:             "test-nonce",
+	})
+	if err != nil {
+		t.Fatalf("invite template execute: %v", err)
+	}
+	out := buf.String()
+	for _, payload := range []string{`<script>alert(1)</script>`, `<img src=x onerror=alert(2)>`, `<script>alert(2)</script>`} {
+		if strings.Contains(out, payload) {
+			t.Errorf("invite page rendered unescaped payload %q", payload)
+		}
+	}
+	if strings.Count(out, "<script") != 1 {
+		t.Errorf("invite page should have exactly one script element, got %d", strings.Count(out, "<script"))
 	}
 }
 

@@ -13,8 +13,22 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
 DOMAIN="${DOMAIN:?set DOMAIN, e.g. DOMAIN=jam.duskwave.example}"
+# The value lands in Caddyfile and a systemd Environment= line, so keep it to a
+# plain hostname. This rejects whitespace, quotes, newlines and sed metacharacters.
+if ! [[ "$DOMAIN" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] || [ "${#DOMAIN}" -gt 253 ] || [[ "$DOMAIN" == *..* ]]; then
+  echo "invalid DOMAIN: $DOMAIN" >&2
+  exit 1
+fi
 GO_VERSION="${GO_VERSION:-1.27.0}"
+if ! [[ "$GO_VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+  echo "invalid GO_VERSION: $GO_VERSION" >&2
+  exit 1
+fi
 BACKEND_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+# Root-run downloads and rendered configs stay in a private directory instead of
+# fixed, predictable paths in shared /tmp.
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
 
 case "$(uname -m)" in
   aarch64) GOARCH=arm64 ;;   # Ampere A1 shape
@@ -30,8 +44,12 @@ fi
 
 echo "== Go $GO_VERSION"
 if ! /usr/local/go/bin/go version 2>/dev/null | grep -q "go$GO_VERSION"; then
-  curl -fsSL "https://go.dev/dl/go$GO_VERSION.linux-$GOARCH.tar.gz" -o /tmp/go.tgz
-  rm -rf /usr/local/go && tar -C /usr/local -xzf /tmp/go.tgz && rm /tmp/go.tgz
+  TARBALL="go$GO_VERSION.linux-$GOARCH.tar.gz"
+  curl -fsSL "https://dl.google.com/go/$TARBALL" -o "$WORK/$TARBALL"
+  curl -fsSL "https://dl.google.com/go/$TARBALL.sha256" -o "$WORK/$TARBALL.sha256"
+  # Verify the archive against Go's published SHA-256 before running tar as root.
+  (cd "$WORK" && printf '%s  %s\n' "$(tr -d '[:space:]' < "$TARBALL.sha256")" "$TARBALL" | sha256sum -c -)
+  rm -rf /usr/local/go && tar -C /usr/local -xzf "$WORK/$TARBALL"
 fi
 
 echo "== build"
@@ -42,6 +60,13 @@ chown duskwave:duskwave /opt/duskwave-jam/server
 
 echo "== service"
 install -m 644 "$BACKEND_DIR/deploy/duskwave-jam.service" /etc/systemd/system/duskwave-jam.service
+# Pin the public origin to the configured hostname so invite deep links never
+# take their server URL from the caller's Host or X-Forwarded-Proto headers.
+install -d /etc/systemd/system/duskwave-jam.service.d
+cat > /etc/systemd/system/duskwave-jam.service.d/public-origin.conf <<UNIT
+[Service]
+Environment=JAM_PUBLIC_ORIGIN=https://$DOMAIN
+UNIT
 systemctl daemon-reload
 systemctl enable duskwave-jam
 systemctl restart duskwave-jam
@@ -58,9 +83,9 @@ if ! command -v caddy >/dev/null; then
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
   apt-get update -y && apt-get install -y caddy
 fi
-sed "s/{\$DOMAIN}/$DOMAIN/" "$BACKEND_DIR/deploy/Caddyfile" > /tmp/Caddyfile
-if ! cmp -s /tmp/Caddyfile /etc/caddy/Caddyfile; then
-  mv /tmp/Caddyfile /etc/caddy/Caddyfile
+sed "s/{\$DOMAIN}/$DOMAIN/g" "$BACKEND_DIR/deploy/Caddyfile" > "$WORK/Caddyfile"
+if ! cmp -s "$WORK/Caddyfile" /etc/caddy/Caddyfile; then
+  install -m 644 "$WORK/Caddyfile" /etc/caddy/Caddyfile
   systemctl reload caddy || systemctl restart caddy
 fi
 # Hard memory cap so a runaway Caddy is killed and restarted alone rather than the

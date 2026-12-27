@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/rand"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -776,6 +778,8 @@ type invitePageData struct {
 	CurrentSongArtist string
 	MemberCount       int
 	IsActive          bool
+	// Nonce authorises the single inline style/script under the page's CSP.
+	Nonce string
 }
 
 var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
@@ -784,7 +788,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Duskwave Listen Together - Party {{.Code}}</title>
-    <style>
+    <style nonce="{{.Nonce}}">
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background-color: #0b0b0e;
@@ -865,6 +869,9 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
             letter-spacing: 6px;
             color: #ffffff;
         }
+        .code-val.is-offline {
+            color: #a1a1aa;
+        }
         .now-playing {
             font-size: 14px;
             color: #d1d1d6;
@@ -931,7 +938,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                 Didn’t open automatically? Tap the button above.<br>
                 Don't have Duskwave yet? <a href="https://github.com/Dev9269/duskwave/releases" target="_blank" rel="noopener">Download it here</a>.
             </p>
-            <script>
+            <script nonce="{{.Nonce}}">
                 var intentUri = {{.IntentURI}};
                 var deepLink = {{.SafeDeepLink}};
                 function launch() {
@@ -952,7 +959,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
             <p class="subtitle">This party code has expired or does not exist on this server.</p>
             <div class="code-box">
                 <div class="code-label">Party Code</div>
-                <div class="code-val" style="color: #a1a1aa;">{{.Code}}</div>
+                <div class="code-val is-offline">{{.Code}}</div>
             </div>
             <p class="footer-note">
                 Please ask the host for a new invite link or check your server configuration.
@@ -982,16 +989,34 @@ func requestOrigin(r *http.Request) string {
 	return fmt.Sprintf("%s://%s", proto, host)
 }
 
+// newInviteNonce returns a fresh per-response CSP nonce. crypto/rand.Read never
+// fails on supported platforms (Go 1.24+ panics rather than returning a short
+// read), so a nonce can never silently become predictable.
+func newInviteNonce() string {
+	var buf [18]byte
+	_, _ = rand.Read(buf[:])
+	return base64.RawStdEncoding.EncodeToString(buf[:])
+}
+
 func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 	code := codes.Normalise(r.PathValue("code"))
 	origin := requestOrigin(r)
+	nonce := newInviteNonce()
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Referrer-Policy", "no-referrer")
+	w.Header().Set("X-Frame-Options", "DENY")
+	// The page is self-contained: one nonce-gated style block and, for an
+	// active party, one nonce-gated script. Nothing external may load or frame it.
+	w.Header().Set("Content-Security-Policy",
+		"default-src 'none'; style-src 'nonce-"+nonce+"'; script-src 'nonce-"+nonce+"'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 
 	if len(code) != codes.CodeLength {
 		w.WriteHeader(http.StatusBadRequest)
 		_ = inviteTemplate.Execute(w, invitePageData{
 			Code:     html.EscapeString(r.PathValue("code")),
 			IsActive: false,
+			Nonce:    nonce,
 		})
 		return
 	}
@@ -1002,6 +1027,7 @@ func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 		_ = inviteTemplate.Execute(w, invitePageData{
 			Code:     code,
 			IsActive: false,
+			Nonce:    nonce,
 		})
 		return
 	}
@@ -1030,6 +1056,7 @@ func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 		CurrentSongArtist: currentSongArtist,
 		MemberCount:       memberCount,
 		IsActive:          true,
+		Nonce:             nonce,
 	})
 }
 
