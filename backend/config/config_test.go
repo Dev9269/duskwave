@@ -1,7 +1,9 @@
-﻿package config
+package config
 
-import ("strings"
-	"testing")
+import (
+	"strings"
+	"testing"
+)
 
 func TestGetOrigin(t *testing.T) {
 	t.Setenv("JAM_PUBLIC_ORIGIN", " https://party.example.com/ ")
