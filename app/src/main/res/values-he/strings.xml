@@ -1629,4 +1629,15 @@
     <string name="replay_year_summary_minutes">דקות האזנה</string>
     <string name="replay_year_mute">השתקת הסיפור</string>
     <string name="replay_year_unmute">ביטול השתקת הסיפור</string>
+    <string name="listener_name">שם המאזין</string>
+    <string name="listener_name_subtitle">מוצג בכרטיסי ה-Replay ובפרופיל שלך</string>
+    <string name="listener_name_dialog_title">שם המאזין</string>
+    <string name="listener_name_hint">השם שמוצג ב-Replay</string>
+    <string name="listener_name_unset">השתמש בשם החשבון או בשם ברירת המחדל</string>
+    <string name="listening_profile_sync">סנכרון פרופיל האזנה</string>
+    <string name="listening_profile_sync_subtitle">משתף את השם שלך, זמן ההאזנה השנה ובסך הכול, האמן והשיר המובילים עם שרת Duskwave. כבוי כברירת מחדל; כיבוי מוחק את העותק בשרת.</string>
+    <string name="privacy_policy">מדיניות הפרטיות</string>
+    <string name="replay_profile_this_year">השנה</string>
+    <string name="replay_profile_all_time">בכל הזמנים</string>
+    <string name="replay_year_for">עבור %1$s</string>
 </resources>

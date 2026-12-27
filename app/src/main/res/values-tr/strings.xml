@@ -1576,4 +1576,15 @@
     <string name="replay_year_summary_minutes">Dinlenen dakika</string>
     <string name="replay_year_mute">Hikâyenin sesini kapat</string>
     <string name="replay_year_unmute">Hikâyenin sesini aç</string>
+    <string name="listener_name">Dinleyici adı</string>
+    <string name="listener_name_subtitle">Replay kartlarında ve profilinde gösterilir</string>
+    <string name="listener_name_dialog_title">Dinleyici adı</string>
+    <string name="listener_name_hint">Replay\'de gösterilen ad</string>
+    <string name="listener_name_unset">Hesap veya varsayılan adı kullan</string>
+    <string name="listening_profile_sync">Dinleme profilini eşitle</string>
+    <string name="listening_profile_sync_subtitle">Adını, bu yılki ve tüm zamanlardaki dinleme süreni, en çok dinlenen sanatçı ve şarkıyı Duskwave sunucusuyla paylaşır. Varsayılan olarak kapalıdır; kapatmak sunucudaki kopyayı siler.</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="replay_profile_this_year">Bu yıl</string>
+    <string name="replay_profile_all_time">Tüm zamanlar</string>
+    <string name="replay_year_for">%1$s için</string>
 </resources>

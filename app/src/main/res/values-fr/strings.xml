@@ -1625,4 +1625,15 @@
     <string name="replay_year_summary_minutes">Minutes écoutées</string>
     <string name="replay_year_mute">Couper le son de la story</string>
     <string name="replay_year_unmute">Réactiver le son de la story</string>
+    <string name="listener_name">Nom de l\'auditeur</string>
+    <string name="listener_name_subtitle">Affiché sur vos cartes Replay et votre profil</string>
+    <string name="listener_name_dialog_title">Nom de l\'auditeur</string>
+    <string name="listener_name_hint">Nom affiché dans Replay</string>
+    <string name="listener_name_unset">Utiliser le compte ou le nom par défaut</string>
+    <string name="listening_profile_sync">Synchroniser le profil d\'écoute</string>
+    <string name="listening_profile_sync_subtitle">Partage votre nom, votre temps d\'écoute de cette année et de tous les temps, votre artiste et votre titre préférés avec le serveur Duskwave. Désactivé par défaut ; le désactiver supprime la copie serveur.</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="replay_profile_this_year">Cette année</string>
+    <string name="replay_profile_all_time">Depuis toujours</string>
+    <string name="replay_year_for">pour %1$s</string>
 </resources>

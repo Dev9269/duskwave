@@ -1590,4 +1590,15 @@
     <string name="replay_year_summary_minutes">Menit didengarkan</string>
     <string name="replay_year_mute">Bisukan cerita</string>
     <string name="replay_year_unmute">Bunyikan cerita</string>
+    <string name="listener_name">Nama pendengar</string>
+    <string name="listener_name_subtitle">Ditampilkan di kartu Replay dan profil Anda</string>
+    <string name="listener_name_dialog_title">Nama pendengar</string>
+    <string name="listener_name_hint">Nama yang ditampilkan di Replay</string>
+    <string name="listener_name_unset">Gunakan nama akun atau bawaan</string>
+    <string name="listening_profile_sync">Sinkronkan profil mendengarkan</string>
+    <string name="listening_profile_sync_subtitle">Membagikan nama Anda, waktu mendengarkan tahun ini dan sepanjang waktu, artis dan lagu teratas dengan server Duskwave. Nonaktif secara bawaan; menonaktifkannya menghapus salinan di server.</string>
+    <string name="privacy_policy">Kebijakan Privasi</string>
+    <string name="replay_profile_this_year">Tahun ini</string>
+    <string name="replay_profile_all_time">Sepanjang waktu</string>
+    <string name="replay_year_for">untuk %1$s</string>
 </resources>

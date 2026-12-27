@@ -1619,4 +1619,15 @@
     <string name="replay_year_summary_minutes">सुने गए मिनट</string>
     <string name="replay_year_mute">स्टोरी म्यूट करें</string>
     <string name="replay_year_unmute">स्टोरी अनम्यूट करें</string>
+    <string name="listener_name">श्रोता का नाम</string>
+    <string name="listener_name_subtitle">आपके Replay कार्ड और प्रोफ़ाइल पर दिखाता है</string>
+    <string name="listener_name_dialog_title">श्रोता का नाम</string>
+    <string name="listener_name_hint">Replay पर दिखने वाला नाम</string>
+    <string name="listener_name_unset">खाते या डिफ़ॉल्ट नाम का उपयोग करें</string>
+    <string name="listening_profile_sync">सुनने की प्रोफ़ाइल सिंक करें</string>
+    <string name="listening_profile_sync_subtitle">आपका नाम, इस साल और अब तक सुनने का समय, शीर्ष कलाकार और शीर्ष गाना Duskwave सर्वर के साथ साझा करता है। डिफ़ॉल्ट रूप से बंद; बंद करने पर सर्वर की प्रति हट जाती है।</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="replay_profile_this_year">इस साल</string>
+    <string name="replay_profile_all_time">अब तक</string>
+    <string name="replay_year_for">%1$s के लिए</string>
 </resources>

@@ -1530,4 +1530,15 @@
     <string name="replay_year_summary_minutes">Số phút đã nghe</string>
     <string name="replay_year_mute">Tắt tiếng câu chuyện</string>
     <string name="replay_year_unmute">Bật tiếng câu chuyện</string>
+    <string name="listener_name">Tên người nghe</string>
+    <string name="listener_name_subtitle">Hiển thị trên thẻ Replay và hồ sơ của bạn</string>
+    <string name="listener_name_dialog_title">Tên người nghe</string>
+    <string name="listener_name_hint">Tên hiển thị trên Replay</string>
+    <string name="listener_name_unset">Dùng tên tài khoản hoặc mặc định</string>
+    <string name="listening_profile_sync">Đồng bộ hồ sơ nghe</string>
+    <string name="listening_profile_sync_subtitle">Chia sẻ tên, thời gian nghe năm nay và mọi lúc, nghệ sĩ và bài hát hàng đầu với máy chủ Duskwave. Mặc định tắt; tắt sẽ xóa bản sao trên máy chủ.</string>
+    <string name="privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="replay_profile_this_year">Năm nay</string>
+    <string name="replay_profile_all_time">Tất cả thời gian</string>
+    <string name="replay_year_for">cho %1$s</string>
 </resources>

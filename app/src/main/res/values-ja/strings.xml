@@ -1591,4 +1591,15 @@
     <string name="replay_year_summary_minutes">再生時間（分）</string>
     <string name="replay_year_mute">ストーリーをミュート</string>
     <string name="replay_year_unmute">ストーリーのミュートを解除</string>
+    <string name="listener_name">リスナー名</string>
+    <string name="listener_name_subtitle">Replayカードとプロフィールに表示されます</string>
+    <string name="listener_name_dialog_title">リスナー名</string>
+    <string name="listener_name_hint">Replayに表示する名前</string>
+    <string name="listener_name_unset">アカウント名またはデフォルト名を使用</string>
+    <string name="listening_profile_sync">視聴プロフィールを同期</string>
+    <string name="listening_profile_sync_subtitle">名前、今年と累計の視聴時間、トップアーティスト、トップソングをDuskwaveサーバーと共有します。デフォルトではオフで、オフにするとサーバー上のコピーが削除されます。</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="replay_profile_this_year">今年</string>
+    <string name="replay_profile_all_time">全期間</string>
+    <string name="replay_year_for">%1$sの</string>
 </resources>

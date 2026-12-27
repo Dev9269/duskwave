@@ -1590,4 +1590,15 @@
     <string name="replay_year_summary_minutes">收听分钟数</string>
     <string name="replay_year_mute">将故事静音</string>
     <string name="replay_year_unmute">取消故事静音</string>
+    <string name="listener_name">听众名称</string>
+    <string name="listener_name_subtitle">显示在你的 Replay 卡片和个人资料上</string>
+    <string name="listener_name_dialog_title">听众名称</string>
+    <string name="listener_name_hint">在 Replay 中显示的名称</string>
+    <string name="listener_name_unset">使用账号名称或默认名称</string>
+    <string name="listening_profile_sync">同步收听资料</string>
+    <string name="listening_profile_sync_subtitle">将你的名称、今年和全部收听时长、最常听的艺人和歌曲分享到 Duskwave 服务器。默认关闭；关闭后会删除服务器上的副本。</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="replay_profile_this_year">今年</string>
+    <string name="replay_profile_all_time">全部时间</string>
+    <string name="replay_year_for">%1$s 的</string>
 </resources>

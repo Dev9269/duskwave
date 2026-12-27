@@ -227,7 +227,6 @@
     <string name="privacy_policy">Privacy Policy</string>
     <string name="replay_profile_this_year">This year</string>
     <string name="replay_profile_all_time">All time</string>
-    <string name="replay_profile_listened">Time listened</string>
     <string name="work_out_genres">Work out genres</string>
     <string name="export_data">Export data</string>
     <string name="export_data_subtitle">Settings and listening history, as one JSON file</string>

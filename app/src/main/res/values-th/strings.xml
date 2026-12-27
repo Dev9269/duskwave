@@ -1596,4 +1596,15 @@
     <string name="replay_year_summary_minutes">จำนวนนาทีที่ฟัง</string>
     <string name="replay_year_mute">ปิดเสียงสตอรี่</string>
     <string name="replay_year_unmute">เปิดเสียงสตอรี่</string>
+    <string name="listener_name">ชื่อผู้ฟัง</string>
+    <string name="listener_name_subtitle">แสดงบนการ์ด Replay และโปรไฟล์ของคุณ</string>
+    <string name="listener_name_dialog_title">ชื่อผู้ฟัง</string>
+    <string name="listener_name_hint">ชื่อที่แสดงใน Replay</string>
+    <string name="listener_name_unset">ใช้ชื่อบัญชีหรือชื่อเริ่มต้น</string>
+    <string name="listening_profile_sync">ซิงก์โปรไฟล์การฟัง</string>
+    <string name="listening_profile_sync_subtitle">แชร์ชื่อ เวลาฟังปีนี้และทั้งหมด ศิลปินและเพลงอันดับต้นกับเซิร์ฟเวอร์ Duskwave ปิดเป็นค่าเริ่มต้น การปิดจะลบสำเนาบนเซิร์ฟเวอร์</string>
+    <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="replay_profile_this_year">ปีนี้</string>
+    <string name="replay_profile_all_time">ทั้งหมด</string>
+    <string name="replay_year_for">สำหรับ %1$s</string>
 </resources>

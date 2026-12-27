@@ -1466,4 +1466,15 @@
     <string name="replay_year_summary_minutes">감상한 시간(분)</string>
     <string name="replay_year_mute">스토리 음소거</string>
     <string name="replay_year_unmute">스토리 음소거 해제</string>
+    <string name="listener_name">리스너 이름</string>
+    <string name="listener_name_subtitle">Replay 카드와 프로필에 표시됩니다</string>
+    <string name="listener_name_dialog_title">리스너 이름</string>
+    <string name="listener_name_hint">Replay에 표시할 이름</string>
+    <string name="listener_name_unset">계정 또는 기본 이름 사용</string>
+    <string name="listening_profile_sync">청취 프로필 동기화</string>
+    <string name="listening_profile_sync_subtitle">이름, 올해 및 전체 청취 시간, 최고 아티스트와 곡을 Duskwave 서버와 공유합니다. 기본적으로 꺼져 있으며, 끄면 서버 사본이 삭제됩니다.</string>
+    <string name="privacy_policy">개인정보 처리방침</string>
+    <string name="replay_profile_this_year">올해</string>
+    <string name="replay_profile_all_time">전체 기간</string>
+    <string name="replay_year_for">%1$s의</string>
 </resources>
