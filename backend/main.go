@@ -15,6 +15,7 @@ import (
 	"net/url"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -96,7 +97,7 @@ func main() {
 
 	handler := corsMiddleware(mux)
 
-	addr := fmt.Sprintf("0.0.0.0:%d", config.Port)
+	addr := net.JoinHostPort(config.BindHost, strconv.Itoa(config.Port))
 	log.Printf("Duskwave Listen Together (Go) starting on %s...", addr)
 	server := &http.Server{
 		Addr:              addr,

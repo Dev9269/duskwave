@@ -362,10 +362,11 @@ Every one of these is optional — `config/config.go` carries the same defaults.
 | `JAM_TRUST_PROXY` | `false` | Read `X-Forwarded-For` for rate limiting only when a trusted proxy terminates requests. |
 | `JAM_PUBLIC_ORIGIN` | *(none)* | Public origin emitted verbatim in invite deep links, e.g. `https://party.example.com`. Set it when TLS terminates upstream and `X-Forwarded-Proto` may be rewritten or dropped along the way. |
 | `JAM_DATA_DIR` | `data` | Directory for the listening-profile snapshot. The systemd unit points this at `/var/lib/duskwave-jam` (created via `StateDirectory`). |
-| `JAM_LISTENING_MAX_ENTRIES` | `50000` | Maximum stored listening profiles; new ids are refused past the cap. |
+| `JAM_LISTENING_MAX_ENTRIES` | `10000` | Maximum stored listening profiles; new ids are refused past the cap. Kept modest because each upsert rewrites the snapshot file on a small VM. |
 | `JAM_LISTENING_PINGS_PER_MINUTE` | `12` | Per-IP profile upserts/deletes per minute. |
 | `JAM_LISTENING_RATE_LIMIT_MAX_IPS` | `50000` | Maximum tracked client IPs in the profile limiter. |
 | `PORT` | `8000` | Port the server listens on. |
+| `JAM_BIND_HOST` | `0.0.0.0` | IP address to listen on. The systemd unit sets `127.0.0.1` so only Caddy on loopback can reach the server. |
 
 ## Layout
 

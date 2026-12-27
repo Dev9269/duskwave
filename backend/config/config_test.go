@@ -1,6 +1,7 @@
-package config
+﻿package config
 
-import "testing"
+import ("strings"
+	"testing")
 
 func TestGetOrigin(t *testing.T) {
 	t.Setenv("JAM_PUBLIC_ORIGIN", " https://party.example.com/ ")
@@ -104,5 +105,24 @@ func TestIsAllowedOrigin(t *testing.T) {
 	}
 	if IsAllowedOrigin("") {
 		t.Errorf("empty origin allowed")
+	}
+}
+
+func TestGetBindHost(t *testing.T) {
+	t.Setenv("DUSKWAVE_TEST_BIND", "")
+	if got := getBindHost("DUSKWAVE_TEST_BIND", "0.0.0.0"); got != "0.0.0.0" {
+		t.Errorf("unset = %q, want 0.0.0.0", got)
+	}
+	for _, good := range []string{"127.0.0.1", " 127.0.0.1 ", "::1"} {
+		t.Setenv("DUSKWAVE_TEST_BIND", good)
+		if got := getBindHost("DUSKWAVE_TEST_BIND", "0.0.0.0"); got != strings.TrimSpace(good) {
+			t.Errorf("%q = %q, want %q", good, got, strings.TrimSpace(good))
+		}
+	}
+	for _, bad := range []string{"localhost", "0.0.0.0; rm -rf /", "example.com"} {
+		t.Setenv("DUSKWAVE_TEST_BIND", bad)
+		if got := getBindHost("DUSKWAVE_TEST_BIND", "0.0.0.0"); got != "0.0.0.0" {
+			t.Errorf("%q = %q, want fallback 0.0.0.0", bad, got)
+		}
 	}
 }

@@ -2,6 +2,7 @@ package config
 
 import (
 	"log"
+	"net"
 	"net/url"
 	"os"
 	"strconv"
@@ -48,6 +49,20 @@ func getBool(key string, fallback bool) bool {
 		return fallback
 	}
 	return parsed
+}
+
+// getBindHost accepts only an IP literal so a typo cannot silently widen the
+// listen address. In production the service binds 127.0.0.1 behind Caddy.
+func getBindHost(key, fallback string) string {
+	val := strings.TrimSpace(os.Getenv(key))
+	if val == "" {
+		return fallback
+	}
+	if net.ParseIP(val) == nil {
+		log.Printf("%s %q is not an IP address; using %s", key, val, fallback)
+		return fallback
+	}
+	return val
 }
 
 func getOrigin(key string) string {
@@ -97,6 +112,7 @@ var (
 	TrustProxy           = getBool("JAM_TRUST_PROXY", false)
 	PublicOrigin         = getOrigin("JAM_PUBLIC_ORIGIN")
 	Port                 = getInt("PORT", 8000)
+	BindHost             = getBindHost("JAM_BIND_HOST", "0.0.0.0")
 )
 
 // Open-app heartbeats. The interval is handed back on every ping, so it can be
@@ -114,7 +130,9 @@ var (
 // stored as a single JSON snapshot in DataDir; no play history is ever sent.
 var (
 	DataDir                  = getDataDir("JAM_DATA_DIR", "data")
-	ListeningMaxEntries      = getInt("JAM_LISTENING_MAX_ENTRIES", 50000)
+	// Every upsert rewrites the single snapshot, so keep the entry cap modest
+	// enough for a 1 GB / 1 vCPU Always Free VM. Raise only with room to spare.
+	ListeningMaxEntries      = getInt("JAM_LISTENING_MAX_ENTRIES", 10000)
 	ListeningPingsPerMinute  = getInt("JAM_LISTENING_PINGS_PER_MINUTE", 12)
 	ListeningRateLimitMaxIPs = getInt("JAM_LISTENING_RATE_LIMIT_MAX_IPS", 50000)
 )
